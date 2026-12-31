@@ -1344,6 +1344,7 @@ addActionHandler('openTelegramLink', async (global, actions, payload): Promise<v
     openChatWithDraft,
     joinVoiceChatByLink,
     openInvoice,
+    checkChatInvite,
     checkChatlistInvite,
     openChatByUsername: openChatByUsernameAction,
     openStoryViewerByUsername,
@@ -1386,6 +1387,15 @@ addActionHandler('openTelegramLink', async (global, actions, payload): Promise<v
   }
 
   if (part1 === 'joinchat' || part1.startsWith('+')) {
+    const hash = part1.startsWith('+') ? part1.slice(1) : part2;
+    if (hash) {
+      checkChatInvite({ hash, tabId });
+    }
+    return;
+  }
+
+  if (part1 === 'join' && params.invite) {
+    checkChatInvite({ hash: params.invite, tabId });
     return;
   }
 
