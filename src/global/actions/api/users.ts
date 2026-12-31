@@ -5,7 +5,7 @@ import { ManagementProgress } from '../../../types';
 import { BOT_VERIFICATION_PEERS_LIMIT } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { buildCollectionByKey, unique } from '../../../util/iteratees';
-import * as langProvider from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
 import { throttle } from '../../../util/schedulers';
 import { getServerTime } from '../../../util/serverTime';
 import { callApi } from '../../../api/gramjs';

@@ -159,6 +159,7 @@ export type LangFn = {
   isRtl?: boolean;
   code: string;
   pluralCode: string;
+  timeFormat?: string;
   languageInfo: ApiLanguage;
 };
 

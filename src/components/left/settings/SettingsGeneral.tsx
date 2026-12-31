@@ -9,7 +9,7 @@ import type { IRadioOption } from '../../ui/RadioGroup';
 import { SettingsScreens } from '../../../types';
 
 import { pick } from '../../../util/iteratees';
-import { setTimeFormat } from '../../../util/oldLangProvider';
+import { setTimeFormat } from '../../../util/localization';
 import { getSystemTheme } from '../../../util/systemTheme';
 import {
   IS_ANDROID, IS_ELECTRON, IS_IOS, IS_MAC_OS, IS_WINDOWS,

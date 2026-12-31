@@ -10,7 +10,7 @@ import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { formatInviteLink } from '../../../util/inviteLinks';
 import { omit } from '../../../util/iteratees';
-import * as langProvider from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
 import safePlay from '../../../util/safePlay';
 import { ARE_CALLS_SUPPORTED } from '../../../util/windowEnvironment';
 import { callApi } from '../../../api/gramjs';

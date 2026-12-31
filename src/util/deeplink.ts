@@ -6,7 +6,7 @@ import type { DeepLinkMethod } from './deepLinkParser';
 
 import { API_CHAT_TYPES, RE_PG_LINK } from '../config';
 import { tryParseDeepLink } from './deepLinkParser';
-import { oldSetLanguage } from './oldLangProvider';
+import { oldSetLanguage } from './localization';
 import { IS_BAD_URL_PARSER } from './windowEnvironment';
 
 export const processDeepLink = (url: string): boolean => {

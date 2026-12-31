@@ -17,7 +17,7 @@ import { ManagementProgress } from '../../../types';
 import { BOT_FATHER_USERNAME, GENERAL_REFETCH_INTERVAL } from '../../../config';
 import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldTranslate } from '../../../util/oldLangProvider';
+import { oldTranslate } from '../../../util/localization';
 import PopupManager from '../../../util/PopupManager';
 import requestActionTimeout from '../../../util/requestActionTimeout';
 import { debounce } from '../../../util/schedulers';

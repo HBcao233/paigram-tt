@@ -32,7 +32,7 @@ import { callApi } from '../api/gramjs';
 import jsxToHtml from './element/jsxToHtml';
 import { buildCollectionByKey } from './iteratees';
 import * as mediaLoader from './mediaLoader';
-import { oldTranslate } from './oldLangProvider';
+import { oldTranslate } from './localization';
 import { debounce } from './schedulers';
 import { getServerTime } from './serverTime';
 import { IS_ELECTRON, IS_SERVICE_WORKER_SUPPORTED, IS_TOUCH_ENV } from './windowEnvironment';

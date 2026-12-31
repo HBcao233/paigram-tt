@@ -14,7 +14,7 @@ import { SESSION_USER_KEY } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { getShippingError, shouldClosePaymentModal } from '../../../util/getReadableErrorText';
 import { unique } from '../../../util/iteratees';
-import { oldSetLanguage } from '../../../util/oldLangProvider';
+import { oldSetLanguage } from '../../../util/localization';
 import { clearWebTokenAuth } from '../../../util/routing';
 import { setServerTimeOffset } from '../../../util/serverTime';
 import { forceWebsync } from '../../../util/websync';

@@ -3,7 +3,7 @@ import type { ActionReturnType } from '../../types';
 import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { omit } from '../../../util/iteratees';
-import * as langProvider from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
 import { callApi } from '../../../api/gramjs';
 import { addActionHandler, getGlobal, setGlobal } from '../../index';
 import { addStoriesForPeer } from '../../reducers';

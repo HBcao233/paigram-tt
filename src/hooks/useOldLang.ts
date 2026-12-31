@@ -1,19 +1,22 @@
-import * as langProvider from '../util/oldLangProvider';
-import useEffectOnce from './useEffectOnce';
-import useForceUpdate from './useForceUpdate';
+import type { LangCode, TimeFormat } from '../types';
 
-export type OldLangFn = langProvider.LangFn;
+import useLang from './useLang';
+
+export interface OldLangFn {
+  (key: string, value?: any, format?: 'i', pluralValue?: number): string;
+
+  isRtl?: boolean;
+  code?: LangCode;
+  pluralCode?: string;
+  langName?: string;
+  timeFormat?: TimeFormat;
+}
+
 /**
- * @deprecated
+ * @deprecated Use `useLang` instead.
  */
 const useOldLang = (): OldLangFn => {
-  const forceUpdate = useForceUpdate();
-
-  useEffectOnce(() => {
-    return langProvider.addCallback(forceUpdate);
-  });
-
-  return langProvider.getTranslationFn();
+  return useLang() as unknown as OldLangFn;
 };
 
 export default useOldLang;

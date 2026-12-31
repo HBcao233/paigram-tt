@@ -2,7 +2,7 @@ import type { ActionReturnType } from '../../types';
 
 import { DEBUG, MESSAGE_ID_REQUIRED_ERROR } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldTranslate } from '../../../util/oldLangProvider';
+import { oldTranslate } from '../../../util/localization';
 import { getServerTime } from '../../../util/serverTime';
 import { callApi } from '../../../api/gramjs';
 import { buildApiInputPrivacyRules } from '../../helpers';

@@ -42,7 +42,7 @@ import {
   buildCollectionByKey, omit, pick, unique,
 } from '../../../util/iteratees';
 import { isLocalMessageId } from '../../../util/keys/messageKey';
-import * as langProvider from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
 import { debounce, pause, throttle } from '../../../util/schedulers';
 import { extractCurrentThemeParams } from '../../../util/themeStyle';
 import { callApi } from '../../../api/gramjs';

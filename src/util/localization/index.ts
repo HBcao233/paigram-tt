@@ -7,6 +7,7 @@ import type {
   LangPackStringValue,
 } from '../../api/types';
 import type { LangKey, LangVariable } from '../../types/language';
+import type { TimeFormat } from '../../types';
 import {
   type AdvancedLangFnOptions,
   type AdvancedLangFnOptionsWithPlural,
@@ -49,6 +50,7 @@ const TRANSLATION_CACHE = new LimitedMap<string, string>(STRING_CACHE_LIMIT);
 
 let language: ApiLanguage | undefined;
 let formatters: LangFormatters | undefined;
+let currentTimeFormat: TimeFormat | undefined;
 
 let langPack: LangPack | undefined;
 let fallbackLangPack: LangPack | undefined;
@@ -362,12 +364,21 @@ function createTranslationFn(): LangFn {
   const fn: LangFn = ((
     key: LangKey,
     variables: Record<string, unknown> | undefined,
-    options: LangFnOptions | AdvancedLangFnOptions | undefined,
+    options: LangFnOptions | AdvancedLangFnOptions | string | undefined,
+    legacyPluralValue?: number,
   ) => {
-    if (options && areAdvancedLangFnOptions(options)) {
+    if (isLegacyLangCall(variables, options, legacyPluralValue)) {
+      return processLegacyTranslation(
+        key,
+        variables as any,
+        typeof options === 'string' ? options : undefined,
+        legacyPluralValue,
+      );
+    }
+    if (options && typeof options !== 'string' && areAdvancedLangFnOptions(options)) {
       return processTranslationAdvanced(key, variables as Record<string, TeactNode>, options);
     }
-    return processTranslation(key, variables as Record<string, string | number>, options);
+    return processTranslation(key, variables as Record<string, string | number>, options as LangFnOptions | undefined);
   }) as LangFn;
   fn.code = language?.langCode || FORMATTERS_FALLBACK_LANG;
   fn.isRtl = language?.isRtl;
@@ -390,6 +401,7 @@ function createTranslationFn(): LangFn {
   fn.number = (value: number) => formatters?.number.format(value) || String(value);
   fn.internalFormatters = formatters!;
   fn.languageInfo = language!;
+  fn.timeFormat = currentTimeFormat;
   return fn;
 }
 
@@ -417,6 +429,74 @@ function getString(langKey: string, count: number) {
 
 export function getLangStringForLegacy(langKey: string, count = 0) {
   return getString(langKey, count);
+}
+
+function isLegacyLangCall(variables: unknown, options: unknown, pluralValue?: number) {
+  if (pluralValue !== undefined) return true;
+  if (typeof options === 'string') return true;
+  if (variables === undefined) return false;
+  return variables === null || typeof variables !== 'object' || Array.isArray(variables);
+}
+
+function formatLegacyValue(value: unknown, format?: string) {
+  if (value === undefined || value === null) return '';
+  if (format === 'i' && typeof value === 'number') {
+    return String(value).replace(/\d(?=(\d{3})+$)/g, '$& ');
+  }
+  return String(value);
+}
+
+function processLegacyTemplate(template: string, value: unknown, format?: string) {
+  const values = Array.isArray(value) ? value : [value];
+  let valueIndex = 0;
+
+  let result = template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name: string) => {
+    if (value && typeof value === 'object' && !Array.isArray(value) && name in value) {
+      return formatLegacyValue((value as Record<string, unknown>)[name], format);
+    }
+    const nextValue = values[valueIndex++];
+    return nextValue === undefined ? match : formatLegacyValue(nextValue, format);
+  });
+
+  valueIndex = 0;
+  result = result.replace(/%\d?\$?[sdf@]/g, () => {
+    const nextValue = values[valueIndex++];
+    return nextValue === undefined ? '' : formatLegacyValue(nextValue, format);
+  });
+
+  return result;
+}
+
+function processLegacyTranslation(
+  langKey: LangKey,
+  value?: unknown,
+  format?: string,
+  pluralValue?: number,
+) {
+  const count = pluralValue ?? (typeof value === 'number' ? value : 0);
+  const template = getString(langKey, count);
+  if (!template) {
+    const parts = String(langKey).split('.');
+    return parts[parts.length - 1];
+  }
+  if (value === undefined) return template;
+  return processLegacyTemplate(template, value, format);
+}
+
+export function oldTranslate(key: string, value?: any, format?: 'i', pluralValue?: number) {
+  return (getTranslationFn() as unknown as (...a: any[]) => string)(key, value, format, pluralValue);
+}
+
+export async function oldSetLanguage(langCode: string, callback?: () => void, _withFallback = false) {
+  await loadAndChangeLanguage(langCode, true);
+  callback?.();
+}
+
+export function setTimeFormat(timeFormat: TimeFormat) {
+  if (timeFormat === currentTimeFormat) return;
+  currentTimeFormat = timeFormat;
+  translationFn = createTranslationFn();
+  scheduleCallbacks();
 }
 
 function processTranslation(

@@ -1,7 +1,7 @@
 import type { ActionReturnType } from '../../types';
 
 import { formatCurrencyAsString } from '../../../util/formatCurrency';
-import * as langProvider from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
 import { addActionHandler, setGlobal } from '../../index';
 import { updateStarsBalance } from '../../reducers';
 import { updateTabState } from '../../reducers/tabs';

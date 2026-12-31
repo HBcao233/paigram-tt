@@ -9,7 +9,7 @@ import type { ISettings, LangCode } from '../../../types';
 import { SettingsScreens } from '../../../types';
 
 import { selectIsCurrentUserPremium } from '../../../global/selectors';
-import { oldSetLanguage } from '../../../util/oldLangProvider';
+import { oldSetLanguage } from '../../../util/localization';
 import { IS_TRANSLATION_SUPPORTED } from '../../../util/windowEnvironment';
 
 import useFlag from '../../../hooks/useFlag';

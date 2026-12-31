@@ -14,8 +14,8 @@ import { cancelScrollBlockingAnimation, isAnimatingScroll } from '../../../util/
 import { copyHtmlToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { compact, findLast } from '../../../util/iteratees';
-import * as langProvider from '../../../util/oldLangProvider';
-import { oldTranslate } from '../../../util/oldLangProvider';
+import * as langProvider from '../../../util/localization';
+import { oldTranslate } from '../../../util/localization';
 import { IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 import {
   getIsSavedDialog,
