@@ -284,7 +284,7 @@ export async function refreshFromCache(langCode: string) {
   }
 }
 
-export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?: boolean) {
+export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?: boolean): Promise<boolean> {
   if (shouldCheckCache) { // Can be removed when old lang provider is phased out. Cache is checked in `initLocalization`.
     const cachedData = await loadCachedLangData(langCode);
     if (cachedData) {
@@ -294,7 +294,7 @@ export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?:
 
   if (IS_MULTITAB_SUPPORTED) {
     await initialEstablishmentPromise;
-    if (!isCurrentTabMaster()) return undefined;
+    if (!isCurrentTabMaster()) return false;
   }
 
   const remoteLanguage = await callApi('fetchLanguage', {
@@ -307,7 +307,7 @@ export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?:
       // eslint-disable-next-line no-console
       console.warn('Failed to fetch language', langCode);
     }
-    return undefined;
+    return false;
   }
 
   return changeLanguage(remoteLanguage);
@@ -318,8 +318,8 @@ export function requestLangPackDifference(langCode: string) {
   fetchDifference();
 }
 
-export async function changeLanguage(newLanguage: ApiLanguage) {
-  if (langPack && language?.langCode === newLanguage.langCode) return;
+export async function changeLanguage(newLanguage: ApiLanguage): Promise<boolean> {
+  if (langPack && language?.langCode === newLanguage.langCode) return true;
 
   const cachedData = await loadCachedLangData(newLanguage.langCode);
   if (cachedData) {
@@ -330,7 +330,7 @@ export async function changeLanguage(newLanguage: ApiLanguage) {
   } else {
     if (IS_MULTITAB_SUPPORTED) {
       await initialEstablishmentPromise;
-      if (!isCurrentTabMaster()) return;
+      if (!isCurrentTabMaster()) return false;
     }
     const remoteLangPack = await callApi('fetchLangPack', {
       langPack: LANG_PACK,
@@ -339,7 +339,7 @@ export async function changeLanguage(newLanguage: ApiLanguage) {
     if (!remoteLangPack) {
       // eslint-disable-next-line no-console
       console.warn('Failed to fetch lang pack');
-      return;
+      return false;
     }
 
     updateLangPack({
@@ -358,6 +358,8 @@ export async function changeLanguage(newLanguage: ApiLanguage) {
   document.documentElement.lang = newLanguage.baseLangCode || newLanguage.langCode;
 
   scheduleCallbacks();
+
+  return true;
 }
 
 function createTranslationFn(): LangFn {
@@ -488,7 +490,9 @@ export function oldTranslate(key: string, value?: any, format?: 'i', pluralValue
 }
 
 export async function oldSetLanguage(langCode: string, callback?: () => void, _withFallback = false) {
-  await loadAndChangeLanguage(langCode, true);
+  const isSuccess = await loadAndChangeLanguage(langCode, true);
+  if (!isSuccess) return;
+
   callback?.();
 }
 

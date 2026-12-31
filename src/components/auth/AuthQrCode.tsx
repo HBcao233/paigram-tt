@@ -8,7 +8,7 @@ import type { GlobalState } from '../../global/types';
 import { STRICTERDOM_ENABLED } from '../../config';
 import { disableStrict, enableStrict } from '../../lib/fasterdom/stricterdom';
 import buildClassName from '../../util/buildClassName';
-import { oldSetLanguage } from '../../util/localization';
+import { loadAndChangeLanguage } from '../../util/localization';
 import { LOCAL_TGS_URLS } from '../common/helpers/animatedAssets';
 import { getSuggestedLanguage } from './helpers/getSuggestedLanguage';
 
@@ -128,10 +128,12 @@ const AuthCode = ({
   const handleLangChange = useCallback(() => {
     markIsLoading();
 
-    void oldSetLanguage(suggestedLanguage, () => {
+    void loadAndChangeLanguage(suggestedLanguage, true).then((isSuccess) => {
       unmarkIsLoading();
 
-      setSettingOption({ language: suggestedLanguage });
+      if (isSuccess) {
+        setSettingOption({ language: suggestedLanguage });
+      }
     });
   }, [markIsLoading, setSettingOption, suggestedLanguage, unmarkIsLoading]);
 

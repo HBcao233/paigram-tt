@@ -9,7 +9,7 @@ import type { ISettings, LangCode } from '../../../types';
 import { SettingsScreens } from '../../../types';
 
 import { selectIsCurrentUserPremium } from '../../../global/selectors';
-import { oldSetLanguage } from '../../../util/localization';
+import { loadAndChangeLanguage } from '../../../util/localization';
 import { IS_TRANSLATION_SUPPORTED } from '../../../util/windowEnvironment';
 
 import useFlag from '../../../hooks/useFlag';
@@ -67,8 +67,13 @@ const SettingsLanguage: FC<OwnProps & StateProps> = ({
     setSelectedLanguage(langCode);
     markIsLoading();
 
-    void oldSetLanguage(langCode as LangCode, () => {
+    void loadAndChangeLanguage(langCode, true).then((isSuccess) => {
       unmarkIsLoading();
+
+      if (!isSuccess) {
+        setSelectedLanguage(language);
+        return;
+      }
 
       setSettingOption({ language: langCode as LangCode });
     });

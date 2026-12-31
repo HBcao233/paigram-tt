@@ -6,7 +6,7 @@ import type { DeepLinkMethod } from './deepLinkParser';
 
 import { API_CHAT_TYPES, RE_PG_LINK } from '../config';
 import { tryParseDeepLink } from './deepLinkParser';
-import { oldSetLanguage } from './localization';
+import { loadAndChangeLanguage } from './localization';
 import { IS_BAD_URL_PARSER } from './windowEnvironment';
 
 export const processDeepLink = (url: string): boolean => {
@@ -230,7 +230,9 @@ function applyLanguageDeepLink(actions: GlobalActions, langCode: string) {
     language.langCode.toLowerCase() === langCode.toLowerCase()
   ))?.nativeName || langCode;
 
-  void oldSetLanguage(langCode as LangCode, () => {
+  void loadAndChangeLanguage(langCode, true).then((isSuccess) => {
+    if (!isSuccess) return;
+
     actions.setSettingOption({ language: langCode });
     actions.showNotification({ message: `Language switched to ${nativeName}` });
   });
