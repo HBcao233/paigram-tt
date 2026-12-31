@@ -1,4 +1,4 @@
-import { getActions } from '../global';
+import { getActions, getGlobal, type GlobalActions } from '../global';
 
 import type { ApiChatType, ApiFormattedText } from '../api/types';
 import type { LangCode } from '../types';
@@ -81,9 +81,7 @@ export const processDeepLink = (url: string): boolean => {
         actions.checkChatInvite({ hash: parsedLink.hash });
         return true;
       case 'setLanguageLink':
-        void oldSetLanguage(parsedLink.langCode as LangCode, () => {
-          actions.setSettingOption({ language: parsedLink.langCode });
-        });
+        applyLanguageDeepLink(actions, parsedLink.langCode);
         return true;
       default:
         break;
@@ -225,6 +223,18 @@ export const processDeepLink = (url: string): boolean => {
   }
   return true;
 };
+
+function applyLanguageDeepLink(actions: GlobalActions, langCode: string) {
+  const { languages } = getGlobal().settings;
+  const nativeName = languages?.find((language) => (
+    language.langCode.toLowerCase() === langCode.toLowerCase()
+  ))?.nativeName || langCode;
+
+  void oldSetLanguage(langCode as LangCode, () => {
+    actions.setSettingOption({ language: langCode });
+    actions.showNotification({ message: `Language switched to ${nativeName}` });
+  });
+}
 
 export function formatShareText(url?: string, text?: string, title?: string): ApiFormattedText {
   return {
