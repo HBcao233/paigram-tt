@@ -12,8 +12,8 @@ import type { IRadioOption } from './CheckboxGroup';
 import buildClassName from '../../util/buildClassName';
 import renderText from '../common/helpers/renderText';
 
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import Icon from '../common/icons/Icon';
 import Button from './Button';
@@ -77,7 +77,7 @@ const Checkbox: FC<OwnProps> = ({
   onCheck,
   onClickLabel,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const labelRef = useRef<HTMLLabelElement>(null);
   const [showNested, setShowNested] = useState(false);

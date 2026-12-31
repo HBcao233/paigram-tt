@@ -6,7 +6,7 @@ import React, {
 import buildClassName from '../../util/buildClassName';
 import buildStyle from '../../util/buildStyle';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from '../common/icons/Icon';
 
@@ -46,7 +46,7 @@ const Draggable: FC<OwnProps> = ({
   knobStyle,
   isDisabled,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
 
@@ -156,7 +156,7 @@ const Draggable: FC<OwnProps> = ({
 
       {!isDisabled && (
         <div
-          aria-label={lang('i18n_dragToSort')}
+          aria-label={lang('DragToSortAria')}
           tabIndex={0}
           role="button"
           className={buildClassName(styles.knob, 'div-button', 'draggable-knob')}

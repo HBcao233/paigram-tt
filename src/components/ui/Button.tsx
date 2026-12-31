@@ -6,8 +6,8 @@ import buildClassName from '../../util/buildClassName';
 import buildStyle from '../../util/buildStyle';
 import { IS_TOUCH_ENV, MouseButton } from '../../util/windowEnvironment';
 
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import Sparkles from '../common/Sparkles';
 import RippleEffect from './RippleEffect';
@@ -118,7 +118,7 @@ const Button: FC<OwnProps> = ({
     elementRef = ref;
   }
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [isClicked, setIsClicked] = useState(false);
 
@@ -178,7 +178,7 @@ const Button: FC<OwnProps> = ({
       {withSparkleEffect && <Sparkles preset="button" />}
       {isLoading ? (
         <div>
-          <span dir={isRtl ? 'auto' : undefined}>{lang('Cache.ClearProgress')}</span>
+          <span dir={isRtl ? 'auto' : undefined}>{lang('PleaseWait')}</span>
           <Spinner color={isText ? 'blue' : 'white'} />
         </div>
       ) : children}

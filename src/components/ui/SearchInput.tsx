@@ -10,7 +10,6 @@ import useFlag from '../../hooks/useFlag';
 import useInputFocusOnOpen from '../../hooks/useInputFocusOnOpen';
 import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import Icon from '../common/icons/Icon';
 import Button from './Button';
@@ -102,7 +101,6 @@ const SearchInput: FC<OwnProps> = ({
     }
   }, [focused, placeholder]); // Trick for setting focus when selecting a contact to search for
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -142,7 +140,7 @@ const SearchInput: FC<OwnProps> = ({
     <div
       className={buildClassName('SearchInput', className, isInputFocused && 'has-focus')}
       onClick={onClick}
-      dir={oldLang.isRtl ? 'rtl' : undefined}
+      dir={lang.isRtl ? 'rtl' : undefined}
     >
       <Transition
         name="fade"
@@ -165,7 +163,7 @@ const SearchInput: FC<OwnProps> = ({
         id={inputId}
         type="text"
         dir="auto"
-        placeholder={placeholder || oldLang('Search')}
+        placeholder={placeholder || lang('Search')}
         className="form-control"
         value={value}
         disabled={disabled}

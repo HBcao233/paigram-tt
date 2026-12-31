@@ -6,7 +6,7 @@ import type { TextPart } from '../../types';
 import buildClassName from '../../util/buildClassName';
 
 import useKeyboardListNavigation from '../../hooks/useKeyboardListNavigation';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from './Button';
 import Modal from './Modal';
@@ -48,7 +48,7 @@ const ConfirmDialog: FC<OwnProps> = ({
   onClose,
   onCloseAnimationEnd,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ const ConfirmDialog: FC<OwnProps> = ({
   return (
     <Modal
       className={buildClassName('confirm', className)}
-      title={(title || (!noDefaultTitle ? lang('Teamgram') : undefined))}
+      title={(title || (!noDefaultTitle ? lang('Telegram') : undefined))}
       header={header}
       isOpen={isOpen}
       onClose={onClose}
