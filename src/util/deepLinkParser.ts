@@ -1,6 +1,6 @@
 import type { ThreadId } from '../types';
 
-import { RE_PG_LINK } from '../config';
+import { RE_PG_LINK, TME_WEB_DOMAINS } from '../config';
 import { toChannelId } from '../global/helpers';
 import { ensureProtocol } from './browser/url';
 import { parseTimestampDuration } from './dates/timestamp';
