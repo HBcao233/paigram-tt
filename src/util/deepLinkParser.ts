@@ -108,6 +108,11 @@ interface JoinChatLink {
   hash: string;
 }
 
+interface SetLanguageLink {
+  type: 'setLanguageLink';
+  langCode: string;
+}
+
 type DeepLink =
   TelegramPassportLink |
   LoginCodeLink |
@@ -122,7 +127,8 @@ type DeepLink =
   PremiumMultigiftLink |
   ChatBoostLink |
   GiftUniqueLink |
-  JoinChatLink;
+  JoinChatLink |
+  SetLanguageLink;
 
 type BuilderParams<T extends DeepLink> = Record<keyof Omit<T, 'type'>, string | undefined>;
 type BuilderReturnType<T extends DeepLink> = T | undefined;
@@ -260,6 +266,8 @@ function parseTgLink(url: URL) {
       return buildGiftUniqueLink({ slug: queryParams.slug });
     case 'joinChatLink':
       return buildJoinChatLink({ hash: queryParams.invite });
+    case 'setLanguageLink':
+      return buildSetLanguageLink({ langCode: queryParams.lang });
     default:
       break;
   }
@@ -374,6 +382,8 @@ function parseHttpLink(url: URL) {
         : (pathParams[0] === 'joinchat' ? pathParams[1] : queryParams.invite);
       return buildJoinChatLink({ hash });
     }
+    case 'setLanguageLink':
+      return buildSetLanguageLink({ langCode: pathParams[1] });
     default:
       break;
   }
@@ -402,6 +412,7 @@ function getHttpDeepLinkType(
     if (method === 'boost') return 'chatBoostLink';
     if (method === 'nft') return 'giftUniqueLink';
     if (method === 'joinchat' && pathParams[1]) return 'joinChatLink';
+    if (method === 'setlanguage' && pathParams[1]) return 'setLanguageLink';
     if (method === 'c') {
       if (queryParams.boost !== undefined) return 'chatBoostLink';
       return 'privateChannelLink';
@@ -476,6 +487,9 @@ function getTgDeepLinkType(
       return 'giftUniqueLink';
     case 'join':
       if (queryParams.invite) return 'joinChatLink';
+      break;
+    case 'setlanguage':
+      if (queryParams.lang) return 'setLanguageLink';
       break;
     default:
       break;
@@ -694,6 +708,21 @@ function buildJoinChatLink(params: BuilderParams<JoinChatLink>): BuilderReturnTy
   return {
     type: 'joinChatLink',
     hash,
+  };
+}
+
+function buildSetLanguageLink(params: BuilderParams<SetLanguageLink>): BuilderReturnType<SetLanguageLink> {
+  const {
+    langCode,
+  } = params;
+
+  if (!langCode || !/^[a-zA-Z0-9-]+$/.test(langCode)) {
+    return undefined;
+  }
+
+  return {
+    type: 'setLanguageLink',
+    langCode,
   };
 }
 

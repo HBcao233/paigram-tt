@@ -1,10 +1,12 @@
 import { getActions } from '../global';
 
 import type { ApiChatType, ApiFormattedText } from '../api/types';
+import type { LangCode } from '../types';
 import type { DeepLinkMethod } from './deepLinkParser';
 
 import { API_CHAT_TYPES, RE_PG_LINK } from '../config';
 import { tryParseDeepLink } from './deepLinkParser';
+import { oldSetLanguage } from './oldLangProvider';
 import { IS_BAD_URL_PARSER } from './windowEnvironment';
 
 export const processDeepLink = (url: string): boolean => {
@@ -77,6 +79,11 @@ export const processDeepLink = (url: string): boolean => {
         return true;
       case 'joinChatLink':
         actions.checkChatInvite({ hash: parsedLink.hash });
+        return true;
+      case 'setLanguageLink':
+        void oldSetLanguage(parsedLink.langCode as LangCode, () => {
+          actions.setSettingOption({ language: parsedLink.langCode });
+        });
         return true;
       default:
         break;
