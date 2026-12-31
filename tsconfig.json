@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    // We don't care about this since Webpack runs Babel after TypeScript
     "target": "esnext",
     "lib": [
       "dom",
@@ -15,7 +14,6 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "esnext",
-    "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
@@ -26,8 +24,5 @@
     "tests",
     "plugins",
     "dev",
-    "webpack.config.ts",
-    "webpack-electron.config.ts",
-    "babel.config.js",
   ]
 }
