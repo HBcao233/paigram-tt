@@ -1715,6 +1715,9 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'MessageTimerShortDays': {
     'count': V;
   };
+  'MessageTimerShortMinutes': {
+    'count': V;
+  };
   'LiveLocationUpdatedTodayAt': {
     'time': V;
   };

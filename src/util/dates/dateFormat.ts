@@ -3,7 +3,17 @@ import type { TimeFormat } from '../../types';
 import type { LangFn } from '../localization';
 
 import withCache from '../withCache';
-import { getDays } from './units';
+import {
+  formatCountdownShort as formatCountdownShortNew,
+  formatTimeDuration as formatTimeDurationNew,
+} from './duration';
+
+export {
+  formatCountdown,
+  formatMediaDuration,
+  formatShortDuration,
+  formatVoiceRecordDuration,
+} from './duration';
 
 const WEEKDAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS_FULL = [
@@ -86,40 +96,8 @@ export function formatMonthAndYear(lang: OldLangFn, date: Date, isShort = false)
   return formatDateToString(date, lang.code, false, isShort ? 'short' : 'long', true);
 }
 
-export function formatCountdown(
-  lang: LangFn,
-  secondsLeft: number,
-) {
-  const days = getDays(secondsLeft);
-  if (secondsLeft < 0) {
-    return 0;
-  } else if (days < 1) {
-    return formatMediaDuration(secondsLeft);
-  } else if (days < 7) {
-    const count = days;
-    return lang('Days', { count }, { pluralValue: count });
-  } else if (days < 30) {
-    const count = Math.floor(days / 7);
-    return lang('Weeks', { count }, { pluralValue: count });
-  } else if (days < 365) {
-    const count = Math.floor(days / 30);
-    return lang('Months', { count }, { pluralValue: count });
-  } else {
-    const count = Math.floor(days / 365);
-    return lang('Years', { count }, { pluralValue: count });
-  }
-}
-
 export function formatCountdownShort(lang: OldLangFn, msLeft: number): string {
-  if (msLeft < 60 * 1000) {
-    return Math.ceil(msLeft / 1000).toString();
-  } else if (msLeft < 60 * 60 * 1000) {
-    return Math.ceil(msLeft / (60 * 1000)).toString();
-  } else if (msLeft < MILLISECONDS_IN_DAY) {
-    return lang('MessageTimer.ShortHours', Math.ceil(msLeft / (60 * 60 * 1000)));
-  } else {
-    return lang('MessageTimer.ShortDays', Math.ceil(msLeft / MILLISECONDS_IN_DAY));
-  }
+  return formatCountdownShortNew(lang as unknown as LangFn, msLeft);
 }
 
 export function formatLastUpdated(lang: OldLangFn, currentTime: number, lastUpdated = currentTime) {
@@ -160,45 +138,8 @@ export function formatRelativeTime(lang: OldLangFn, currentTime: number, lastUpd
   return lang('Time.AtDate', formatFullDate(lang, lastUpdatedDate));
 }
 
-type DurationType = 'Seconds' | 'Minutes' | 'Hours' | 'Days' | 'Weeks';
-
 export function formatTimeDuration(lang: OldLangFn, duration: number, showLast = 2) {
-  if (!duration) {
-    return undefined;
-  }
-
-  const durationRecords: { duration: number; type: DurationType }[] = [];
-  const labels = [
-    { multiplier: 1, type: 'Seconds' },
-    { multiplier: 60, type: 'Minutes' },
-    { multiplier: 60, type: 'Hours' },
-    { multiplier: 24, type: 'Days' },
-    { multiplier: 7, type: 'Weeks' },
-  ] as Array<{ multiplier: number; type: DurationType }>;
-  let t = 1;
-  labels.forEach((label, idx) => {
-    t *= label.multiplier;
-
-    if (duration < t) {
-      return;
-    }
-
-    const modulus = labels[idx === (labels.length - 1) ? idx : idx + 1].multiplier!;
-    durationRecords.push({
-      duration: Math.floor((duration / t) % modulus),
-      type: label.type,
-    });
-  });
-
-  const out = durationRecords.slice(-showLast).reverse();
-  for (let i = out.length - 1; i >= 0; --i) {
-    if (out[i].duration === 0) {
-      out.splice(i, 1);
-    }
-  }
-
-  // TODO In arabic we don't use "," as delimiter rather we use "and" each time
-  return out.map((part) => lang(part.type, part.duration, 'i')).join(', ');
+  return formatTimeDurationNew(lang as unknown as LangFn, duration, showLast);
 }
 
 export function formatHumanDate(
@@ -257,54 +198,6 @@ export function formatMediaDateTime(
   const date = typeof datetime === 'number' ? new Date(datetime) : datetime;
 
   return `${formatHumanDate(lang, date, true, undefined, isUpperFirst)}, ${formatTime(lang, date)}`;
-}
-
-export function formatMediaDuration(duration: number, maxValue?: number) {
-  const hours = Math.floor(duration / 3600);
-  const minutes = Math.floor((duration % 3600) / 60);
-  const seconds = Math.floor(duration % 3600 % 60);
-
-  const maxHours = maxValue ? Math.floor(maxValue / 3600) : 0;
-  const maxMinutes = maxValue ? Math.floor((maxValue % 3600) / 60) : 0;
-  let string = '';
-  if (hours > 0 || maxHours > 0) {
-    string += `${String(hours).padStart(2, '0')}:`;
-    string += `${String(minutes).padStart(2, '0')}:`;
-  } else if (maxMinutes >= 10) {
-    string += `${String(minutes).padStart(2, '0')}:`;
-  } else {
-    string += `${String(minutes)}:`;
-  }
-  string += String(seconds).padStart(2, '0');
-
-  return string;
-}
-
-export function formatVoiceRecordDuration(durationInMs: number) {
-  const parts = [];
-
-  let milliseconds = durationInMs % 1000;
-  durationInMs -= milliseconds;
-  milliseconds = Math.floor(milliseconds / 10);
-
-  durationInMs = Math.floor(durationInMs / 1000);
-  const seconds = durationInMs % 60;
-  durationInMs -= seconds;
-
-  durationInMs = Math.floor(durationInMs / 60);
-  const minutes = durationInMs % 60;
-  durationInMs -= minutes;
-
-  durationInMs = Math.floor(durationInMs / 60);
-  const hours = durationInMs % 60;
-
-  if (hours > 0) {
-    parts.push(String(hours).padStart(2, '0'));
-  }
-  parts.push(String(minutes).padStart(hours > 0 ? 2 : 1, '0'));
-  parts.push(String(seconds).padStart(2, '0'));
-
-  return `${parts.join(':')},${String(milliseconds).padStart(2, '0')}`;
 }
 
 const formatDayToStringWithCache = withCache((
@@ -379,30 +272,6 @@ export function formatDateAtTime(
   const formattedDate = formatDateToString(date, lang.code, noYear);
 
   return lang('formatDateAtTime', [formattedDate, time]);
-}
-
-export function formatShortDuration(lang: LangFn, duration: number) {
-  if (duration < 0) {
-    return lang('RightNow');
-  }
-
-  if (duration < 60) {
-    const count = Math.ceil(duration);
-    return lang('Seconds', { count }, { pluralValue: duration });
-  }
-
-  if (duration < 60 * 60) {
-    const count = Math.ceil(duration / 60);
-    return lang('Minutes', { count }, { pluralValue: count });
-  }
-
-  if (duration < 60 * 60 * 24) {
-    const count = Math.ceil(duration / (60 * 60));
-    return lang('Hours', { count }, { pluralValue: count });
-  }
-
-  const count = Math.ceil(duration / (60 * 60 * 24));
-  return lang('Days', { count }, { pluralValue: count });
 }
 
 function isValidDate(day: number, month: number, year = 2021): boolean {

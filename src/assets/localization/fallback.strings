@@ -1191,6 +1191,8 @@
 "Years_other" = "{count} years";
 "MessageTimerShortHours" = "{count}h";
 "MessageTimerShortDays" = "{count}d";
+"MessageTimerShortMinutes_one" = "{count}m";
+"MessageTimerShortMinutes_other" = "{count}m";
 "LiveLocationUpdatedJustNow" = "updated just now";
 "LiveLocationUpdatedMinutesAgo_one" = "updated 1 minute ago";
 "LiveLocationUpdatedMinutesAgo_other" = "updated {count} minutes ago";
