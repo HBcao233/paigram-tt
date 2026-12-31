@@ -8,6 +8,7 @@ import type {
   LangPackStringValueRegular,
 } from '../../api/types';
 import type { TextFilter } from '../../components/common/helpers/renderText';
+import type { TimeFormat } from '../../types';
 import type {
   LangPairPluralWithVariables,
   LangPairWithVariables,
@@ -159,7 +160,7 @@ export type LangFn = {
   isRtl?: boolean;
   code: string;
   pluralCode: string;
-  timeFormat?: string;
+  timeFormat?: TimeFormat;
   languageInfo: ApiLanguage;
 };
 

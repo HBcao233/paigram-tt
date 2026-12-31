@@ -1419,6 +1419,9 @@ export interface LangPair {
   'PeerChannel': undefined;
   'WebAppCollapse': undefined;
   'GiftSent': undefined;
+  'JustNowAgo': undefined;
+  'ShortNow': undefined;
+  'StoryRepliesLockedButton': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -1583,6 +1586,12 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'SlowModeHint': {
     'time': V;
   };
+  'SlowModePlaceholder': {
+    'timer': V;
+  };
+  'StealthModeComposerPlaceholder': {
+    'timer': V;
+  };
   'ErrorFloodTime': {
     'time': V;
   };
@@ -1719,6 +1728,15 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'LiveLocationUpdatedTodayAt': {
+    'time': V;
+  };
+  'LiveLocationUpdatedYesterdayAt': {
+    'time': V;
+  };
+  'LiveLocationUpdatedAtDate': {
+    'date': V;
+  };
+  'TimeIn': {
     'time': V;
   };
   'MediaViewDownloading': {
@@ -2376,6 +2394,15 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'LiveLocationUpdatedMinutesAgo': {
+    'count': V;
+  };
+  'LiveLocationUpdatedHoursAgo': {
+    'count': V;
+  };
+  'ShortMinutesAgo': {
+    'count': V;
+  };
+  'ShortHoursAgo': {
     'count': V;
   };
   'Seconds': {

@@ -118,7 +118,7 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
       >
         {!isCurrentUserPremium ? lang('UnlockStealthMode')
           : isOnCooldown
-            ? (<TextTimer langKey="AvailableIn" endsAt={stealthMode!.cooldownUntil!} onEnd={handleTimerEnds} />)
+            ? (<TextTimer endsAt={stealthMode!.cooldownUntil!} onEnd={handleTimerEnds} />)
             : lang('EnableStealthMode')}
       </Button>
     </Modal>
