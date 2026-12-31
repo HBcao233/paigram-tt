@@ -123,7 +123,7 @@ function replaceEmojis(textParts: TextPart[], size: 'big' | 'small', type: 'jsx'
         emojiResult.push(emoji);
       } else {
         const baseSrcUrl = IS_PACKAGED_ELECTRON ? BASE_URL : '.';
-        const src = `${baseSrcUrl}/img-apple-${size === 'big' ? '160' : '64'}/${code}.png`;
+        const src = `${baseSrcUrl}/img-apple-${size === 'big' ? '160' : '64'}/${code}.avif`;
         const className = buildClassName(
           'emoji',
           size === 'small' && 'emoji-small',
