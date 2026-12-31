@@ -339,6 +339,7 @@
 "DescriptionInfo" = "You can provide an optional description for your channel.";
 "GroupInfoParticipantCount_one" = "1 member";
 "GroupInfoParticipantCount_other" = "{count} members";
+"GroupInfoTitle" = "Group Info";
 "ChannelIntroCreateChannel" = "Create Channel";
 "NewMessageTitle" = "New Message";
 "ChatListSearchNoResults" = "No Results";
@@ -1096,6 +1097,12 @@
 "LastSeenTodayAt" = "last seen today at {time}";
 "LastSeenYesterdayAt" = "last seen yesterday at {time}";
 "LastSeenAtDate" = "last seen {date}";
+"TimeJustNow" = "just now";
+"TimeMinutesAgo_one" = "1 minute ago";
+"TimeMinutesAgo_other" = "{count} minutes ago";
+"TimeTodayAt" = "today at {time}";
+"TimeYesterdayAt" = "yesterday at {time}";
+"TimeAtDate" = "{date}";
 "Online" = "online";
 "Lately" = "last seen recently";
 "VoipMutedTapedForSpeak" = "You asked to speak";

@@ -53,6 +53,63 @@ let formatters: LangFormatters | undefined;
 let langPack: LangPack | undefined;
 let fallbackLangPack: LangPack | undefined;
 
+const LEGACY_KEY_ALIASES: Record<string, string> = {
+  groupinfolabeladmin: 'ChannelAdmin',
+  groupinfolabelowner: 'ChannelCreator',
+  groupinfotitle: 'GroupInfoTitle',
+  lastseenminutesago: 'LastSeenMinutesAgo',
+  timeminutesago: 'TimeMinutesAgo',
+  timejustnow: 'TimeJustNow',
+  timetodayat: 'TimeTodayAt',
+  timeyesterdayat: 'TimeYesterdayAt',
+  timeatdate: 'TimeAtDate',
+};
+
+function normalizeLangKey(key: string) {
+  return key.replace(/^lng_/i, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+}
+
+const normalizedStringsCache = new WeakMap<object, Record<string, LangPackStringValue>>();
+function getNormalizedStrings(strings: LangPack['strings']) {
+  let normalizedStrings = normalizedStringsCache.get(strings);
+  if (!normalizedStrings) {
+    normalizedStrings = {};
+    Object.entries(strings).forEach(([key, value]) => {
+      normalizedStrings![normalizeLangKey(key)] = value;
+    });
+    normalizedStringsCache.set(strings, normalizedStrings);
+  }
+  return normalizedStrings;
+}
+
+function findLangString(langKey: string) {
+  const exactValue = langPack?.strings[langKey]
+    || fallbackLangPack?.strings[langKey]
+    || initialStrings[langKey as LangKey];
+  if (exactValue) return exactValue;
+
+  const normalizedKey = normalizeLangKey(langKey);
+  const aliasKey = LEGACY_KEY_ALIASES[normalizedKey];
+  if (aliasKey) {
+    const aliasValue = langPack?.strings[aliasKey]
+      || fallbackLangPack?.strings[aliasKey]
+      || getNormalizedStrings(fallbackLangPack?.strings || {})[normalizeLangKey(aliasKey)];
+    if (aliasValue) return aliasValue;
+  }
+
+  if (langPack) {
+    const value = getNormalizedStrings(langPack.strings)[normalizedKey];
+    if (value) return value;
+  }
+
+  if (fallbackLangPack) {
+    const value = getNormalizedStrings(fallbackLangPack.strings)[normalizedKey];
+    if (value) return value;
+  }
+
+  return undefined;
+}
+
 let translationFn = createTranslationFn();
 
 const {
@@ -340,15 +397,12 @@ export function getTranslationFn(): LangFn {
   return translationFn;
 }
 
-function getString(langKey: LangKey, count: number) {
-  let langPackStringValue = langPack?.strings[langKey];
-
-  if (!langPackStringValue && !fallbackLangPack) {
+function getString(langKey: string, count: number) {
+  if (!langPack && !fallbackLangPack) {
     loadFallbackPack();
   }
 
-  langPackStringValue ||= fallbackLangPack?.strings[langKey];
-  langPackStringValue ||= initialStrings[langKey];
+  const langPackStringValue = findLangString(langKey);
 
   if (!langPackStringValue || isDeletedLangString(langPackStringValue)) return undefined;
 
@@ -359,6 +413,10 @@ function getString(langKey: LangKey, count: number) {
     : langPackStringValue;
 
   return string;
+}
+
+export function getLangStringForLegacy(langKey: string, count = 0) {
+  return getString(langKey, count);
 }
 
 function processTranslation(
