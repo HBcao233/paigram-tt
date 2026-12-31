@@ -124,7 +124,9 @@ function resetHistory() {
     onBack: () => window.history.back(),
   }];
 
-  window.history.replaceState({ index: 0, historyUniqueSessionId }, '', PATH_BASE);
+  // Preserve the hash: at startup it may contain an incoming deep link (`tgaddr`) or a chat link.
+  // This module is evaluated before the initial location hash is parsed, so wiping it here loses the link.
+  window.history.replaceState({ index: 0, historyUniqueSessionId }, '', `${PATH_BASE}${window.location.hash}`);
 }
 
 resetHistory();

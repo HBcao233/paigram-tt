@@ -136,10 +136,23 @@ type PublicMessageLinkBuilderParams = Omit<BuilderParams<PublicMessageLink>, 'is
   single?: string;
 };
 
-const ELIGIBLE_HOSTNAMES = new Set(['teamgram.me']);
+const ELIGIBLE_HOSTNAMES = TME_WEB_DOMAINS;
 
 export function isDeepLink(link: string): boolean {
-  return Boolean(link.match(RE_PG_LINK));
+  if (link.match(RE_PG_LINK)) {
+    return true;
+  }
+
+  return isEligibleHttpLink(link);
+}
+
+export function isEligibleHttpLink(link: string): boolean {
+  try {
+    const url = new URL(ensureProtocol(link));
+    return (url.protocol === 'https:' || url.protocol === 'http:') && ELIGIBLE_HOSTNAMES.has(url.hostname);
+  } catch (err) {
+    return false;
+  }
 }
 
 export function tryParseDeepLink(link: string): DeepLink | undefined {
@@ -355,6 +368,12 @@ function parseHttpLink(url: URL) {
         slug,
       });
     }
+    case 'joinChatLink': {
+      const hash = pathParams[0].startsWith('+')
+        ? pathParams[0].slice(1)
+        : (pathParams[0] === 'joinchat' ? pathParams[1] : queryParams.invite);
+      return buildJoinChatLink({ hash });
+    }
     default:
       break;
   }
@@ -370,6 +389,8 @@ function getHttpDeepLinkType(
   if (len === 1) {
     if (method === 'share') return 'shareLink';
     if (method === 'boost' || queryParams.boost !== undefined) return 'chatBoostLink';
+    if (method === 'join' && queryParams.invite) return 'joinChatLink';
+    if (method.startsWith('+') && method.length > 1) return 'joinChatLink';
 
     if (isUsernameValid(method)) {
       return 'publicUsernameOrBotLink';
@@ -380,6 +401,7 @@ function getHttpDeepLinkType(
     if (method === 'm') return 'businessChatLink';
     if (method === 'boost') return 'chatBoostLink';
     if (method === 'nft') return 'giftUniqueLink';
+    if (method === 'joinchat' && pathParams[1]) return 'joinChatLink';
     if (method === 'c') {
       if (queryParams.boost !== undefined) return 'chatBoostLink';
       return 'privateChannelLink';
