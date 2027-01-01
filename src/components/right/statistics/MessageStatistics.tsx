@@ -40,11 +40,11 @@ async function ensureLovelyChart() {
   return lovelyChartPromise;
 }
 
-const GRAPH_TITLES: Record<string, RegularLangKey> = {
+const GRAPH_TITLES = {
   viewsGraph: 'StatsMessageInteractionsTitle',
-  reactionsGraph: 'ReactionsByEmotionChartTitle',
-};
-const GRAPHS = Object.keys(GRAPH_TITLES) as (keyof ApiPostStatistics)[];
+  reactionsGraph: 'Reactions',
+} as const satisfies Partial<Record<keyof ApiPostStatistics, RegularLangKey>>;
+const GRAPHS = Object.keys(GRAPH_TITLES) as (keyof typeof GRAPH_TITLES)[];
 
 export type OwnProps = {
   chatId: string;
@@ -93,7 +93,7 @@ function Statistics({
     }
 
     GRAPHS.forEach((name) => {
-      const graph = statistics[name as keyof typeof statistics];
+      const graph = statistics[name];
       const isAsync = typeof graph === 'string';
 
       if (isAsync) {
@@ -116,7 +116,7 @@ function Statistics({
       }
 
       GRAPHS.forEach((name, index: number) => {
-        const graph = statistics[name as keyof typeof statistics];
+        const graph = statistics[name];
         const isAsync = typeof graph === 'string';
 
         if (isAsync || loadedCharts.current.includes(name)) {

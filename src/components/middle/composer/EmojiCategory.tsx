@@ -16,6 +16,18 @@ import useLang from '../../../hooks/useLang';
 
 import EmojiButton from './EmojiButton';
 
+const CATEGORY_LANG_KEYS: Record<string, RegularLangKey | undefined> = {
+  [RECENT_SYMBOL_SET_ID]: 'RecentStickers',
+  people: 'Emoji1',
+  nature: 'Emoji2',
+  foods: 'Emoji3',
+  activity: 'Emoji4',
+  places: 'Emoji5',
+  objects: 'Emoji6',
+  symbols: 'Emoji7',
+  flags: 'Emoji8',
+};
+
 const EMOJIS_PER_ROW_ON_DESKTOP = 8;
 const EMOJI_MARGIN = 0.625 * REM;
 const EMOJI_VERTICAL_MARGIN = 0.25 * REM;
@@ -52,6 +64,8 @@ const EmojiCategory: FC<OwnProps> = ({
   const height = Math.ceil(category.emojis.length / emojisPerRow)
     * (EMOJI_SIZE_PICKER + (isMobile ? EMOJI_VERTICAL_MARGIN_MOBILE : EMOJI_VERTICAL_MARGIN));
 
+  const titleKey = CATEGORY_LANG_KEYS[category.id];
+
   return (
     <div
       ref={ref}
@@ -61,7 +75,7 @@ const EmojiCategory: FC<OwnProps> = ({
     >
       <div className="symbol-set-header">
         <p className="symbol-set-name" dir="auto">
-          {lang((category.id === RECENT_SYMBOL_SET_ID ? 'RecentStickers' : `Emoji${index}`) as RegularLangKey)}
+          {titleKey ? lang(titleKey) : category.name}
         </p>
       </div>
       <div

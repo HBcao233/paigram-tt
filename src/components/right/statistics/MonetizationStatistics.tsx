@@ -39,11 +39,11 @@ async function ensureLovelyChart() {
   return lovelyChartPromise;
 }
 
-const MONETIZATION_GRAPHS_TITLES: Record<string, RegularLangKey> = {
+const MONETIZATION_GRAPHS_TITLES = {
   topHoursGraph: 'ChannelStatsGraphViewsByHours',
   revenueGraph: 'ChannelEarnChartRevenue',
-};
-const MONETIZATION_GRAPHS = Object.keys(MONETIZATION_GRAPHS_TITLES) as (keyof ApiChannelMonetizationStatistics)[];
+} as const satisfies Partial<Record<keyof ApiChannelMonetizationStatistics, RegularLangKey>>;
+const MONETIZATION_GRAPHS = Object.keys(MONETIZATION_GRAPHS_TITLES) as (keyof typeof MONETIZATION_GRAPHS_TITLES)[];
 
 type StateProps = {
   chatId: string;
@@ -107,7 +107,7 @@ const MonetizationStatistics = ({
       }
 
       MONETIZATION_GRAPHS.forEach((name, index: number) => {
-        const graph = statistics[name as keyof typeof statistics];
+        const graph = statistics[name];
         const isAsync = typeof graph === 'string';
 
         if (isAsync || loadedCharts.current.includes(name)) {

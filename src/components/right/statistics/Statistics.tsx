@@ -48,7 +48,7 @@ async function ensureLovelyChart() {
   return lovelyChartPromise;
 }
 
-const CHANNEL_GRAPHS_TITLES: Record<string, RegularLangKey> = {
+const CHANNEL_GRAPHS_TITLES = {
   growthGraph: 'ChannelStatsGraphGrowth',
   followersGraph: 'ChannelStatsGraphFollowers',
   muteGraph: 'ChannelStatsGraphNotifications',
@@ -60,18 +60,18 @@ const CHANNEL_GRAPHS_TITLES: Record<string, RegularLangKey> = {
   reactionsByEmotionGraph: 'ChannelStatsGraphReactions',
   storyInteractionsGraph: 'ChannelStatsGraphStories',
   storyReactionsByEmotionGraph: 'ChannelStatsGraphStoriesReactions',
-};
-const CHANNEL_GRAPHS = Object.keys(CHANNEL_GRAPHS_TITLES) as (keyof ApiChannelStatistics)[];
+} as const satisfies Partial<Record<keyof ApiChannelStatistics, RegularLangKey>>;
+const CHANNEL_GRAPHS = Object.keys(CHANNEL_GRAPHS_TITLES) as (keyof typeof CHANNEL_GRAPHS_TITLES)[];
 
-const GROUP_GRAPHS_TITLES: Record<string, RegularLangKey> = {
+const GROUP_GRAPHS_TITLES = {
   growthGraph: 'StatsGroupGrowthTitle',
   membersGraph: 'StatsGroupMembersTitle',
   languagesGraph: 'StatsGroupLanguagesTitle',
   messagesGraph: 'StatsGroupMessagesTitle',
   actionsGraph: 'StatsGroupActionsTitle',
   topHoursGraph: 'StatsGroupTopHoursTitle',
-};
-const GROUP_GRAPHS = Object.keys(GROUP_GRAPHS_TITLES) as (keyof ApiGroupStatistics)[];
+} as const satisfies Partial<Record<keyof ApiGroupStatistics, RegularLangKey>>;
+const GROUP_GRAPHS = Object.keys(GROUP_GRAPHS_TITLES) as (keyof typeof GROUP_GRAPHS_TITLES)[];
 
 export type OwnProps = {
   chatId: string;
@@ -109,11 +109,9 @@ const Statistics: FC<OwnProps & StateProps> = ({
   }, [chatId, loadStatistics, isGroup]);
 
   const graphs = useMemo(() => {
-    return isGroup ? GROUP_GRAPHS : CHANNEL_GRAPHS;
-  }, [isGroup]);
-
-  const graphTitles = useMemo(() => {
-    return isGroup ? GROUP_GRAPHS_TITLES : CHANNEL_GRAPHS_TITLES;
+    return isGroup
+      ? GROUP_GRAPHS.map((name) => ({ name, title: GROUP_GRAPHS_TITLES[name] }))
+      : CHANNEL_GRAPHS.map((name) => ({ name, title: CHANNEL_GRAPHS_TITLES[name] }));
   }, [isGroup]);
 
   // Load async graphs
@@ -122,7 +120,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
       return;
     }
 
-    graphs.forEach((name) => {
+    graphs.forEach(({ name }) => {
       const graph = statistics[name as keyof typeof statistics];
       const isAsync = typeof graph === 'string';
 
@@ -151,7 +149,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
         return;
       }
 
-      graphs.forEach((name, index: number) => {
+      graphs.forEach(({ name, title }, index: number) => {
         const graph = statistics[name as keyof typeof statistics];
         const isAsync = typeof graph === 'string';
 
@@ -170,7 +168,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
         LovelyChart.create(
           containerRef.current!.children[index],
           {
-            title: lang(graphTitles[name]),
+            title: lang(title),
             ...zoomToken ? {
               onZoom: (x: number) => callApi('fetchStatisticsAsyncGraph', { token: zoomToken, x, dcId }),
               zoomOutLabel: lang('GraphZoomOut'),
@@ -187,7 +185,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
       forceUpdate();
     })();
   }, [
-    graphs, graphTitles, isReady, statistics, lang, chatId, loadStatisticsAsyncGraph, dcId, forceUpdate,
+    graphs, isReady, statistics, lang, chatId, loadStatisticsAsyncGraph, dcId, forceUpdate,
   ]);
 
   return (
@@ -203,8 +201,8 @@ const Statistics: FC<OwnProps & StateProps> = ({
       {!loadedCharts.current.length && <Loading />}
 
       <div ref={containerRef}>
-        {graphs.map((graph) => (
-          <div key={graph} className={buildClassName(styles.graph, styles.hidden)} />
+        {graphs.map(({ name }) => (
+          <div key={name} className={buildClassName(styles.graph, styles.hidden)} />
         ))}
       </div>
 

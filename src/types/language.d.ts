@@ -2726,18 +2726,6 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'ChannelVisibilityConfirmMakePrivateChannel': {
     'currentUsername': V;
   };
-  'AttachmentReplacePhoto': {
-    'count': V;
-  };
-  'AttachmentReplaceVideo': {
-    'count': V;
-  };
-  'AttachmentReplaceAudio': {
-    'count': V;
-  };
-  'AttachmentReplaceFile': {
-    'count': V;
-  };
   'UnconfirmedAuthDeniedMessage': {
     'location': V;
   };
@@ -2751,24 +2739,6 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
     'level': V;
   };
   'GiveawayStarsPrepaidTitle': {
-    'count': V;
-  };
-  'GiveawayStarsPrepaidDesc': {
-    'count': V;
-  };
-  'BoostingTelegramPremiumCountPlural': {
-    'count': V;
-  };
-  'PrepaidGiveawayMonths': {
-    'count': V;
-  };
-  'BoostingBoostsCount': {
-    'count': V;
-  };
-  'BoostingGiftsCount': {
-    'count': V;
-  };
-  'ShowVotes': {
     'count': V;
   };
 }
@@ -2879,6 +2849,36 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'PeerInfoAllowedReactionsMaxCountValue': {
+    'count': V;
+  };
+  'AttachmentReplacePhoto': {
+    'count': V;
+  };
+  'AttachmentReplaceVideo': {
+    'count': V;
+  };
+  'AttachmentReplaceAudio': {
+    'count': V;
+  };
+  'AttachmentReplaceFile': {
+    'count': V;
+  };
+  'GiveawayStarsPrepaidDesc': {
+    'count': V;
+  };
+  'BoostingTelegramPremiumCountPlural': {
+    'count': V;
+  };
+  'PrepaidGiveawayMonths': {
+    'count': V;
+  };
+  'BoostingBoostsCount': {
+    'count': V;
+  };
+  'BoostingGiftsCount': {
+    'count': V;
+  };
+  'ShowVotes': {
     'count': V;
   };
   'CanJoin': {

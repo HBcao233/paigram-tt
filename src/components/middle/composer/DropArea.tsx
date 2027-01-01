@@ -7,6 +7,7 @@ import type { ApiMessage } from '../../../api/types';
 import { canReplaceMessageMedia } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
 import captureEscKeyListener from '../../../util/captureEscKeyListener';
+import { validateFiles } from '../../../util/files';
 import buildAttachment from './helpers/buildAttachment';
 import getFilesFromDataTransferItems from './helpers/getFilesFromDataTransferItems';
 
@@ -45,42 +46,58 @@ const DropArea: FC<OwnProps> = ({
   const hideTimeoutRef = useRef<number>(null);
   const prevWithQuick = usePreviousDeprecated(withQuick);
   const { shouldRender, transitionClassNames } = useShowTransitionDeprecated(isOpen);
-  const isInAlbum = editingMessage && editingMessage?.groupedId;
 
   useEffect(() => (isOpen ? captureEscKeyListener(onHide) : undefined), [isOpen, onHide]);
+
+  async function validateReplacement(files: File[]) {
+    if (!editingMessage) return true;
+
+    if (files.length !== 1) {
+      showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: files.length }) });
+      return false;
+    }
+
+    const attachment = await buildAttachment(files[0].name, files[0]);
+    const canReplace = canReplaceMessageMedia(editingMessage, attachment);
+    const blobUrls = new Set([attachment.blobUrl, attachment.compressedBlobUrl, attachment.previewBlobUrl]);
+    blobUrls.forEach((url) => {
+      if (url) URL.revokeObjectURL(url);
+    });
+    if (!canReplace) {
+      showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: files.length }) });
+    }
+
+    return canReplace;
+  }
 
   const handleFilesDrop = useLastCallback(async (e: React.DragEvent<HTMLDivElement>) => {
     const { dataTransfer: dt } = e;
     let files: File[] = [];
 
     if (dt.files && dt.files.length > 0 && (!dt.items || !dt.items.length)) {
-      files = files.concat(Array.from(dt.files));
+      files = files.concat(validateFiles(dt.files) ?? []);
     } else if (dt.items && dt.items.length > 0) {
       const folderFiles = await getFilesFromDataTransferItems(dt.items);
-      const newAttachment = folderFiles && await buildAttachment(folderFiles[0].name, folderFiles[0]);
-      const canReplace = editingMessage && newAttachment && canReplaceMessageMedia(editingMessage, newAttachment);
-
-      if (canReplace) {
-        showNotification({
-          message: lang('MediaReplaceInvalidError', undefined, { pluralValue: isInAlbum ? files.length : 1 }),
-        });
-        return;
-      }
       if (folderFiles?.length) {
         files = files.concat(folderFiles);
       }
     }
 
+    if (!await validateReplacement(files)) return;
+
     onHide();
     onFileSelect(files, withQuick ? false : undefined);
   });
 
-  const handleQuickFilesDrop = useLastCallback((e: React.DragEvent<HTMLDivElement>) => {
+  const handleQuickFilesDrop = useLastCallback(async (e: React.DragEvent<HTMLDivElement>) => {
     const { dataTransfer: dt } = e;
+    const files = validateFiles(dt.files);
 
-    if (dt.files && dt.files.length > 0) {
+    if (files?.length) {
+      if (!await validateReplacement(files)) return;
+
       onHide();
-      onFileSelect(Array.from(dt.files), true);
+      onFileSelect(files, true);
     }
   });
 
