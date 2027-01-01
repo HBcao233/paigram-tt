@@ -17,7 +17,8 @@ import {
   selectTopic,
 } from '../../../global/selectors';
 import { ensureProtocol } from '../../../util/browser/url';
-import { formatDateTimeToString, formatShortDuration } from '../../../util/dates/dateFormat';
+import { formatShortDuration } from '../../../util/dates/duration';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatCurrency } from '../../../util/formatCurrency';
 import { formatStarsAsText } from '../../../util/localization/format';
 import { conjuctionWithNodes } from '../../../util/localization/utils';
@@ -472,7 +473,7 @@ const ActionMessageText = ({
 
       case 'groupCallScheduled': {
         const { scheduleDate } = action;
-        const formattedDate = formatDateTimeToString(scheduleDate * 1000, lang.code, true);
+        const formattedDate = formatDateTime(lang, secondsToDate(scheduleDate), { date: 'short', time: 'short' });
 
         if (isChannel) return lang('ActionGroupCallScheduledChannel', { date: formattedDate });
         return lang('ActionGroupCallScheduledGroup', { from: senderLink, date: formattedDate }, { withNodes: true });

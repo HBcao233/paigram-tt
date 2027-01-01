@@ -14,7 +14,7 @@ import {
   selectTabState,
 } from '../../global/selectors';
 import buildClassName from '../../util/buildClassName';
-import { formatDateAtTime } from '../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../util/localization/dateFormat';
 import { unique } from '../../util/iteratees';
 import { formatIntegerCompact } from '../../util/textFormat';
 
@@ -212,7 +212,9 @@ const ReactorListModal: FC<OwnProps & StateProps> = ({
                         <FullNameTitle peer={peer} withEmojiStatus />
                         <span className="status" dir="auto">
                           <Icon name="heart-outline" className="status-icon" />
-                          {formatDateAtTime(lang, r.addedDate * 1000)}
+                          {formatCalendarDate(lang, secondsToDate(r.addedDate), {
+                            variant: 'date', isShort: true, withTime: true,
+                          })}
                         </span>
                       </div>
                       {r.reaction && (
@@ -238,7 +240,9 @@ const ReactorListModal: FC<OwnProps & StateProps> = ({
                         userId={peerId}
                         noStatusOrTyping
                         avatarSize="medium"
-                        status={seenByUser ? formatDateAtTime(lang, seenByUser * 1000) : undefined}
+                        status={seenByUser ? formatCalendarDate(lang, secondsToDate(seenByUser), {
+                          variant: 'date', isShort: true, withTime: true,
+                        }) : undefined}
                         statusIcon="message-read"
                       />
                     </ListItem>,

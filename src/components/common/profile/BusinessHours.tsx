@@ -6,7 +6,7 @@ import type { ApiBusinessWorkHours } from '../../../api/types';
 
 import { requestMeasure, requestMutation } from '../../../lib/fasterdom/fasterdom';
 import buildClassName from '../../../util/buildClassName';
-import { formatTime, formatWeekday } from '../../../util/dates/dateFormat';
+import { formatDateTime, formatWeekday } from '../../../util/localization/dateFormat';
 import {
   getUtcOffset, getWeekStart, shiftTimeRanges, splitDays,
 } from '../../../util/dates/workHours';
@@ -68,8 +68,8 @@ const BusinessHours = ({
 
       result[day] = segments.map(({ startMinute, endMinute }) => {
         if (endMinute - startMinute === 24 * 60) return lang('BusinessHoursDayFullOpened');
-        const start = formatTime(lang, weekStart + startMinute * 60 * 1000);
-        const end = formatTime(lang, weekStart + endMinute * 60 * 1000);
+        const start = formatDateTime(lang, new Date(weekStart + startMinute * 60 * 1000), { time: 'short' });
+        const end = formatDateTime(lang, new Date(weekStart + endMinute * 60 * 1000), { time: 'short' });
         return `${start} – ${end}`;
       });
     });

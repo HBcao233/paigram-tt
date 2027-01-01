@@ -14,7 +14,8 @@ import {
   isGeoLiveExpired,
 } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
-import { formatCountdownShort, formatLastUpdated } from '../../../util/dates/dateFormat';
+import { formatCountdownShort } from '../../../util/dates/duration';
+import { formatRecentTimestamp, secondsToDate } from '../../../util/localization/dateFormat';
 import {
   getMetersPerPixel, getVenueColor, getVenueIconUrl,
 } from '../../../util/map';
@@ -161,7 +162,7 @@ const Location: FC<OwnProps> = ({
         <div className="location-info">
           <div className="location-info-title">{lang('AttachLiveLocation')}</div>
           <div className="location-info-subtitle">
-            {formatLastUpdated(lang, serverTime, message.editDate)}
+            {formatRecentTimestamp(lang, secondsToDate(message.editDate ?? message.date), { context: 'location' })}
           </div>
           {!isExpired && (
             <div className="geo-countdown" ref={countdownRef}>

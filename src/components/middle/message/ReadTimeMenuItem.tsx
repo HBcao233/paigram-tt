@@ -3,7 +3,7 @@ import { getActions } from '../../../global';
 
 import type { ApiMessage } from '../../../api/types';
 
-import { formatDateAtTime } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../../util/localization/dateFormat';
 
 import useLang from '../../../hooks/useLang';
 
@@ -38,7 +38,11 @@ function ReadTimeMenuItem({
       <Transition name="fade" activeKey={shouldRenderSkeleton ? 1 : 2} className={styles.transition}>
         {shouldRenderSkeleton ? <Skeleton className={styles.skeleton} /> : (
           <>
-            {Boolean(readDate) && lang('MessageReadAt', { date: formatDateAtTime(lang, readDate * 1000) })}
+            {Boolean(readDate) && lang('MessageReadAt', {
+              date: formatCalendarDate(lang, secondsToDate(readDate), {
+                variant: 'date', isShort: true, withTime: true,
+              }),
+            })}
             {!readDate && shouldRenderShowWhen && (
               <div>
                 {lang('FilterRead')}

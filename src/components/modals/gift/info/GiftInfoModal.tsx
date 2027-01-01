@@ -13,7 +13,7 @@ import { isApiPeerChat } from '../../../../global/helpers/peers';
 import { selectPeer, selectUser } from '../../../../global/selectors';
 import buildClassName from '../../../../util/buildClassName';
 import { copyTextToClipboard } from '../../../../util/clipboard';
-import { formatDateTimeToString } from '../../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../../util/localization/dateFormat';
 import { formatStarsAsIcon, formatStarsAsText } from '../../../../util/localization/format';
 import { CUSTOM_PEER_HIDDEN } from '../../../../util/objects/customPeer';
 import { getServerTime } from '../../../../util/serverTime';
@@ -358,21 +358,21 @@ const GiftInfoModal = ({
       if (savedGift?.date) {
         tableData.push([
           lang('GiftInfoDate'),
-          formatDateTimeToString(savedGift.date * 1000, lang.code, true),
+          formatDateTime(lang, secondsToDate(savedGift.date), { date: 'short', time: 'short' }),
         ]);
       }
 
       if (gift.firstSaleDate) {
         tableData.push([
           lang('GiftInfoFirstSale'),
-          formatDateTimeToString(gift.firstSaleDate * 1000, lang.code, true),
+          formatDateTime(lang, secondsToDate(gift.firstSaleDate), { date: 'short', time: 'short' }),
         ]);
       }
 
       if (gift.lastSaleDate) {
         tableData.push([
           lang('GiftInfoLastSale'),
-          formatDateTimeToString(gift.lastSaleDate * 1000, lang.code, true),
+          formatDateTime(lang, secondsToDate(gift.lastSaleDate), { date: 'short', time: 'short' }),
         ]);
       }
 
@@ -499,7 +499,7 @@ const GiftInfoModal = ({
         const recipient = selectPeer(global, recipientId)!;
         const sender = senderId ? selectPeer(global, senderId) : undefined;
 
-        const formattedDate = formatDateTimeToString(date * 1000, lang.code, true);
+        const formattedDate = formatDateTime(lang, secondsToDate(date), { date: 'short', time: 'short' });
         const recipientLink = (
           // eslint-disable-next-line react/jsx-no-bind
           <Link onClick={() => openChat(recipientId)} isPrimary>

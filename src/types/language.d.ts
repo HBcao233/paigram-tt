@@ -2151,6 +2151,15 @@ export interface LangPair {
   'NewTopic': undefined;
   'EditTopic': undefined;
   'PaymentCheckoutAcceptTermsLink': undefined;
+  'AccDescrExpandPanel': undefined;
+  'AccDescrCollapsePanel': undefined;
+  'VideoUnsupportedDesktop': undefined;
+  'VideoUnsupportedMobile': undefined;
+  'ChatListPeerTypeChannel': undefined;
+  'ChatListPeerTypeContact': undefined;
+  'ChatListPeerTypeGroup': undefined;
+  'ChatListPeerTypeNonContact': undefined;
+  'ChatListPeerTypeNonContactUser': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {

@@ -19,7 +19,7 @@ import {
 } from '../../../global/helpers';
 import { selectChat, selectUser } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatPastTimeShort } from '../../../util/dates/dateFormat';
+import { formatCompactTimestamp, secondsToDate } from '../../../util/localization/dateFormat';
 import { renderMessageSummary } from '../../common/helpers/renderMessageText';
 
 import useAppLayout from '../../../hooks/useAppLayout';
@@ -96,7 +96,7 @@ const ChatMessage: FC<OwnProps & StateProps> = ({
           />
           <div className="message-date">
             <Link className="date">
-              {formatPastTimeShort(lang, message.date * 1000)}
+              {formatCompactTimestamp(lang, secondsToDate(message.date))}
             </Link>
           </div>
 

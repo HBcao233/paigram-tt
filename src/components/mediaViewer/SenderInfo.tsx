@@ -11,7 +11,7 @@ import {
 import {
   selectSender,
 } from '../../global/selectors';
-import { formatMediaDateTime } from '../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../util/localization/dateFormat';
 import renderText from '../common/helpers/renderText';
 
 import useAppLayout from '../../hooks/useAppLayout';
@@ -75,7 +75,7 @@ const SenderInfo: FC<OwnProps & StateProps> = ({
     const date = item.type === 'message' ? item.message.date : avatar?.date;
     if (!date) return undefined;
 
-    const formattedDate = formatMediaDateTime(lang, date * 1000, true);
+    const formattedDate = formatCalendarDate(lang, secondsToDate(date), { isShort: true, withTime: true });
     const count = profilePhotos?.count
       && (profilePhotos.count + (profilePhotos?.fallbackPhoto ? 1 : 0));
     const currentIndex = item.mediaIndex! + 1 + (profilePhotos?.personalPhoto ? -1 : 0);

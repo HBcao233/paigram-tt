@@ -6,7 +6,7 @@ import type { ApiChatInviteImporter, ApiExportedInvite, ApiUser } from '../../..
 
 import { isChatChannel } from '../../../global/helpers';
 import { selectChat, selectTabState } from '../../../global/selectors';
-import { formatFullDate, formatMediaDateTime, formatTime } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatInviteLink } from '../../../util/inviteLinks';
 import { getServerTime } from '../../../util/serverTime';
 
@@ -53,7 +53,7 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
   const {
     usage = 0, usageLimit, link, adminId,
   } = invite || {};
-  const expireDate = invite?.expireDate && (invite.expireDate - getServerTime()) * 1000 + Date.now();
+  const expireDate = invite?.expireDate && secondsToDate(invite.expireDate);
   const isExpired = ((invite?.expireDate || 0) - getServerTime()) < 0;
 
   useEffect(() => {
@@ -87,7 +87,9 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
               : lang('NoOneJoinedYet')
           )}
           {importers.map((importer) => {
-            const joinTime = formatMediaDateTime(lang, importer.date * 1000, true);
+            const joinTime = formatCalendarDate(lang, secondsToDate(importer.date), {
+              isShort: true, withTime: true,
+            });
             const status = importer.isFromChatList ? `${joinTime} ${BULLET} ${lang('JoinedViaFolder')}` : joinTime;
             return (
               <ListItem
@@ -124,7 +126,9 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
             >
               <PrivateChatInfo
                 userId={requester.userId}
-                status={formatMediaDateTime(lang, requester.date * 1000, true)}
+                status={formatCalendarDate(lang, secondsToDate(requester.date), {
+                  isShort: true, withTime: true,
+                })}
                 forceShowSelf
               />
             </ListItem>
@@ -148,7 +152,9 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
                 <p className="section-help">
                   {isExpired
                     ? lang('ExpiredLink')
-                    : lang('LinkExpiresIn', { time: `${formatFullDate(lang, expireDate)} ${formatTime(lang, expireDate)}` })}
+                    : lang('LinkExpiresIn', {
+                      time: formatDateTime(lang, expireDate, { date: 'numeric', time: 'short' }),
+                    })}
                 </p>
               )}
             </div>
@@ -162,7 +168,9 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
                 >
                   <PrivateChatInfo
                     userId={adminId}
-                    status={formatMediaDateTime(lang, invite.date * 1000, true)}
+                    status={formatCalendarDate(lang, secondsToDate(invite.date), {
+                      isShort: true, withTime: true,
+                    })}
                     forceShowSelf
                   />
                 </ListItem>

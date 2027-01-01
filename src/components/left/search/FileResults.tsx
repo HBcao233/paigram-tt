@@ -10,7 +10,8 @@ import { LoadMoreDirection } from '../../../types';
 
 import { SLIDE_TRANSITION_DURATION } from '../../../config';
 import { getIsDownloading, getMessageDocument } from '../../../global/helpers';
-import { formatMonthAndYear, toYearMonth } from '../../../util/dates/dateFormat';
+import { toYearMonth } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { parseSearchResultKey } from '../../../util/keys/searchResultKey';
 import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 import { throttle } from '../../../util/schedulers';
@@ -101,7 +102,7 @@ const FileResults: FC<OwnProps & StateProps> = ({
               dir={lang.isRtl ? 'rtl' : undefined}
               key={message.date}
             >
-              {formatMonthAndYear(lang, new Date(message.date * 1000))}
+              {formatDateTime(lang, secondsToDate(message.date), { date: 'long', includeDay: false })}
             </p>
           )}
           <div

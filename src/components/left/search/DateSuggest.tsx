@@ -1,7 +1,11 @@
 import type { FC } from '../../../lib/teact/teact';
 import React, { memo, useMemo } from '../../../lib/teact/teact';
 
-import { formatDateToString } from '../../../util/dates/dateFormat';
+import type { LangFn } from '../../../util/localization';
+
+import { formatDateTime } from '../../../util/localization/dateFormat';
+
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 
@@ -17,7 +21,8 @@ export type OwnProps = {
 const DateSuggest: FC<OwnProps> = ({
   searchDate, onSelect,
 }) => {
-  const suggestions = useMemo(() => getSuggestionsFromDate(searchDate), [searchDate]);
+  const lang = useLang();
+  const suggestions = useMemo(() => getSuggestionsFromDate(lang, searchDate), [lang, searchDate]);
   return (
     <section className="DateSuggest custom-scroll custom-scroll-x">
       {suggestions.map(({ date, text }) => {
@@ -36,11 +41,11 @@ const DateSuggest: FC<OwnProps> = ({
   );
 };
 
-function getSuggestionsFromDate(searchDate: string) {
+function getSuggestionsFromDate(lang: LangFn, searchDate: string) {
   const hasYear = searchDate.match(/^\d{2,4}-\d{2}-\d{2}$/g);
   if (hasYear) {
     const date = new Date(searchDate);
-    return [{ date, text: formatDateToString(date) }];
+    return [{ date, text: formatDateTime(lang, date, { date: 'short' }) }];
   }
 
   const suggestion = [];
@@ -52,7 +57,7 @@ function getSuggestionsFromDate(searchDate: string) {
 
   for (let i = 0; i < SUGGESTION_COUNT; i++) {
     const date = new Date(`${latestYear - i}-${searchDate}`);
-    suggestion.push({ date, text: formatDateToString(date) });
+    suggestion.push({ date, text: formatDateTime(lang, date, { date: 'short' }) });
   }
 
   return suggestion;

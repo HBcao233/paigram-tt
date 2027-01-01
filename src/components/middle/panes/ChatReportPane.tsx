@@ -200,7 +200,7 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
         {user && canReportSpam && (
           <Checkbox
             className="ChatReportPane--Checkbox dialog-checkbox"
-            label={lang('ReportChat')}
+            label={lang('ReportPeerReport')}
             checked={shouldReportSpam}
             onCheck={setShouldReportSpam}
           />

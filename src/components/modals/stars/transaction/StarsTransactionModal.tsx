@@ -19,7 +19,7 @@ import {
 } from '../../../../global/selectors';
 import buildClassName from '../../../../util/buildClassName';
 import { copyTextToClipboard } from '../../../../util/clipboard';
-import { formatDateTimeToString } from '../../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../../util/localization/dateFormat';
 import { getGiftAttributes, getStickerFromGift } from '../../../common/helpers/gifts';
 import { getTransactionTitle, isNegativeStarsAmount } from '../helpers/transaction';
 
@@ -243,7 +243,7 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
 
     tableData.push([
       lang('StarsTransactionDate'),
-      formatDateTimeToString(transaction.date * 1000, lang.code, true),
+      formatDateTime(lang, secondsToDate(transaction.date), { date: 'short', time: 'short' }),
     ]);
 
     const footer = (

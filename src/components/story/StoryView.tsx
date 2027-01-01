@@ -9,7 +9,7 @@ import type { IconName } from '../../types/icons';
 import { getUserFullName, isUserId } from '../../global/helpers';
 import { selectPeer } from '../../global/selectors';
 import buildClassName from '../../util/buildClassName';
-import { formatDateAtTime } from '../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../util/localization/dateFormat';
 import { REM } from '../common/helpers/mediaDimensions';
 
 import useLang from '../../hooks/useLang';
@@ -143,7 +143,9 @@ const StoryView = ({
 
   const status = useMemo(() => {
     const isModified = storyView.type === 'repost' && storyView.story.forwardInfo?.isModified;
-    const parts = [formatDateAtTime(lang, storyView.date * 1000)];
+    const parts = [formatCalendarDate(lang, secondsToDate(storyView.date), {
+      variant: 'date', isShort: true, withTime: true,
+    })];
     if (isModified) {
       parts.push(lang('Edited'));
     }

@@ -22,7 +22,7 @@ import {
 } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
 import captureEscKeyListener from '../../../util/captureEscKeyListener';
-import { formatDateToString } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { IS_APP, IS_ELECTRON, IS_MAC_OS } from '../../../util/windowEnvironment';
 
 import useAppLayout from '../../../hooks/useAppLayout';
@@ -124,9 +124,9 @@ const LeftMainHeader: FC<OwnProps & StateProps> = ({
 
   const selectedSearchDate = useMemo(() => {
     return searchDate
-      ? formatDateToString(new Date(searchDate * 1000))
+      ? formatDateTime(lang, secondsToDate(searchDate), { date: 'short' })
       : undefined;
-  }, [searchDate]);
+  }, [lang, searchDate]);
 
   const { connectionStatus, connectionStatusText, connectionStatusPosition } = useConnectionStatus(
     lang,

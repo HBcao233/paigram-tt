@@ -7,7 +7,7 @@ import type { TabState } from '../../../global/types';
 import { TME_LINK_PREFIX } from '../../../config';
 import { selectChatMessage, selectSender } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import renderText from '../../common/helpers/renderText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
@@ -87,14 +87,16 @@ const GiftCodeModal = ({
             : lang(info.isFromGiveaway ? 'BoostingGiveaway' : 'BoostingYouWereSelected')}
         </span>
       )],
-      [lang('BoostingDate'), formatDateTimeToString(info.date * 1000, lang.code, true)],
+      [lang('BoostingDate'), formatDateTime(lang, secondsToDate(info.date), { date: 'short', time: 'short' })],
     ] satisfies TableData;
 
     const footer = (
       <span className={styles.centered}>
         {renderText(
           info.usedAt
-            ? lang('BoostingUsedLinkDate', { date: formatDateTimeToString(info.usedAt * 1000, lang.code, true) })
+            ? lang('BoostingUsedLinkDate', {
+              date: formatDateTime(lang, secondsToDate(info.usedAt), { date: 'short', time: 'short' }),
+            })
             : lang('BoostingSendLinkToAnyone'),
           ['simple_markdown'],
         )}

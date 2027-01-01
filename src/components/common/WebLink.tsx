@@ -10,7 +10,7 @@ import {
   getMessageWebPage,
 } from '../../global/helpers';
 import buildClassName from '../../util/buildClassName';
-import { formatPastTimeShort } from '../../util/dates/dateFormat';
+import { formatCompactTimestamp, secondsToDate } from '../../util/localization/dateFormat';
 import trimText from '../../util/trimText';
 import { renderMessageSummary } from './helpers/renderMessageText';
 import renderText from './helpers/renderText';
@@ -121,7 +121,7 @@ const WebLink: FC<OwnProps> = ({
             onClick={handleMessageClick}
             isRtl={lang.isRtl}
           >
-            {formatPastTimeShort(lang, message.date * 1000)}
+            {formatCompactTimestamp(lang, secondsToDate(message.date))}
           </Link>
         </div>
       )}

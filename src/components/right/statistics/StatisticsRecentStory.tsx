@@ -10,7 +10,7 @@ import type { LangFn } from '../../../util/localization';
 
 import { getStoryMediaHash } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
@@ -57,7 +57,8 @@ function StatisticsRecentStory({ chat, story, postStatistic }: OwnProps) {
 
       <div className={styles.info}>
         <div className={styles.date}>
-          {isLoaded && Boolean(story.date) && formatDateTimeToString(story.date * 1000, lang.code)}
+          {isLoaded && Boolean(story.date)
+            && formatDateTime(lang, secondsToDate(story.date), { date: 'short', time: 'short' })}
         </div>
         <StatisticsRecentPostMeta postStatistic={postStatistic} />
       </div>

@@ -4,6 +4,7 @@ import React, {
 import { getGlobal } from '../../../global';
 
 import type { CustomPeerType, UniqueCustomPeer } from '../../../types';
+import type { RegularLangKey } from '../../../types/language';
 
 import { DEBUG } from '../../../config';
 import { requestMeasure } from '../../../lib/fasterdom/fasterdom';
@@ -62,7 +63,7 @@ type OwnProps<CategoryType extends string> = {
   lockedUnselectedSubtitle?: string;
   filterValue?: string;
   filterPlaceholder?: string;
-  categoryPlaceholderKey?: string;
+  categoryPlaceholderKey?: RegularLangKey;
   notFoundText?: string;
   searchInputId?: string;
   itemClassName?: string;

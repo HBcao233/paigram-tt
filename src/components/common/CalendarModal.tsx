@@ -7,7 +7,8 @@ import type { LangFn } from '../../util/localization';
 
 import { MAX_INT_32 } from '../../config';
 import buildClassName from '../../util/buildClassName';
-import { formatDateToString, formatTime, getDayStart } from '../../util/dates/dateFormat';
+import { getDayStart } from '../../util/dates/dateFormat';
+import { formatDateTime, isSameLocalDay } from '../../util/localization/dateFormat';
 
 import useFlag from '../../hooks/useFlag';
 import useLang from '../../hooks/useLang';
@@ -418,14 +419,15 @@ function formatDay(year: number, month: number, day: number) {
 }
 
 function formatSubmitLabel(lang: LangFn, date: Date) {
-  const day = formatDateToString(date, lang.code);
-  const today = formatDateToString(new Date(), lang.code);
-
-  if (day === today) {
-    return lang('ConversationScheduleMessageSendToday', { time: formatTime(lang, date) });
+  const time = formatDateTime(lang, date, { time: 'short' });
+  if (isSameLocalDay(date, new Date())) {
+    return lang('ConversationScheduleMessageSendToday', { time });
   }
 
-  return lang('ConversationScheduleMessageSendOn', { date: day, time: formatTime(lang, date) });
+  return lang('ConversationScheduleMessageSendOn', {
+    date: formatDateTime(lang, date, { date: 'short' }),
+    time,
+  });
 }
 
 export default memo(CalendarModal);

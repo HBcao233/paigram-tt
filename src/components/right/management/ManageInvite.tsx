@@ -7,7 +7,7 @@ import type { ApiExportedInvite } from '../../../api/types';
 import { ManagementScreens } from '../../../types';
 
 import { selectTabState } from '../../../global/selectors';
-import { formatFullDate, formatTime } from '../../../util/dates/dateFormat';
+import { formatDateTime } from '../../../util/localization/dateFormat';
 import { getServerTime } from '../../../util/serverTime';
 
 import useFlag from '../../../hooks/useFlag';
@@ -207,7 +207,7 @@ const ManageInvite: FC<OwnProps & StateProps> = ({
           />
           {selectedExpireOption === 'custom' && (
             <Button className="expire-limit" isText onClick={openCalendar}>
-              {formatFullDate(lang, customExpireDate)} {formatTime(lang, customExpireDate)}
+              {formatDateTime(lang, new Date(customExpireDate), { date: 'numeric', time: 'short' })}
             </Button>
           )}
           <p className="section-help hint">{lang('TimeLimitHelp')}</p>

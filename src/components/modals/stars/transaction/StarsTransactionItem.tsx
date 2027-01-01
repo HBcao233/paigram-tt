@@ -12,7 +12,7 @@ import { getPeerTitle } from '../../../../global/helpers';
 import { buildStarsTransactionCustomPeer, formatStarsTransactionAmount } from '../../../../global/helpers/payments';
 import { selectPeer } from '../../../../global/selectors';
 import buildClassName from '../../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../../util/localization/dateFormat';
 import { CUSTOM_PEER_PREMIUM } from '../../../../util/objects/customPeer';
 import { getGiftAttributes, getStickerFromGift } from '../../../common/helpers/gifts';
 import renderText from '../../../common/helpers/renderText';
@@ -166,7 +166,7 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
           <p className={styles.description}>{renderText(data.description)}</p>
         )}
         <p className={styles.date}>
-          {formatDateTimeToString(date * 1000, lang.code, true)}
+          {formatDateTime(lang, secondsToDate(date), { date: 'short', time: 'short' })}
           {data.status && ` — (${data.status})`}
         </p>
       </div>

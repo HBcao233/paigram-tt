@@ -11,7 +11,7 @@ import { requestMeasure } from '../../../lib/fasterdom/fasterdom';
 import { getStickerMediaHash } from '../../../global/helpers';
 import { selectIsPremiumPurchaseBlocked } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateToString } from '../../../util/dates/dateFormat';
+import { formatDateTime } from '../../../util/localization/dateFormat';
 import { buildCollectionByKey } from '../../../util/iteratees';
 import * as mediaLoader from '../../../util/mediaLoader';
 import { IS_OFFSET_PATH_SUPPORTED } from '../../../util/windowEnvironment';
@@ -75,7 +75,7 @@ const UserBirthday = ({
     date.setDate(birthday.day);
     date.setHours(0, 0, 0, 0);
 
-    const formatted = formatDateToString(date, lang.code, true, 'long');
+    const formatted = formatDateTime(lang, date, { date: 'long', includeYear: false });
     const isBirthdayToday = date.getDate() === today.getDate() && date.getMonth() === today.getMonth();
     return {
       formattedDate: formatted,

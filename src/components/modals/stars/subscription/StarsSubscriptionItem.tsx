@@ -8,7 +8,7 @@ import type { GlobalState } from '../../../../global/types';
 
 import { getPeerTitle } from '../../../../global/helpers';
 import { selectPeer } from '../../../../global/selectors';
-import { formatDateToString } from '../../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../../util/localization/dateFormat';
 import { formatInteger } from '../../../../util/textFormat';
 import renderText from '../../../common/helpers/renderText';
 
@@ -49,7 +49,7 @@ const StarsSubscriptionItem = ({ subscription }: OwnProps) => {
   }
 
   const hasExpired = until < Date.now() / 1000;
-  const formattedDate = formatDateToString(until * 1000, lang.code, true, 'long');
+  const formattedDate = formatDateTime(lang, secondsToDate(until), { date: 'long', includeYear: false });
 
   return (
     <div className={styles.root} onClick={handleClick}>

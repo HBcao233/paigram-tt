@@ -12,7 +12,7 @@ import {
   getMessageVideo,
 } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { renderMessageSummary } from '../../common/helpers/renderMessageText';
 
 import useLang from '../../../hooks/useLang';
@@ -59,7 +59,7 @@ const StatisticsRecentMessage: FC<OwnProps> = ({ postStatistic, message }) => {
 
       <div className={styles.info}>
         <div className={styles.date}>
-          {formatDateTimeToString(message.date * 1000, lang.code)}
+          {formatDateTime(lang, secondsToDate(message.date), { date: 'short', time: 'short' })}
         </div>
         <StatisticsRecentPostMeta postStatistic={postStatistic} />
       </div>

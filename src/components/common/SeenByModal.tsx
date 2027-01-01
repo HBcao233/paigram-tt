@@ -3,7 +3,7 @@ import { getActions, withGlobal } from '../../global';
 
 import { selectChatMessage, selectTabState } from '../../global/selectors';
 import buildClassName from '../../util/buildClassName';
-import { formatDateAtTime } from '../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../util/localization/dateFormat';
 
 import useCurrentOrPrev from '../../hooks/useCurrentOrPrev';
 import useLastCallback from '../../hooks/useLastCallback';
@@ -79,7 +79,9 @@ function SeenByModal({
             <PrivateChatInfo
               userId={userId}
               noStatusOrTyping
-              status={formatDateAtTime(lang, renderingSeenByDates![userId] * 1000)}
+              status={formatCalendarDate(lang, secondsToDate(renderingSeenByDates![userId]), {
+                variant: 'date', isShort: true, withTime: true,
+              })}
               statusIcon="message-read"
             />
           </ListItem>

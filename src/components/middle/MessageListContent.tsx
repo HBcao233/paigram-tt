@@ -18,7 +18,7 @@ import {
   isServiceNotificationMessage,
 } from '../../global/helpers';
 import buildClassName from '../../util/buildClassName';
-import { formatHumanDate } from '../../util/dates/dateFormat';
+import { formatCalendarDate, formatMessageListDate } from '../../util/localization/dateFormat';
 import { compact } from '../../util/iteratees';
 import { isAlbum } from './helpers/groupMessages';
 import { preventMessageInputBlur } from './helpers/preventMessageInputBlur';
@@ -317,9 +317,11 @@ const MessageListContent: FC<OwnProps> = ({
               lang('MessageScheduledUntilOnline')
             )}
             {isSchedule && dateGroup.originalDate !== SCHEDULED_WHEN_ONLINE && (
-              lang('MessageScheduledOn', { date: formatHumanDate(lang, dateGroup.datetime, undefined, true) })
+              lang('MessageScheduledOn', {
+                date: formatCalendarDate(lang, new Date(dateGroup.datetime), { variant: 'absolute' }),
+              })
             )}
-            {!isSchedule && formatHumanDate(lang, dateGroup.datetime)}
+            {!isSchedule && formatMessageListDate(lang, new Date(dateGroup.datetime))}
           </span>
         </div>
         {senderGroups.flat()}

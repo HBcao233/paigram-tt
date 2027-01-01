@@ -1,4 +1,5 @@
 import type { ApiChat, ApiPeer, ApiUser } from '../../api/types';
+import type { RegularLangKey } from '../../types/language';
 
 import { SERVICE_NOTIFICATIONS_USER_ID } from '../../config';
 import { getTranslationFn } from '../../util/localization';
@@ -54,18 +55,18 @@ export function filterPeersByQuery({
   });
 }
 
-export function getPeerTypeKey(peer: ApiPeer) {
+export function getPeerTypeKey(peer: ApiPeer): RegularLangKey | undefined {
   if (isApiPeerChat(peer)) {
     if (peer.type === 'chatTypeBasicGroup' || peer.type === 'chatTypeSuperGroup') {
-      return 'ChatList.PeerTypeGroup';
+      return 'ChatListPeerTypeGroup';
     }
 
     if (peer.type === 'chatTypeChannel') {
-      return 'ChatList.PeerTypeChannel';
+      return 'ChatListPeerTypeChannel';
     }
 
     if (peer.type === 'chatTypePrivate') {
-      return 'ChatList.PeerTypeNonContact';
+      return 'ChatListPeerTypeNonContact';
     }
 
     return undefined;
@@ -80,12 +81,12 @@ export function getPeerTypeKey(peer: ApiPeer) {
   }
 
   if (peer.type && peer.type === 'userTypeBot') {
-    return 'ChatList.PeerTypeBot';
+    return 'Bot';
   }
 
   if (peer.isContact) {
-    return 'ChatList.PeerTypeContact';
+    return 'ChatListPeerTypeContact';
   }
 
-  return 'ChatList.PeerTypeNonContactUser';
+  return 'ChatListPeerTypeNonContactUser';
 }

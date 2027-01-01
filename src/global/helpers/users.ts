@@ -2,11 +2,11 @@ import type { ApiPeer, ApiUser, ApiUserStatus } from '../../api/types';
 import type { LangFn } from '../../util/localization';
 
 import { ANONYMOUS_USER_ID, SERVICE_NOTIFICATIONS_USER_ID } from '../../config';
-import { formatFullDate, formatTime } from '../../util/dates/dateFormat';
 import { DAY } from '../../util/dates/units';
 import { orderBy } from '../../util/iteratees';
+import { formatRecentTimestamp, secondsToDate } from '../../util/localization/dateFormat';
 import { formatPhoneNumber } from '../../util/phoneNumber';
-import { getServerTime, getServerTimeOffset } from '../../util/serverTime';
+import { getServerTime } from '../../util/serverTime';
 
 export function getUserFirstOrLastName(user?: ApiUser) {
   if (!user) {
@@ -105,52 +105,7 @@ export function getUserStatus(
 
       if (!wasOnline) return lang('LastSeenOffline');
 
-      const serverTimeOffset = getServerTimeOffset();
-      const now = new Date(Date.now() + serverTimeOffset * 1000);
-      const wasOnlineDate = new Date(wasOnline * 1000);
-
-      if (wasOnlineDate >= now) {
-        return lang('LastSeenJustNow');
-      }
-
-      const diff = new Date(now.getTime() - wasOnlineDate.getTime());
-
-      // within a minute
-      if (diff.getTime() / 1000 < 60) {
-        return lang('LastSeenJustNow');
-      }
-
-      // within an hour
-      if (diff.getTime() / 1000 < 60 * 60) {
-        const minutes = Math.floor(diff.getTime() / 1000 / 60);
-        return lang('LastSeenMinutesAgo', { count: minutes }, { pluralValue: minutes });
-      }
-
-      // today
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const serverToday = new Date(today.getTime() + serverTimeOffset * 1000);
-      if (wasOnlineDate > serverToday) {
-        // up to 6 hours ago
-        if (diff.getTime() / 1000 < 6 * 60 * 60) {
-          const hours = Math.floor(diff.getTime() / 1000 / 60 / 60);
-          return lang('LastSeenHoursAgo', { count: hours }, { pluralValue: hours });
-        }
-
-        // other
-        return lang('LastSeenTodayAt', { time: formatTime(lang, wasOnlineDate) });
-      }
-
-      // yesterday
-      const yesterday = new Date();
-      yesterday.setDate(now.getDate() - 1);
-      yesterday.setHours(0, 0, 0, 0);
-      const serverYesterday = new Date(yesterday.getTime() + serverTimeOffset * 1000);
-      if (wasOnlineDate > serverYesterday) {
-        return lang('LastSeenYesterdayAt', { time: formatTime(lang, wasOnlineDate) });
-      }
-
-      return lang('LastSeenAtDate', { date: formatFullDate(lang, wasOnlineDate) });
+      return formatRecentTimestamp(lang, secondsToDate(wasOnline), { context: 'lastSeen' });
     }
 
     case 'userStatusOnline': {

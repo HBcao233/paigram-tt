@@ -56,61 +56,10 @@ let languageRequestId = 0;
 let langPack: LangPack | undefined;
 let fallbackLangPack: LangPack | undefined;
 
-const LEGACY_KEY_ALIASES: Record<string, string> = {
-  groupinfolabeladmin: 'ChannelAdmin',
-  groupinfolabelowner: 'ChannelCreator',
-  groupinfotitle: 'GroupInfoTitle',
-  lastseenminutesago: 'LastSeenMinutesAgo',
-  timeminutesago: 'TimeMinutesAgo',
-  timejustnow: 'TimeJustNow',
-  timetodayat: 'TimeTodayAt',
-  timeyesterdayat: 'TimeYesterdayAt',
-  timeatdate: 'TimeAtDate',
-};
-
-function normalizeLangKey(key: string) {
-  return key.replace(/^lng_/i, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
-}
-
-const normalizedStringsCache = new WeakMap<object, Record<string, LangPackStringValue>>();
-function getNormalizedStrings(strings: LangPack['strings']) {
-  let normalizedStrings = normalizedStringsCache.get(strings);
-  if (!normalizedStrings) {
-    normalizedStrings = {};
-    Object.entries(strings).forEach(([key, value]) => {
-      normalizedStrings![normalizeLangKey(key)] = value;
-    });
-    normalizedStringsCache.set(strings, normalizedStrings);
-  }
-  return normalizedStrings;
-}
-
-function findLangString(langKey: string) {
-  const exactValue = langPack?.strings[langKey]
+function findLangString(langKey: LangKey) {
+  return langPack?.strings[langKey]
     || fallbackLangPack?.strings[langKey]
     || initialStrings[langKey];
-  if (exactValue) return exactValue;
-
-  const normalizedKey = normalizeLangKey(langKey);
-  const aliasKey = LEGACY_KEY_ALIASES[normalizedKey];
-  if (aliasKey) {
-    const aliasValue = langPack?.strings[aliasKey]
-      || fallbackLangPack?.strings[aliasKey]
-      || getNormalizedStrings(fallbackLangPack?.strings || {})[normalizeLangKey(aliasKey)];
-    if (aliasValue) return aliasValue;
-  }
-
-  if (langPack) {
-    const value = getNormalizedStrings(langPack.strings)[normalizedKey];
-    if (value) return value;
-  }
-
-  if (fallbackLangPack) {
-    const value = getNormalizedStrings(fallbackLangPack.strings)[normalizedKey];
-    if (value) return value;
-  }
-
-  return undefined;
 }
 
 let translationFn = createTranslationFn();
@@ -381,18 +330,9 @@ function createTranslationFn(): LangFn {
   const fn: LangFn = ((
     key: LangKey,
     variables: Record<string, unknown> | undefined,
-    options: LangFnOptions | AdvancedLangFnOptions | string | undefined,
-    legacyPluralValue?: number,
+    options: LangFnOptions | AdvancedLangFnOptions | undefined,
   ) => {
-    if (isLegacyLangCall(variables, options, legacyPluralValue)) {
-      return processLegacyTranslation(
-        key,
-        variables as any,
-        typeof options === 'string' ? options : undefined,
-        legacyPluralValue,
-      );
-    }
-    if (options && typeof options !== 'string' && areAdvancedLangFnOptions(options)) {
+    if (options && areAdvancedLangFnOptions(options)) {
       return processTranslationAdvanced(key, variables as Record<string, TeactNode>, options);
     }
     return processTranslation(key, variables as Record<string, string | number>, options as LangFnOptions | undefined);
@@ -426,7 +366,7 @@ export function getTranslationFn(): LangFn {
   return translationFn;
 }
 
-function getString(langKey: string, count: number) {
+function getString(langKey: LangKey, count: number) {
   if (!langPack && !fallbackLangPack) {
     loadFallbackPack();
   }
@@ -442,58 +382,6 @@ function getString(langKey: string, count: number) {
     : langPackStringValue;
 
   return string;
-}
-
-function isLegacyLangCall(variables: unknown, options: unknown, pluralValue?: number) {
-  if (pluralValue !== undefined) return true;
-  if (typeof options === 'string') return true;
-  if (variables === undefined) return false;
-  return variables === null || typeof variables !== 'object' || Array.isArray(variables);
-}
-
-function formatLegacyValue(value: unknown, format?: string) {
-  if (value === undefined || value === null) return '';
-  if (format === 'i' && typeof value === 'number') {
-    return String(value).replace(/\d(?=(\d{3})+$)/g, '$& ');
-  }
-  return String(value);
-}
-
-function processLegacyTemplate(template: string, value: unknown, format?: string) {
-  const values = Array.isArray(value) ? value : [value];
-  let valueIndex = 0;
-
-  let result = template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name: string) => {
-    if (value && typeof value === 'object' && !Array.isArray(value) && name in value) {
-      return formatLegacyValue((value as Record<string, unknown>)[name], format);
-    }
-    const nextValue = values[valueIndex++];
-    return nextValue === undefined ? match : formatLegacyValue(nextValue, format);
-  });
-
-  valueIndex = 0;
-  result = result.replace(/%\d?\$?[sdf@]/g, () => {
-    const nextValue = values[valueIndex++];
-    return nextValue === undefined ? '' : formatLegacyValue(nextValue, format);
-  });
-
-  return result;
-}
-
-function processLegacyTranslation(
-  langKey: LangKey,
-  value?: unknown,
-  format?: string,
-  pluralValue?: number,
-) {
-  const count = pluralValue ?? (typeof value === 'number' ? value : 0);
-  const template = getString(langKey, count);
-  if (!template) {
-    const parts = String(langKey).split('.');
-    return parts[parts.length - 1];
-  }
-  if (value === undefined) return template;
-  return processLegacyTemplate(template, value, format);
 }
 
 export function setTimeFormat(timeFormat: TimeFormat) {

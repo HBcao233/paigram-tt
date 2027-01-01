@@ -27,7 +27,8 @@ import {
 } from '../../global/selectors';
 import buildClassName from '../../util/buildClassName';
 import captureKeyboardListeners from '../../util/captureKeyboardListeners';
-import { formatMediaDuration, formatRelativeTime } from '../../util/dates/dateFormat';
+import { formatMediaDuration } from '../../util/dates/duration';
+import { formatRecentTimestamp, secondsToDate } from '../../util/localization/dateFormat';
 import download from '../../util/download';
 import { round } from '../../util/math';
 import { getServerTime } from '../../util/serverTime';
@@ -672,7 +673,9 @@ function Story({
               </span>
             )}
             {story && 'date' in story && (
-              <span className={styles.storyMeta}>{formatRelativeTime(lang, serverTime, story.date)}</span>
+              <span className={styles.storyMeta}>
+                {formatRecentTimestamp(lang, secondsToDate(story.date), { anchorDate: secondsToDate(serverTime) })}
+              </span>
             )}
             {isLoadedStory && story.isEdited && (
               <span className={styles.storyMeta}>{lang('StoryHeaderEdited')}</span>

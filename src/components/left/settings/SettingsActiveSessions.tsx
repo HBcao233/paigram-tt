@@ -7,7 +7,7 @@ import { getActions, withGlobal } from '../../../global';
 
 import type { ApiSession } from '../../../api/types';
 
-import { formatPastTimeShort } from '../../../util/dates/dateFormat';
+import { formatCompactTimestamp, secondsToDate } from '../../../util/localization/dateFormat';
 import getSessionIcon from './helpers/getSessionIcon';
 
 import useFlag from '../../../hooks/useFlag';
@@ -225,7 +225,7 @@ const SettingsActiveSessions: FC<OwnProps & StateProps> = ({
         onClick={() => { handleOpenSessionModal(session.hash); }}
       >
         <div className="multiline-item full-size" dir="auto">
-          <span className="date">{formatPastTimeShort(lang, session.dateActive * 1000)}</span>
+          <span className="date">{formatCompactTimestamp(lang, secondsToDate(session.dateActive))}</span>
           <span className="title">{session.deviceModel}</span>
           <span className="subtitle black tight">
             {session.appName} {session.appVersion}, {session.platform} {session.systemVersion}

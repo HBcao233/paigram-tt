@@ -29,7 +29,7 @@ import {
   selectTabState,
 } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../util/dates/dateFormat';
+import { formatDateTime } from '../../../util/localization/dateFormat';
 import { unique } from '../../../util/iteratees';
 import renderText from '../../common/helpers/renderText';
 
@@ -682,7 +682,7 @@ const GiveawayModal: FC<OwnProps & StateProps> = ({
             <h3 className={styles.title}>
               {lang('BoostGiftDateEnds')}
             </h3>
-            {formatDateTimeToString(customExpireDate, lang.code)}
+            {formatDateTime(lang, new Date(customExpireDate), { date: 'short', time: 'long' })}
           </Button>
         </div>
       </>

@@ -18,7 +18,7 @@ import {
   selectGiftStickerForDuration,
 } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateAtTime, formatDateTimeToString } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { isoToEmoji } from '../../../util/emoji/emoji';
 import { getServerTime } from '../../../util/serverTime';
 import { callApi } from '../../../api/gramjs';
@@ -193,7 +193,7 @@ const Giveaway = ({
             {renderText(lang('BoostingWinnersDate'), ['simple_markdown'])}
           </strong>
           <p className={styles.description}>
-            {formatDateTimeToString(untilDate * 1000, lang.code, true)}
+            {formatDateTime(lang, secondsToDate(untilDate), { date: 'short', time: 'short' })}
           </p>
         </div>
       </>
@@ -243,7 +243,9 @@ const Giveaway = ({
     const isResultsInfo = giveawayInfo.type === 'results';
 
     const chatTitle = isApiPeerChat(sender) ? getChatTitle(lang, sender) : getUserFullName(sender);
-    const endDate = formatDateAtTime(lang, untilDate * 1000);
+    const endDate = formatCalendarDate(lang, secondsToDate(untilDate), {
+      variant: 'date', isShort: true, withTime: true,
+    });
     const otherChannelsCount = giveaway?.channelIds ? giveaway.channelIds.length - 1 : 0;
     const otherChannelsString = lang('ChatGiveawayInfoOtherChannels', {
       count: otherChannelsCount,
@@ -309,7 +311,9 @@ const Giveaway = ({
       const disallowedChatTitle = disallowedChat && getChatTitle(lang, disallowedChat);
       lastParagraph = lang('BoostingGiveawayNotEligibleAdmin', { chat: disallowedChatTitle });
     } else if (giveawayInfo.joinedTooEarlyDate) {
-      const joinedTooEarlyDate = formatDateAtTime(lang, giveawayInfo.joinedTooEarlyDate * 1000);
+      const joinedTooEarlyDate = formatCalendarDate(lang, secondsToDate(giveawayInfo.joinedTooEarlyDate), {
+        variant: 'date', isShort: true, withTime: true,
+      });
       lastParagraph = lang('BoostingGiveawayNotEligible', { date: joinedTooEarlyDate });
     } else if (giveawayInfo.isParticipating) {
       lastParagraph = isSeveral

@@ -10,7 +10,7 @@ import type { BufferedRange } from '../../hooks/useBuffering';
 import type { IconName } from '../../types/icons';
 
 import buildClassName from '../../util/buildClassName';
-import { formatMediaDuration } from '../../util/dates/dateFormat';
+import { formatMediaDuration } from '../../util/dates/duration';
 import { formatFileSize } from '../../util/textFormat';
 import { IS_IOS, IS_TOUCH_ENV } from '../../util/windowEnvironment';
 

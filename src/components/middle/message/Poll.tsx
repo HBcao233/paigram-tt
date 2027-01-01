@@ -16,7 +16,7 @@ import type { ObserveFn } from '../../../hooks/useIntersectionObserver';
 import type { LangFn } from '../../../util/localization';
 
 import { selectPeer } from '../../../global/selectors';
-import { formatMediaDuration } from '../../../util/dates/dateFormat';
+import { formatMediaDuration } from '../../../util/dates/duration';
 import { getMessageKey } from '../../../util/keys/messageKey';
 import { getServerTime } from '../../../util/serverTime';
 import { renderTextWithEntities } from '../../common/helpers/renderTextWithEntities';

@@ -26,7 +26,8 @@ import {
 import { makeTrackId } from '../../util/audioPlayer';
 import buildClassName from '../../util/buildClassName';
 import { captureEvents } from '../../util/captureEvents';
-import { formatMediaDateTime, formatMediaDuration, formatPastTimeShort } from '../../util/dates/dateFormat';
+import { formatMediaDuration } from '../../util/dates/duration';
+import { formatCalendarDate, formatCompactTimestamp, secondsToDate } from '../../util/localization/dateFormat';
 import { decodeWaveform, interpolateArray } from '../../util/waveform';
 import { LOCAL_TGS_URLS } from './helpers/animatedAssets';
 import { getFileSizeString } from './helpers/documentInfo';
@@ -356,7 +357,7 @@ const Audio: FC<OwnProps> = ({
                 className="date"
                 onClick={handleDateClick}
               >
-                {formatPastTimeShort(lang, date * 1000)}
+                {formatCompactTimestamp(lang, secondsToDate(date))}
               </Link>
             )}
           </div>
@@ -545,7 +546,7 @@ function renderAudio(
             <>
               <span className="bullet">&bull;</span>
               <Link className="date" onClick={handleDateClick}>
-                {formatMediaDateTime(lang, date * 1000, true)}
+                {formatCalendarDate(lang, secondsToDate(date), { isShort: true, withTime: true })}
               </Link>
             </>
           )}

@@ -2,7 +2,7 @@ import React, { memo } from '../../../lib/teact/teact';
 
 import type { ApiMessage } from '../../../api/types';
 
-import { formatDateAtTime } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../../util/localization/dateFormat';
 
 import useLang from '../../../hooks/useLang';
 
@@ -25,7 +25,11 @@ function LastEditTimeMenuItem({
   return (
     <MenuItem icon="clock-edit" className={styles.item}>
       {shouldRenderSkeleton ? <Skeleton className={styles.skeleton} /> : Boolean(editDate)
-        && lang('ChatPrivateMessageEditTimestampDate', { date: formatDateAtTime(lang, editDate * 1000) })}
+        && lang('ChatPrivateMessageEditTimestampDate', {
+          date: formatCalendarDate(lang, secondsToDate(editDate), {
+            variant: 'date', isShort: true, withTime: true,
+          }),
+        })}
     </MenuItem>
   );
 }

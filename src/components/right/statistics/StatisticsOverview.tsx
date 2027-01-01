@@ -10,7 +10,7 @@ import type {
 import type { RegularLangKey } from '../../../types/language';
 
 import buildClassName from '../../../util/buildClassName';
-import { formatFullDate } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatInteger, formatIntegerCompact } from '../../../util/textFormat';
 
 import useLang from '../../../hooks/useLang';
@@ -277,7 +277,9 @@ const StatisticsOverview: FC<OwnProps> = ({
 
         {period && (
           <div className={styles.caption}>
-            {formatFullDate(lang, period.minDate * 1000)} — {formatFullDate(lang, period.maxDate * 1000)}
+            {formatDateTime(lang, secondsToDate(period.minDate), { date: 'numeric' })}
+            {' — '}
+            {formatDateTime(lang, secondsToDate(period.maxDate), { date: 'numeric' })}
           </div>
         )}
       </div>

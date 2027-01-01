@@ -8,7 +8,8 @@ import { AudioOrigin, LoadMoreDirection } from '../../../types';
 
 import { SLIDE_TRANSITION_DURATION } from '../../../config';
 import { getIsDownloading, getMessageDownloadableMedia } from '../../../global/helpers';
-import { formatMonthAndYear, toYearMonth } from '../../../util/dates/dateFormat';
+import { toYearMonth } from '../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { parseSearchResultKey } from '../../../util/keys/searchResultKey';
 import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 import { throttle } from '../../../util/schedulers';
@@ -95,7 +96,7 @@ const AudioResults: FC<OwnProps & StateProps> = ({
               key={message.date}
               dir={lang.isRtl ? 'rtl' : undefined}
             >
-              {formatMonthAndYear(lang, new Date(message.date * 1000))}
+              {formatDateTime(lang, secondsToDate(message.date), { date: 'long', includeDay: false })}
             </p>
           )}
           <div

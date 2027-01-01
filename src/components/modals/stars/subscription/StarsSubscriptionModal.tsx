@@ -13,7 +13,7 @@ import {
   selectPeer,
 } from '../../../../global/selectors';
 import buildClassName from '../../../../util/buildClassName';
-import { formatDateTimeToString } from '../../../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../../../util/localization/dateFormat';
 
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
@@ -121,7 +121,7 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
     } = subscription;
 
     const isBotSubscription = isApiPeerUser(peer);
-    const formattedDate = formatDateTimeToString(until * 1000, lang.code, true);
+    const formattedDate = formatDateTime(lang, secondsToDate(until), { date: 'short', time: 'short' });
 
     const header = (
       <div className={styles.header}>

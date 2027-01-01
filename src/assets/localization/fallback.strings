@@ -2847,3 +2847,12 @@
 "EditTopic" = "Edit topic";
 "PaymentCheckoutAcceptTermsLink" = "Terms of Service";
 "PaymentCheckoutAcceptTerms" = "I accept the {link} of {bot}.";
+"AccDescrExpandPanel" = "Expand panel";
+"AccDescrCollapsePanel" = "Collapse panel";
+"VideoUnsupportedDesktop" = "Unfortunately, this video can't be played on Teamgram Web. Try opening it with our **desktop app** instead.";
+"VideoUnsupportedMobile" = "Unfortunately, this video can't be played on Teamgram Web. Try opening it with our **mobile app** instead.";
+"ChatListPeerTypeChannel" = "channel";
+"ChatListPeerTypeContact" = "contact";
+"ChatListPeerTypeGroup" = "group";
+"ChatListPeerTypeNonContact" = "non-contact";
+"ChatListPeerTypeNonContactUser" = "non-contact";

@@ -7,8 +7,7 @@ import type { ApiUser } from '../../../api/types';
 import { getUserFullName } from '../../../global/helpers';
 import { selectUser } from '../../../global/selectors';
 import { createClassNameBuilder } from '../../../util/buildClassName';
-import { formatHumanDate, formatTime, isToday } from '../../../util/dates/dateFormat';
-import { getServerTime } from '../../../util/serverTime';
+import { formatCalendarDate, secondsToDate } from '../../../util/localization/dateFormat';
 
 import useLang from '../../../hooks/useLang';
 
@@ -44,10 +43,7 @@ const JoinRequest: FC<OwnProps & StateProps> = ({
   const lang = useLang();
 
   const fullName = getUserFullName(user);
-  const fixedDate = (date - getServerTime()) * 1000 + Date.now();
-
-  const dateString = isToday(new Date(fixedDate))
-    ? formatTime(lang, fixedDate) : formatHumanDate(lang, fixedDate, true, false, true);
+  const dateString = formatCalendarDate(lang, secondsToDate(date), { variant: 'joinRequest', isShort: true });
 
   const handleUserClick = () => {
     openChat({ id: userId });

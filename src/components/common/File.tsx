@@ -6,7 +6,7 @@ import React, {
 import type { IconName } from '../../types/icons';
 
 import buildClassName from '../../util/buildClassName';
-import { formatMediaDateTime, formatPastTimeShort } from '../../util/dates/dateFormat';
+import { formatCalendarDate, formatCompactTimestamp, secondsToDate } from '../../util/localization/dateFormat';
 import { IS_CANVAS_FILTER_SUPPORTED } from '../../util/windowEnvironment';
 import { getColorFromExtension, getFileSizeString } from './helpers/documentInfo';
 import { getDocumentThumbnailDimensions } from './helpers/mediaDimensions';
@@ -158,13 +158,15 @@ const File: FC<OwnProps> = ({
           {!sender && Boolean(timestamp) && (
             <>
               <span className="bullet" />
-              <Link onClick={onDateClick}>{formatMediaDateTime(lang, timestamp * 1000, true)}</Link>
+              <Link onClick={onDateClick}>
+                {formatCalendarDate(lang, secondsToDate(timestamp), { isShort: true, withTime: true })}
+              </Link>
             </>
           )}
         </div>
       </div>
       {sender && Boolean(timestamp) && (
-        <Link onClick={onDateClick}>{formatPastTimeShort(lang, timestamp * 1000)}</Link>
+        <Link onClick={onDateClick}>{formatCompactTimestamp(lang, secondsToDate(timestamp))}</Link>
       )}
     </div>
   );

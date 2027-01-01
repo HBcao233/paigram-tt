@@ -7,7 +7,7 @@ import type {
 } from '../../../api/types';
 
 import buildClassName from '../../../util/buildClassName';
-import { formatDateTimeToString, formatPastTimeShort, formatTime } from '../../../util/dates/dateFormat';
+import { formatCompactTimestamp, formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatIntegerCompact } from '../../../util/textFormat';
 import renderText from '../../common/helpers/renderText';
 
@@ -79,15 +79,14 @@ const MessageMeta: FC<OwnProps> = ({
 
   const dateTitle = useMemo(() => {
     if (!isActivated) return undefined;
-    const createDateTime = formatDateTimeToString(message.date * 1000, lang.code, undefined, lang.timeFormat);
+    const createDateTime = formatDateTime(lang, secondsToDate(message.date), { date: 'short', time: 'long' });
     const editDateTime = message.isEdited
-      && formatDateTimeToString(message.editDate! * 1000, lang.code, undefined, lang.timeFormat);
+      && formatDateTime(lang, secondsToDate(message.editDate!), { date: 'short', time: 'long' });
     const forwardedDateTime = message.forwardInfo
-      && formatDateTimeToString(
-        (message.forwardInfo.savedDate || message.forwardInfo.date) * 1000,
-        lang.code,
-        undefined,
-        lang.timeFormat,
+      && formatDateTime(
+        lang,
+        secondsToDate(message.forwardInfo.savedDate || message.forwardInfo.date),
+        { date: 'short', time: 'long' },
       );
 
     let text = createDateTime;
@@ -123,12 +122,12 @@ const MessageMeta: FC<OwnProps> = ({
   }, [lang, repliesThreadInfo]);
 
   const date = useMemo(() => {
-    const time = formatTime(lang, message.date * 1000);
+    const time = formatDateTime(lang, secondsToDate(message.date), { time: 'short' });
     if (!withFullDate) {
       return time;
     }
 
-    return formatPastTimeShort(lang, (message.forwardInfo?.date || message.date) * 1000, true);
+    return formatCompactTimestamp(lang, secondsToDate(message.forwardInfo?.date || message.date), { withTime: true });
   }, [lang, message.date, message.forwardInfo?.date, withFullDate]);
 
   const fullClassName = buildClassName(
@@ -178,7 +177,7 @@ const MessageMeta: FC<OwnProps> = ({
         {message.forwardInfo?.isImported && (
           <>
             <span className="message-imported" onClick={handleImportedClick}>
-              {formatDateTimeToString(message.forwardInfo.date * 1000, lang.code, true)}
+              {formatDateTime(lang, secondsToDate(message.forwardInfo.date), { date: 'short', time: 'short' })}
             </span>
             <span className="message-imported" onClick={handleImportedClick}>{lang('MessageMetaImported')}</span>
           </>

@@ -22,7 +22,7 @@ import {
   ARCHIVED_FOLDER_ID, CHANNEL_ID_LENGTH, GENERAL_TOPIC_ID, REPLIES_USER_ID, TME_LINK_PREFIX,
   VERIFICATION_CODES_USER_ID,
 } from '../../config';
-import { formatDateToString, formatTime } from '../../util/dates/dateFormat';
+import { formatDateTime, secondsToDate } from '../../util/localization/dateFormat';
 import { getServerTime } from '../../util/serverTime';
 import { getGlobal } from '..';
 import { isSystemBot } from './bots';
@@ -260,8 +260,8 @@ export function getMessageSendingRestrictionReason(
         'ChannelPermissionDeniedSendMessagesUntil',
         {
           date: lang('FormatDateAtTime', {
-            date: formatDateToString(new Date(untilDate * 1000), lang.code),
-            time: formatTime(lang, untilDate * 1000),
+            date: formatDateTime(lang, secondsToDate(untilDate), { date: 'short' }),
+            time: formatDateTime(lang, secondsToDate(untilDate), { time: 'short' }),
           }),
         },
       )

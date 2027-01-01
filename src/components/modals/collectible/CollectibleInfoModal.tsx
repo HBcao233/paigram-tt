@@ -9,7 +9,7 @@ import type { ApiCountryCode } from '../../../api/types';
 import type { TabState } from '../../../global/types';
 
 import { copyTextToClipboard } from '../../../util/clipboard';
-import { formatDateAtTime } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatCurrencyAsString } from '../../../util/formatCurrency';
 import { formatPhoneNumberWithCode } from '../../../util/phoneNumber';
 import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
@@ -90,7 +90,9 @@ const CollectibleInfoModal: FC<OwnProps & StateProps> = ({
   const description = useMemo(() => {
     if (!modal) return undefined;
     const key = isUsername ? 'FragmentUsernameMessage' : 'FragmentPhoneMessage';
-    const date = formatDateAtTime(lang, modal.purchaseDate * 1000);
+    const date = formatCalendarDate(lang, secondsToDate(modal.purchaseDate), {
+      variant: 'date', isShort: true, withTime: true,
+    });
     const currency = formatCurrencyAsString(modal.amount, modal.currency, lang.code);
     const cryptoCurrency = formatCurrencyAsString(modal.cryptoAmount, modal.cryptoCurrency, lang.code);
     const paid = `${cryptoCurrency} (${currency})`;

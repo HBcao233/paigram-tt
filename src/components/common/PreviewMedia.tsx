@@ -8,7 +8,7 @@ import {
   getMessageMediaHash, getMessageMediaThumbDataUri,
 } from '../../global/helpers';
 import buildClassName from '../../util/buildClassName';
-import { formatMediaDuration } from '../../util/dates/dateFormat';
+import { formatMediaDuration } from '../../util/dates/duration';
 import stopEvent from '../../util/stopEvent';
 
 import { useIsIntersecting } from '../../hooks/useIntersectionObserver';

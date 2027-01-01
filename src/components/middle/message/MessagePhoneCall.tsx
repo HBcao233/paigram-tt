@@ -6,7 +6,8 @@ import type { ApiMessage } from '../../../api/types';
 import type { ApiMessageActionPhoneCall } from '../../../api/types/messageActions';
 
 import buildClassName from '../../../util/buildClassName';
-import { formatTime, formatTimeDuration } from '../../../util/dates/dateFormat';
+import { formatTimeDuration } from '../../../util/dates/duration';
+import { formatDateTime, secondsToDate } from '../../../util/localization/dateFormat';
 import { ARE_CALLS_SUPPORTED } from '../../../util/windowEnvironment';
 import { getCallMessageKey } from './helpers/messageActions';
 
@@ -47,7 +48,7 @@ const MessagePhoneCall: FC<OwnProps> = ({
     return phoneCall.duration ? formatTimeDuration(lang, phoneCall.duration) : undefined;
   }, [lang, phoneCall.duration]);
 
-  const timeFormatted = formatTime(lang, message.date * 1000);
+  const timeFormatted = formatDateTime(lang, secondsToDate(message.date), { time: 'short' });
   return (
     <div className={styles.root}>
       <Button

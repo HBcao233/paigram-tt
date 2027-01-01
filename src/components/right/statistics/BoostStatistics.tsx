@@ -17,7 +17,7 @@ import {
   selectTabState,
 } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
-import { formatDateAtTime } from '../../../util/dates/dateFormat';
+import { formatCalendarDate, secondsToDate } from '../../../util/localization/dateFormat';
 import { formatInteger } from '../../../util/textFormat';
 import { getBoostProgressInfo } from '../../common/helpers/boostInfo';
 
@@ -238,7 +238,11 @@ const BoostStatistics = ({
           className={styles.user}
           userId={boost.userId}
           customPeer={customPeer}
-          status={lang('BoostExpireOn', { date: formatDateAtTime(lang, boost.expires * 1000) })}
+          status={lang('BoostExpireOn', {
+            date: formatCalendarDate(lang, secondsToDate(boost.expires), {
+              variant: 'date', isShort: true, withTime: true,
+            }),
+          })}
           noEmojiStatus
           forceShowSelf
           noFake
