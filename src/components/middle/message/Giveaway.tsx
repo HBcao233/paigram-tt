@@ -25,8 +25,8 @@ import { callApi } from '../../../api/gramjs';
 import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
 import renderText from '../../common/helpers/renderText';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AnimatedIconFromSticker from '../../common/AnimatedIconFromSticker';
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
@@ -64,7 +64,7 @@ const Giveaway = ({
   const isLoadingInfo = useRef(false);
   const [giveawayInfo, setGiveawayInfo] = useState<ApiGiveawayInfo | undefined>();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { giveaway, giveawayResults } = message.content;
   const isResults = Boolean(giveawayResults);
   const {
@@ -73,7 +73,7 @@ const Giveaway = ({
 
   const isOwn = isOwnMessage(message);
 
-  const quantity = isResults ? giveawayResults.winnersCount : giveaway!.quantity;
+  const quantity = isResults ? giveawayResults.winnersCount! : giveaway!.quantity;
 
   const hasEnded = getServerTime() > untilDate;
 
@@ -122,7 +122,9 @@ const Giveaway = ({
             <>
               <p className={styles.description}>
                 {renderText(
-                  lang('BoostingGiveawayMsgPrizes', [quantity, prizeDescription], undefined, quantity),
+                  lang('BoostingGiveawayMsgPrizes', {
+                    quantity, prize: prizeDescription,
+                  }, { pluralValue: quantity }),
                   ['simple_markdown'],
                 )}
               </p>
@@ -130,22 +132,31 @@ const Giveaway = ({
             </>
           )}
           <p className={styles.description}>
-            {message?.content?.giveaway?.stars ? (
+            {stars ? (
               <>
-                {renderText(
-                  lang('Chat.Giveaway.Message.Stars.PrizeText', lang('Stars', message?.content?.giveaway?.stars)),
-                  ['simple_markdown'],
-                )}
-                <br />
-                {renderText(lang('AmongWinners', quantity), ['simple_markdown'])}
+                {lang('ChatGiveawayMessageStarsPrizeText', {
+                  stars: lang('StarsAmountText', { amount: stars }, { pluralValue: stars }),
+                  winners: (
+                    <>
+                      <br />
+                      {lang('AmongWinners', { count: quantity }, {
+                        pluralValue: quantity,
+                        withNodes: true,
+                        withMarkdown: true,
+                      })}
+                    </>
+                  ),
+                }, { withNodes: true, withMarkdown: true })}
               </>
             ) : (
               <>
-                {renderText(lang('Chat.Giveaway.Info.Subscriptions', quantity), ['simple_markdown'])}
+                {renderText(lang('ChatGiveawayInfoSubscriptions', {
+                  count: quantity,
+                }, { pluralValue: quantity }), ['simple_markdown'])}
                 <br />
                 {renderText(lang(
-                  'ActionGiftPremiumSubtitle',
-                  lang('Chat.Giveaway.Info.Months', months),
+                  'ActionGiftPremiumDuration',
+                  { duration: lang('Months', { count: months! }, { pluralValue: months! }) },
                 ), ['simple_markdown'])}
               </>
             )}
@@ -156,7 +167,10 @@ const Giveaway = ({
             {renderText(lang('BoostingGiveawayMsgParticipants'), ['simple_markdown'])}
           </strong>
           <p className={styles.description}>
-            {renderText(lang('BoostingGiveawayMsgAllSubsPlural', channelIds.length), ['simple_markdown'])}
+            {renderText(
+              lang('BoostingGiveawayMsgAllSubsPlural', undefined, { pluralValue: channelIds.length }),
+              ['simple_markdown'],
+            )}
           </p>
           <div className={styles.peers}>
             {channelIds.map((peerId) => (
@@ -171,7 +185,7 @@ const Giveaway = ({
             ))}
           </div>
           {countryList && (
-            <span>{renderText(lang('Chat.Giveaway.Message.CountriesFrom', countryList))}</span>
+            <span>{renderText(lang('ChatGiveawayMessageCountriesFrom', { countries: countryList }))}</span>
           )}
         </div>
         <div className={styles.section}>
@@ -195,10 +209,12 @@ const Giveaway = ({
             {renderText(lang('BoostingGiveawayResultsMsgWinnersSelected'), ['simple_markdown'])}
           </strong>
           <p className={styles.description}>
-            {renderText(lang('BoostingGiveawayResultsMsgWinnersTitle', winnerIds.length), ['simple_markdown'])}
+            {renderText(lang('BoostingGiveawayResultsMsgWinnersTitle', {
+              count: winnerIds.length,
+            }, { pluralValue: winnerIds.length }), ['simple_markdown'])}
           </p>
           <strong className={styles.title}>
-            {lang('lng_prizes_results_winners')}
+            {lang('PrizesResultsWinners')}
           </strong>
           <div className={styles.peers}>
             {winnerIds.map((peerId) => (
@@ -229,27 +245,47 @@ const Giveaway = ({
     const chatTitle = isApiPeerChat(sender) ? getChatTitle(lang, sender) : getUserFullName(sender);
     const endDate = formatDateAtTime(lang, untilDate * 1000);
     const otherChannelsCount = giveaway?.channelIds ? giveaway.channelIds.length - 1 : 0;
-    const otherChannelsString = lang('Chat.Giveaway.Info.OtherChannels', otherChannelsCount);
+    const otherChannelsString = lang('ChatGiveawayInfoOtherChannels', {
+      count: otherChannelsCount,
+    }, { pluralValue: otherChannelsCount });
     const isSeveral = otherChannelsCount > 0;
 
-    const firstKey = isResultsInfo ? 'BoostingGiveawayHowItWorksTextEnd' : 'BoostingGiveawayHowItWorksText';
-    const giveawayDuration = isResultsInfo ? lang('Chat.Giveaway.Info.Months', months) : lang('Stars', stars, 'i');
-    const firstParagraph = lang(firstKey, [chatTitle, quantity, giveawayDuration], undefined, quantity);
+    const firstParagraph = stars
+      ? lang(isResultsInfo ? 'BoostingStarsGiveawayHowItWorksTextEnd' : 'BoostingStarsGiveawayHowItWorksText', {
+        chat: chatTitle,
+        count: stars,
+      }, { pluralValue: stars })
+      : lang(isResultsInfo ? 'BoostingGiveawayHowItWorksTextEnd' : 'BoostingGiveawayHowItWorksText', {
+        chat: chatTitle,
+        quantity,
+        duration: lang('Months', { count: months! }, { pluralValue: months! }),
+      }, { pluralValue: quantity });
 
     const additionalPrizes = prizeDescription
-      ? lang('BoostingGiveawayHowItWorksIncludeText', [chatTitle, quantity, prizeDescription], undefined, quantity)
+      ? lang('BoostingGiveawayHowItWorksIncludeText', {
+        chat: chatTitle, quantity, prize: prizeDescription,
+      }, { pluralValue: quantity })
       : undefined;
 
-    let secondKey = '';
-    if (isResultsInfo) {
-      secondKey = isSeveral ? 'BoostingGiveawayHowItWorksSubTextSeveralEnd' : 'BoostingGiveawayHowItWorksSubTextEnd';
-    } else {
-      secondKey = isSeveral ? 'BoostingGiveawayHowItWorksSubTextSeveral' : 'BoostingGiveawayHowItWorksSubText';
-    }
-    let secondParagraph = lang(secondKey, [endDate, quantity, chatTitle, otherChannelsCount], undefined, quantity);
-    if (isResultsInfo && giveawayInfo.activatedCount) {
-      secondParagraph += ` ${lang('BoostingGiveawayUsedLinksPlural', giveawayInfo.activatedCount)}`;
-    }
+    const otherChannels = lang('BoostingGiveawayHowItWorksSubTextSeveral2', {
+      count: otherChannelsCount,
+    }, { pluralValue: otherChannelsCount });
+    const secondParagraph = isSeveral
+      ? lang(isResultsInfo
+        ? 'BoostingGiveawayHowItWorksSubTextSeveralEnd1' : 'BoostingGiveawayHowItWorksSubTextSeveral1', {
+        date: endDate,
+        quantity,
+        chat: chatTitle,
+        otherChannels,
+      }, { pluralValue: quantity })
+      : lang(isResultsInfo ? 'BoostingGiveawayHowItWorksSubTextEnd' : 'BoostingGiveawayHowItWorksSubText', {
+        date: endDate, quantity, chat: chatTitle,
+      }, { pluralValue: quantity });
+    const usedLinksParagraph = isResultsInfo && giveawayInfo.activatedCount
+      ? ` ${lang('BoostingGiveawayUsedLinksPlural', {
+        count: giveawayInfo.activatedCount,
+      }, { pluralValue: giveawayInfo.activatedCount })}`
+      : '';
 
     let result = '';
 
@@ -271,18 +307,22 @@ const Giveaway = ({
       const chatsById = getGlobal().chats.byId;
       const disallowedChat = chatsById[giveawayInfo.adminDisallowedChatId];
       const disallowedChatTitle = disallowedChat && getChatTitle(lang, disallowedChat);
-      lastParagraph = lang('BoostingGiveawayNotEligibleAdmin', disallowedChatTitle);
+      lastParagraph = lang('BoostingGiveawayNotEligibleAdmin', { chat: disallowedChatTitle });
     } else if (giveawayInfo.joinedTooEarlyDate) {
       const joinedTooEarlyDate = formatDateAtTime(lang, giveawayInfo.joinedTooEarlyDate * 1000);
-      lastParagraph = lang('BoostingGiveawayNotEligible', joinedTooEarlyDate);
+      lastParagraph = lang('BoostingGiveawayNotEligible', { date: joinedTooEarlyDate });
     } else if (giveawayInfo.isParticipating) {
       lastParagraph = isSeveral
-        ? lang('Chat.Giveaway.Info.ParticipatingMany', [chatTitle, otherChannelsCount])
-        : lang('Chat.Giveaway.Info.Participating', chatTitle);
+        ? lang('ChatGiveawayInfoParticipatingMany', {
+          chat: chatTitle, otherChannels: otherChannelsString,
+        })
+        : lang('ChatGiveawayInfoParticipating', { chat: chatTitle });
     } else {
       lastParagraph = isSeveral
-        ? lang('Chat.Giveaway.Info.NotQualifiedMany', [chatTitle, otherChannelsString, endDate])
-        : lang('Chat.Giveaway.Info.NotQualified', [chatTitle, endDate]);
+        ? lang('ChatGiveawayInfoNotQualifiedMany', {
+          chat: chatTitle, otherChannels: otherChannelsString, date: endDate,
+        })
+        : lang('ChatGiveawayInfoNotQualified', { chat: chatTitle, date: endDate });
     }
 
     return (
@@ -301,7 +341,7 @@ const Giveaway = ({
           </p>
         )}
         <p>
-          {renderText(secondParagraph, ['simple_markdown'])}
+          {renderText(`${secondParagraph}${usedLinksParagraph}`, ['simple_markdown'])}
         </p>
         {lastParagraph && (
           <p>

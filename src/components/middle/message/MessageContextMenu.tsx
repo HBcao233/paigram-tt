@@ -32,8 +32,8 @@ import { getMessageCopyOptions } from './helpers/copyOptions';
 
 import useAppLayout from '../../../hooks/useAppLayout';
 import useFlag from '../../../hooks/useFlag';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AvatarList from '../../common/AvatarList';
 import Menu from '../../ui/Menu';
@@ -230,7 +230,7 @@ const MessageContextMenu: FC<OwnProps> = ({
   const menuRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
   const scrollableRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
   const noReactions = !isPrivate && !enabledReactions;
   const areReactionsPossible = message.areReactionsPossible;
   const withReactions = (canShowReactionList && !noReactions) || areReactionsPossible;
@@ -247,10 +247,15 @@ const MessageContextMenu: FC<OwnProps> = ({
   const [isReady, markIsReady, unmarkIsReady] = useFlag();
   const { isMobile, isDesktop } = useAppLayout();
   const seenByDatesCount = useMemo(() => (seenByDates ? Object.keys(seenByDates).length : 0), [seenByDates]);
+  const totalSeenCount = useMemo(() => {
+    const ids = new Set(seenByDates ? Object.keys(seenByDates) : []);
+    message.reactors?.reactions?.forEach(({ peerId }) => ids.add(peerId));
+    return ids.size;
+  }, [seenByDates, message.reactors?.reactions]);
 
   const handleAfterCopy = useLastCallback(() => {
     showNotification({
-      message: lang('Share.Link.Copied'),
+      message: lang('ShareLinkCopied'),
     });
     onClose();
   });
@@ -403,7 +408,7 @@ const MessageContextMenu: FC<OwnProps> = ({
           && (
             <MenuItem icon="gift" onClick={handleGiftClick}>
               {message?.isOutgoing ? lang('SendAnotherGift')
-                : lang('Conversation.ContextMenuSendGiftTo', userFullName)}
+                : lang('ConversationContextMenuSendGiftTo', { user: userFullName })}
             </MenuItem>
           )}
         {canSendNow && <MenuItem icon="send-outline" onClick={onSend}>{lang('MessageScheduleSend')}</MenuItem>}
@@ -412,12 +417,14 @@ const MessageContextMenu: FC<OwnProps> = ({
         )}
         {canReply && (
           <MenuItem icon="reply" onClick={onReply}>
-            {lang(canQuote ? 'lng_context_quote_and_reply' : 'Reply')}
+            {lang(canQuote ? 'ContextQuoteAndReply' : 'Reply')}
           </MenuItem>
         )}
         {!noReplies && Boolean(repliesThreadInfo?.messagesCount) && (
           <MenuItem icon="replies" onClick={onOpenThread}>
-            {lang('Conversation.ContextViewReplies', repliesThreadInfo!.messagesCount, 'i')}
+            {lang('ConversationContextViewReplies', {
+              count: repliesThreadInfo!.messagesCount,
+            }, { pluralValue: repliesThreadInfo!.messagesCount })}
           </MenuItem>
         )}
         {canEdit && <MenuItem icon="edit" onClick={onEdit}>{lang('Edit')}</MenuItem>}
@@ -425,12 +432,12 @@ const MessageContextMenu: FC<OwnProps> = ({
           <MenuItem icon="favorite" onClick={onFaveSticker}>{lang('AddToFavorites')}</MenuItem>
         )}
         {canUnfaveSticker && (
-          <MenuItem icon="favorite" onClick={onUnfaveSticker}>{lang('Stickers.RemoveFromFavorites')}</MenuItem>
+          <MenuItem icon="favorite" onClick={onUnfaveSticker}>{lang('StickersRemoveFromFavorites')}</MenuItem>
         )}
         {canTranslate && <MenuItem icon="language" onClick={onTranslate}>{lang('TranslateMessage')}</MenuItem>}
         {canShowOriginal && <MenuItem icon="language" onClick={onShowOriginal}>{lang('ShowOriginalButton')}</MenuItem>}
         {canSelectLanguage && (
-          <MenuItem icon="web" onClick={onSelectLanguage}>{lang('lng_settings_change_lang')}</MenuItem>
+          <MenuItem icon="web" onClick={onSelectLanguage}>{lang('Language')}</MenuItem>
         )}
         {copyOptions.map((option) => (
           <MenuItem
@@ -443,17 +450,17 @@ const MessageContextMenu: FC<OwnProps> = ({
         ))}
         {canPin && <MenuItem icon="pin" onClick={onPin}>{lang('DialogPin')}</MenuItem>}
         {canUnpin && <MenuItem icon="unpin" onClick={onUnpin}>{lang('DialogUnpin')}</MenuItem>}
-        {canSaveGif && <MenuItem icon="gifs" onClick={onSaveGif}>{lang('lng_context_save_gif')}</MenuItem>}
-        {canRevote && <MenuItem icon="revote" onClick={onCancelVote}>{lang('lng_polls_retract')}</MenuItem>}
-        {canClosePoll && <MenuItem icon="stop" onClick={onClosePoll}>{lang('lng_polls_stop')}</MenuItem>}
+        {canSaveGif && <MenuItem icon="gifs" onClick={onSaveGif}>{lang('ContextSaveGif')}</MenuItem>}
+        {canRevote && <MenuItem icon="revote" onClick={onCancelVote}>{lang('PollsRetract')}</MenuItem>}
+        {canClosePoll && <MenuItem icon="stop" onClick={onClosePoll}>{lang('PollsStop')}</MenuItem>}
         {canDownload && (
           <MenuItem icon="download" onClick={onDownload}>
-            {isDownloading ? lang('lng_context_cancel_download') : lang('lng_media_download')}
+            {isDownloading ? lang('ContextCancelDownload') : lang('MediaDownload')}
           </MenuItem>
         )}
         {canForward && <MenuItem icon="forward" onClick={onForward}>{lang('Forward')}</MenuItem>}
-        {canSelect && <MenuItem icon="select" onClick={onSelect}>{lang('Common.Select')}</MenuItem>}
-        {canReport && <MenuItem icon="flag" onClick={onReport}>{lang('lng_context_report_msg')}</MenuItem>}
+        {canSelect && <MenuItem icon="select" onClick={onSelect}>{lang('CommonSelect')}</MenuItem>}
+        {canReport && <MenuItem icon="flag" onClick={onReport}>{lang('ContextReportMsg')}</MenuItem>}
         {canDelete && <MenuItem destructive icon="delete" onClick={onDelete}>{lang('Delete')}</MenuItem>}
         {hasCustomEmoji && (
           <>
@@ -466,12 +473,20 @@ const MessageContextMenu: FC<OwnProps> = ({
             )}
             {customEmojiSets && customEmojiSets.length === 1 && (
               <MenuItem withWrap onClick={handleOpenCustomEmojiSets} className="menu-custom-emoji-sets">
-                {renderText(lang('MessageContainsEmojiPack', customEmojiSets[0].title), ['simple_markdown', 'emoji'])}
+                {renderText(
+                  lang('MessageContainsEmojiPack', { pack: customEmojiSets[0].title }),
+                  ['simple_markdown', 'emoji'],
+                )}
               </MenuItem>
             )}
             {customEmojiSets && customEmojiSets.length > 1 && (
               <MenuItem withWrap onClick={handleOpenCustomEmojiSets} className="menu-custom-emoji-sets">
-                {renderText(lang('MessageContainsEmojiPacks', customEmojiSets.length), ['simple_markdown'])}
+                {renderText(
+                  lang('MessageContainsEmojiPacks', {
+                    count: customEmojiSets.length,
+                  }, { pluralValue: customEmojiSets.length }),
+                  ['simple_markdown'],
+                )}
               </MenuItem>
             )}
           </>
@@ -489,10 +504,14 @@ const MessageContextMenu: FC<OwnProps> = ({
                   {canShowReactionsCount && message.reactors?.count ? (
                     canShowSeenBy && seenByDatesCount
                       ? lang(
-                        'Chat.OutgoingContextMixedReactionCount',
-                        [message.reactors.count, seenByDatesCount],
+                        'ChatOutgoingContextMixedReactionCount',
+                        { count: message.reactors.count, total: totalSeenCount },
                       )
-                      : lang('Chat.ContextReactionCount', message.reactors.count, 'i')
+                      : lang(
+                        'ChatContextReactionCount',
+                        { count: message.reactors.count },
+                        { pluralValue: message.reactors.count },
+                      )
                   ) : (
                     seenByDatesCount === 1 && seenByRecentPeers
                       ? renderText(
@@ -501,8 +520,12 @@ const MessageContextMenu: FC<OwnProps> = ({
                           : (seenByRecentPeers[0] as ApiChat).title,
                       ) : (
                         seenByDatesCount
-                          ? lang('Conversation.ContextMenuSeen', seenByDatesCount, 'i')
-                          : lang('Conversation.ContextMenuNoViews')
+                          ? lang(
+                            'ConversationContextMenuSeen',
+                            { count: seenByDatesCount },
+                            { pluralValue: seenByDatesCount },
+                          )
+                          : lang('ConversationContextMenuNoViews')
                       )
                   )}
                 </span>

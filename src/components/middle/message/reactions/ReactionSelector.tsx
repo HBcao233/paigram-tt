@@ -18,7 +18,7 @@ import {
 import buildClassName, { createClassNameBuilder } from '../../../../util/buildClassName';
 
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import Icon from '../../../common/icons/Icon';
 import Button from '../../../ui/Button';
@@ -85,7 +85,7 @@ const ReactionSelector: FC<OwnProps> = ({
   const { openPremiumModal } = getActions();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
 
   const areReactionsLocked = isInSavedMessages && !isCurrentUserPremium && !isInStoryViewer;
 
@@ -160,17 +160,13 @@ const ReactionSelector: FC<OwnProps> = ({
   const hintText = useMemo(() => {
     if (isInSavedMessages) {
       if (!isCurrentUserPremium) {
-        const text = lang('lng_subscribe_tag_about');
-        const parts = text.split('{link}');
-        return (
-          <span>
-            {parts[0]}
+        return lang('SubscribeTagAbout', {
+          link: (
             <Link isPrimary onClick={handleOpenPremiumModal}>
-              {lang('lng_subscribe_tag_link')}
+              {lang('SubscribeTagLink')}
             </Link>
-            {parts[1]}
-          </span>
-        );
+          ),
+        }, { withNodes: true });
       }
 
       return lang('SavedTagReactionsHint2');

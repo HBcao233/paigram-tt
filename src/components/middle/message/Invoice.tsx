@@ -15,7 +15,6 @@ import getCustomAppendixBg from './helpers/getCustomAppendixBg';
 import useLang from '../../../hooks/useLang';
 import useLayoutEffectWithPrevDeps from '../../../hooks/useLayoutEffectWithPrevDeps';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
 import useBlurredMediaThumbRef from './hooks/useBlurredMediaThumbRef';
 
 import Skeleton from '../../ui/placeholder/Skeleton';
@@ -42,7 +41,6 @@ const Invoice: FC<OwnProps> = ({
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const invoice = getMessageInvoice(message);
 
@@ -123,7 +121,7 @@ const Invoice: FC<OwnProps> = ({
         )}
         <p className="description-text">
           {formatCurrency(lang, amount, currency, { iconClassName: 'invoice-currency-icon' })}
-          {isTest && <span className="test-invoice">{oldLang('PaymentTestInvoice')}</span>}
+          {isTest && <span className="test-invoice">{lang('PaymentTestInvoice')}</span>}
         </p>
       </div>
     </div>

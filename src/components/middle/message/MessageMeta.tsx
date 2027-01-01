@@ -13,7 +13,6 @@ import renderText from '../../common/helpers/renderText';
 
 import useFlag from '../../../hooks/useFlag';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AnimatedCounter from '../../common/AnimatedCounter';
 import Icon from '../../common/icons/Icon';
@@ -61,7 +60,6 @@ const MessageMeta: FC<OwnProps> = ({
 
   const [isActivated, markActivated] = useFlag();
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   function handleImportedClick(e: React.MouseEvent) {
@@ -81,15 +79,15 @@ const MessageMeta: FC<OwnProps> = ({
 
   const dateTitle = useMemo(() => {
     if (!isActivated) return undefined;
-    const createDateTime = formatDateTimeToString(message.date * 1000, oldLang.code, undefined, oldLang.timeFormat);
+    const createDateTime = formatDateTimeToString(message.date * 1000, lang.code, undefined, lang.timeFormat);
     const editDateTime = message.isEdited
-      && formatDateTimeToString(message.editDate! * 1000, oldLang.code, undefined, oldLang.timeFormat);
+      && formatDateTimeToString(message.editDate! * 1000, lang.code, undefined, lang.timeFormat);
     const forwardedDateTime = message.forwardInfo
       && formatDateTimeToString(
         (message.forwardInfo.savedDate || message.forwardInfo.date) * 1000,
-        oldLang.code,
+        lang.code,
         undefined,
-        oldLang.timeFormat,
+        lang.timeFormat,
       );
 
     let text = createDateTime;
@@ -105,7 +103,7 @@ const MessageMeta: FC<OwnProps> = ({
     return text;
     // We need to listen to timeformat change
     // eslint-disable-next-line react-hooks-static-deps/exhaustive-deps
-  }, [isActivated, oldLang, message, oldLang.timeFormat]);
+  }, [isActivated, lang, message, lang.timeFormat]);
 
   const viewsTitle = useMemo(() => {
     if (!message.viewsCount) return undefined;
@@ -125,13 +123,13 @@ const MessageMeta: FC<OwnProps> = ({
   }, [lang, repliesThreadInfo]);
 
   const date = useMemo(() => {
-    const time = formatTime(oldLang, message.date * 1000);
+    const time = formatTime(lang, message.date * 1000);
     if (!withFullDate) {
       return time;
     }
 
-    return formatPastTimeShort(oldLang, (message.forwardInfo?.date || message.date) * 1000, true);
-  }, [oldLang, message.date, message.forwardInfo?.date, withFullDate]);
+    return formatPastTimeShort(lang, (message.forwardInfo?.date || message.date) * 1000, true);
+  }, [lang, message.date, message.forwardInfo?.date, withFullDate]);
 
   const fullClassName = buildClassName(
     'MessageMeta',

@@ -7,7 +7,7 @@ import { renderTextWithEntities } from '../../common/helpers/renderTextWithEntit
 
 import useCollapsibleLines from '../../../hooks/element/useCollapsibleLines';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PeerColorWrapper from '../../common/PeerColorWrapper';
@@ -26,7 +26,7 @@ const COLOR = {
 const MAX_LINES = 4;
 
 const FactCheck = ({ factCheck, isToggleDisabled }: OwnProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
@@ -71,7 +71,7 @@ const FactCheck = ({ factCheck, isToggleDisabled }: OwnProps) => {
           })}
         </div>
         <Separator className={styles.separator} />
-        <div className={styles.footnote}>{lang('FactCheckFooter', countryLocalized)}</div>
+        <div className={styles.footnote}>{lang('FactCheckFooter', { country: countryLocalized })}</div>
       </div>
       {isCollapsible && (
         <div

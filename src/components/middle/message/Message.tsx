@@ -134,7 +134,7 @@ import useEnsureStory from '../../../hooks/useEnsureStory';
 import useFlag from '../../../hooks/useFlag';
 import { useOnIntersect } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 import useMessageResizeObserver from '../../../hooks/useResizeMessageObserver';
 import useShowTransition from '../../../hooks/useShowTransition';
@@ -438,7 +438,7 @@ const Message: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const quickReactionRef = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [isTranscriptionHidden, setTranscriptionHidden] = useState(false);
   const [isPlayingSnapAnimation, setIsPlayingSnapAnimation] = useState(false);
@@ -1545,7 +1545,7 @@ const Message: FC<OwnProps & StateProps> = ({
         ) : senderAdminMember && !asForwarded && !viaBotId ? (
           <span className="admin-title" dir="auto">
             {senderAdminMember.customTitle || lang(
-              senderAdminMember.isOwner ? 'GroupInfo.LabelOwner' : 'GroupInfo.LabelAdmin',
+              senderAdminMember.isOwner ? 'ChannelCreator' : 'ChannelAdmin',
             )}
           </span>
         ) : undefined) : undefined}
@@ -1643,7 +1643,7 @@ const Message: FC<OwnProps & StateProps> = ({
                   color="translucent-white"
                   round
                   size="tiny"
-                  ariaLabel={lang('lng_context_forward_msg')}
+                  ariaLabel={lang('ContextForwardMsg')}
                   onClick={isLastInDocumentGroup ? handleGroupForward : handleForward}
                 >
                   <Icon name="share-filled" />

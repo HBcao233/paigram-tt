@@ -25,7 +25,7 @@ import useTimeout from '../../../hooks/schedulers/useTimeout';
 import useForceUpdate from '../../../hooks/useForceUpdate';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 import useDevicePixelRatio from '../../../hooks/window/useDevicePixelRatio';
 
@@ -62,7 +62,7 @@ const Location: FC<OwnProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
   const countdownRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
   const forceUpdate = useForceUpdate();
 
   const location = getMessageLocation(message)!;

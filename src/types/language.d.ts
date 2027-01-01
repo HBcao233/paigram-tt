@@ -1555,6 +1555,53 @@ export interface LangPair {
   'SettingsWindowSystem': undefined;
   'SettingsTitleChatName': undefined;
   'RecoveryEmailSubtitle': undefined;
+  'FactCheck': undefined;
+  'ExpiredStoryMention': undefined;
+  'StoryExpiredSubtitle': undefined;
+  'PhoneCopied': undefined;
+  'SubscribeTagLink': undefined;
+  'SavedTagFilterByTag': undefined;
+  'SavedTagLabelTag': undefined;
+  'SavedTagLabelTagText': undefined;
+  'SavedTagReactionsHint2': undefined;
+  'SavedTagRemoveTag': undefined;
+  'SavedTagRenameTag': undefined;
+  'StoryReactionsHint': undefined;
+  'AddEffectMessageHint': undefined;
+  'UnlockPremiumEmojiHint': undefined;
+  'PremiumMore': undefined;
+  'StarsSentTitle': undefined;
+  'ButtonUndo': undefined;
+  'ChatPaidMediaPurchased': undefined;
+  'SponsoredMessageSponsor': undefined;
+  'AboutRevenueSharingAds': undefined;
+  'ReportAd': undefined;
+  'ShareLinkCopied': undefined;
+  'ContextQuoteAndReply': undefined;
+  'ShowOriginalButton': undefined;
+  'TranslateMessage': undefined;
+  'PmReadShowWhen': undefined;
+  'ForwardedFrom': undefined;
+  'LinkPreview': undefined;
+  'MoreSimilar': undefined;
+  'MenuMore': undefined;
+  'BoostingHowItWork': undefined;
+  'BoostingGiveawayEnd': undefined;
+  'BoostingGiveAwayAbout': undefined;
+  'BoostingGiveawayPrizes': undefined;
+  'BoostingGiveawayMsgWithDivider': undefined;
+  'BoostingGiveawayMsgParticipants': undefined;
+  'BoostingWinnersDate': undefined;
+  'BoostingGiveawayResultsMsgWinnersSelected': undefined;
+  'PrizesResultsWinners': undefined;
+  'BoostingGiveawayResultsMsgAllWinnersReceivedLinks': undefined;
+  'BoostingGiveawayCanceledByPayment': undefined;
+  'BoostingGiveawayYouWon': undefined;
+  'BoostingGiveawayYouNotWon': undefined;
+  'BoostingGiveawayNotEligibleCountry': undefined;
+  'SendAnotherGift': undefined;
+  'QuotePrivate': undefined;
+  'ReplyPrivate': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2487,12 +2534,72 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'TwoStepAuthConfirmEmailDescription': {
     'recoveryEmail': V;
   };
+  'FactCheckFooter': {
+    'country': V;
+  };
+  'ExpiredStoryMentioned': {
+    'user': V;
+  };
+  'StoryYouMentionedTitle': {
+    'user': V;
+  };
+  'StoryMentionedTitle': {
+    'peer': V;
+  };
+  'SubscribeTagAbout': {
+    'link': V;
+  };
+  'ConversationContextMenuSendGiftTo': {
+    'user': V;
+  };
+  'MessageContainsEmojiPack': {
+    'pack': V;
+  };
+  'ChatPrivateMessageEditTimestampDate': {
+    'date': V;
+  };
+  'MessageReadAt': {
+    'date': V;
+  };
+  'ActionGiftPremiumDuration': {
+    'duration': V;
+  };
+  'ChatGiveawayMessageStarsPrizeText': {
+    'stars': V;
+    'winners': V;
+  };
+  'ChatGiveawayMessageCountriesFrom': {
+    'countries': V;
+  };
+  'ChatGiveawayInfoParticipating': {
+    'chat': V;
+  };
+  'ChatGiveawayInfoParticipatingMany': {
+    'chat': V;
+    'otherChannels': V;
+  };
+  'ChatGiveawayInfoNotQualified': {
+    'chat': V;
+    'date': V;
+  };
+  'ChatGiveawayInfoNotQualifiedMany': {
+    'chat': V;
+    'otherChannels': V;
+    'date': V;
+  };
+  'BoostingGiveawayNotEligibleAdmin': {
+    'chat': V;
+  };
+  'BoostingGiveawayNotEligible': {
+    'date': V;
+  };
 }
 
 export interface LangPairPlural {
   'DeleteForMeChatHint': undefined;
   'DeleteForEveryoneHint': undefined;
   'PreviewDraggingAddItems': undefined;
+  'BoostingGiveawayMsgAllSubsPlural': undefined;
 }
 
 export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
@@ -2782,6 +2889,85 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'ChatListFilterLinkLabelChatCount': {
+    'count': V;
+  };
+  'StarsSentText': {
+    'count': V;
+  };
+  'UnlockPaidContent': {
+    'count': V;
+  };
+  'ConversationContextViewReplies': {
+    'count': V;
+  };
+  'MessageContainsEmojiPacks': {
+    'count': V;
+  };
+  'AmongWinners': {
+    'count': V;
+  };
+  'ChatGiveawayInfoSubscriptions': {
+    'count': V;
+  };
+  'ChatGiveawayInfoOtherChannels': {
+    'count': V;
+  };
+  'BoostingGiveawayMsgPrizes': {
+    'quantity': V;
+    'prize': V;
+  };
+  'BoostingGiveawayResultsMsgWinnersTitle': {
+    'count': V;
+  };
+  'BoostingGiveawayHowItWorksText': {
+    'chat': V;
+    'quantity': V;
+    'duration': V;
+  };
+  'BoostingGiveawayHowItWorksTextEnd': {
+    'chat': V;
+    'quantity': V;
+    'duration': V;
+  };
+  'BoostingStarsGiveawayHowItWorksText': {
+    'chat': V;
+    'count': V;
+  };
+  'BoostingStarsGiveawayHowItWorksTextEnd': {
+    'chat': V;
+    'count': V;
+  };
+  'BoostingGiveawayHowItWorksIncludeText': {
+    'chat': V;
+    'quantity': V;
+    'prize': V;
+  };
+  'BoostingGiveawayHowItWorksSubText': {
+    'date': V;
+    'quantity': V;
+    'chat': V;
+  };
+  'BoostingGiveawayHowItWorksSubTextEnd': {
+    'date': V;
+    'quantity': V;
+    'chat': V;
+  };
+  'BoostingGiveawayHowItWorksSubTextSeveral1': {
+    'date': V;
+    'quantity': V;
+    'chat': V;
+    'otherChannels': V;
+  };
+  'BoostingGiveawayHowItWorksSubTextSeveralEnd1': {
+    'date': V;
+    'quantity': V;
+    'chat': V;
+    'otherChannels': V;
+  };
+  'BoostingGiveawayHowItWorksSubTextSeveral2': {
+    'count': V;
+  };
+  'BoostingGiveawayUsedLinksPlural': {
     'count': V;
   };
 }

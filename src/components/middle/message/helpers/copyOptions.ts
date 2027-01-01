@@ -1,4 +1,5 @@
 import type { ApiMessage, StatefulMediaContent } from '../../../../api/types';
+import type { RegularLangKey } from '../../../../types/language';
 import type { IconName } from '../../../../types/icons';
 import { ApiMediaFormat } from '../../../../api/types';
 
@@ -25,7 +26,7 @@ import { IS_SAFARI } from '../../../../util/windowEnvironment';
 import { renderMessageText } from '../../../common/helpers/renderMessageText';
 
 type ICopyOptions = {
-  label: string;
+  label: RegularLangKey;
   icon: IconName;
   handler: () => void;
 }[];
@@ -52,7 +53,7 @@ export function getMessageCopyOptions(
 
   if (canImageBeCopied) {
     options.push({
-      label: 'lng_context_copy_image',
+      label: 'ContextCopyImage',
       icon: 'copy-media',
       handler: () => {
         Promise.resolve(mediaHash ? mediaLoader.fetch(mediaHash, ApiMediaFormat.BlobUrl) : photo!.blobUrl)
@@ -65,7 +66,7 @@ export function getMessageCopyOptions(
 
   if (canCopy && href) {
     options.push({
-      label: 'lng_context_copy_link',
+      label: 'CopyLink',
       icon: 'copy',
       handler: () => {
         copyTextToClipboard(href);
@@ -110,7 +111,7 @@ export function getMessageCopyOptions(
 
   if (onCopyLink) {
     options.push({
-      label: 'lng_context_copy_message_link',
+      label: 'ContextCopyMessageLink',
       icon: 'link',
       handler: onCopyLink,
     });
@@ -118,7 +119,7 @@ export function getMessageCopyOptions(
 
   if (contact && onCopyNumber) {
     options.push({
-      label: 'lng_profile_copy_phone',
+      label: 'ProfileCopyPhone',
       icon: 'copy',
       handler: () => {
         onCopyNumber();
@@ -136,9 +137,9 @@ function checkMessageHasSelection(message: ApiMessage): boolean {
   const selectedMessageElement = selectionParentNode?.closest<HTMLDivElement>('.Message.message-list-item');
   return getMessageHtmlId(message.id) === selectedMessageElement?.id;
 }
-function getCopyLabel(hasSelection: boolean): string {
+function getCopyLabel(hasSelection: boolean): RegularLangKey {
   if (hasSelection) {
-    return 'lng_context_copy_selected';
+    return 'ContextCopySelected';
   }
-  return 'lng_context_copy_text';
+  return 'ContextCopyText';
 }

@@ -6,7 +6,7 @@ import type { ActionPayloads } from '../../../global/types';
 
 import renderKeyboardButtonText from '../composer/helpers/renderKeyboardButtonText';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import Button from '../../ui/Button';
@@ -19,7 +19,7 @@ type OwnProps = {
 };
 
 const InlineButtons: FC<OwnProps> = ({ message, onClick }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const renderIcon = (button: ApiKeyboardButton) => {
     const { type } = button;

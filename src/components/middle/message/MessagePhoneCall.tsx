@@ -11,7 +11,7 @@ import { ARE_CALLS_SUPPORTED } from '../../../util/windowEnvironment';
 import { getCallMessageKey } from './helpers/messageActions';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import Button from '../../ui/Button';
@@ -31,7 +31,7 @@ const MessagePhoneCall: FC<OwnProps> = ({
 }) => {
   const { requestMasterAndRequestCall } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const {
     isVideo, reason, duration,
   } = phoneCall;
@@ -75,7 +75,9 @@ const MessagePhoneCall: FC<OwnProps> = ({
             )}
           />
           <span className={styles.duration}>
-            {formattedDuration ? lang('CallMessageWithDuration', [timeFormatted, formattedDuration]) : timeFormatted}
+            {formattedDuration ? lang('CallMessageWithDuration', {
+              time: timeFormatted, duration: formattedDuration,
+            }) : timeFormatted}
           </span>
         </div>
       </div>

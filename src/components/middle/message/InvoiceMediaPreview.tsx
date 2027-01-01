@@ -11,7 +11,7 @@ import { formatCurrencyAsString } from '../../../util/formatCurrency';
 
 import useInterval from '../../../hooks/schedulers/useInterval';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import MediaSpoiler from '../../common/MediaSpoiler';
@@ -30,7 +30,7 @@ const InvoiceMediaPreview: FC<OwnProps> = ({
   isConnected,
 }) => {
   const { openInvoice, loadExtendedMedia } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const invoice = getMessageInvoice(message);
 
   const { chatId, id } = message;
@@ -75,7 +75,7 @@ const InvoiceMediaPreview: FC<OwnProps> = ({
       {Boolean(duration) && <div className={styles.duration}>{formatMediaDuration(duration)}</div>}
       <div className={styles.buy}>
         <Icon name="lock" className={styles.lock} />
-        {lang('Checkout.PayPrice', formatCurrencyAsString(amount, currency))}
+        {lang('CheckoutPayPrice', { amount: formatCurrencyAsString(amount, currency) })}
       </div>
     </div>
   );

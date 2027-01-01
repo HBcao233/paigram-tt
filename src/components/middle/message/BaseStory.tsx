@@ -13,7 +13,7 @@ import useCanvasBlur from '../../../hooks/useCanvasBlur';
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
 import Icon from '../../common/icons/Icon';
@@ -33,7 +33,7 @@ function BaseStory({
 }: OwnProps) {
   const { openStoryViewer, loadPeerStoriesByIds, showNotification } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
   const isExpired = story && 'isDeleted' in story;
   const isLoaded = story && 'content' in story;

@@ -9,7 +9,7 @@ import type {
 import type { IAnchorPosition } from '../../../types';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Menu from '../../ui/Menu';
 import MenuItem from '../../ui/MenuItem';
@@ -46,7 +46,7 @@ const SponsoredMessageContextMenu: FC<OwnProps> = ({
 }) => {
   // eslint-disable-next-line no-null/no-null
   const menuRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
 
   const getTriggerElement = useLastCallback(() => triggerRef.current);
   const getLayout = useLastCallback(() => ({ withPortal: true }));

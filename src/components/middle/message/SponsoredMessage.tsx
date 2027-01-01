@@ -29,7 +29,7 @@ import useAppLayout from '../../../hooks/useAppLayout';
 import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
 import { type ObserveFn, useIntersectionObserver } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import BadgeButton from '../../common/BadgeButton';
@@ -80,7 +80,7 @@ const SponsoredMessage: FC<OwnProps & StateProps> = ({
     openAboutAdsModal,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const contentRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
@@ -280,7 +280,7 @@ const SponsoredMessage: FC<OwnProps & StateProps> = ({
             />
           )}
           <span className={buildClassName('message-title message-type', hasMedia && 'has-media')}>
-            {message!.isRecommended ? lang('Message.RecommendedLabel') : lang('SponsoredMessage')}
+            {message!.isRecommended ? lang('MessageRecommendedLabel') : lang('SponsoredMessageAd')}
             <BadgeButton onClick={handleOpenAboutAdsModal} className="ad-about">
               {lang('SponsoredMessageAdWhatIsThis')}
             </BadgeButton>
@@ -305,7 +305,7 @@ const SponsoredMessage: FC<OwnProps & StateProps> = ({
               color="translucent-white"
               round
               size="tiny"
-              ariaLabel={lang('More')}
+              ariaLabel={lang('MenuMore')}
               onClick={handleContextMenu}
               onContextMenu={handleContextMenu}
             >

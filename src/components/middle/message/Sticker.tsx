@@ -16,7 +16,7 @@ import useFlag from '../../../hooks/useFlag';
 import { useIsIntersecting } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useOverlayPosition from './hooks/useOverlayPosition';
 
 import AnimatedSticker from '../../common/AnimatedSticker';
@@ -44,7 +44,7 @@ const Sticker: FC<OwnProps> = ({
 }) => {
   const { showNotification, openStickerSet } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
 
   // eslint-disable-next-line no-null/no-null

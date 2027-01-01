@@ -78,8 +78,8 @@ import { getSelectionAsFormattedText } from './helpers/getSelectionAsFormattedTe
 import { isSelectionRangeInsideMessage } from './helpers/isSelectionRangeInsideMessage';
 
 import useFlag from '../../../hooks/useFlag';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import useSchedule from '../../../hooks/useSchedule';
 import useShowTransition from '../../../hooks/useShowTransition';
 
@@ -263,7 +263,7 @@ const ContextMenuContainer: FC<OwnProps & StateProps> = ({
     reportMessages,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { ref: containerRef } = useShowTransition({
     isOpen,
     onCloseAnimationEnd,
@@ -721,8 +721,8 @@ const ContextMenuContainer: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isClosePollDialogOpen}
         onClose={closeClosePollDialog}
-        text={lang('lng_polls_stop_warning')}
-        confirmLabel={lang('lng_polls_stop_sure')}
+        text={lang('PollsStopWarning')}
+        confirmLabel={lang('PollsStopSure')}
         confirmHandler={handlePollClose}
       />
       {canReschedule && calendar}

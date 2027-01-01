@@ -19,7 +19,7 @@ import { getMessageKey } from '../../../../util/keys/messageKey';
 
 import useEffectOnce from '../../../../hooks/useEffectOnce';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import ReactionButton from './ReactionButton';
 import SavedTagButton from './SavedTagButton';
@@ -61,7 +61,7 @@ const Reactions: FC<OwnProps> = ({
     resetLocalPaidReactions,
     showNotification,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { results, areTags, recentReactions } = message.reactions!;
   const withServiceReactions = Boolean(message.areReactionsPossible && message.reactions);
@@ -143,8 +143,8 @@ const Reactions: FC<OwnProps> = ({
     showNotification({
       localId: getMessageKey(message),
       title: lang('StarsSentTitle'),
-      message: lang('StarsSentText', paidLocalCount),
-      actionText: lang('StarsSentUndo'),
+      message: lang('StarsSentText', { count: paidLocalCount }, { pluralValue: paidLocalCount }),
+      actionText: lang('ButtonUndo'),
       cacheBreaker: paidLocalCount.toString(),
       action: {
         action: 'resetLocalPaidReactions',

@@ -20,7 +20,6 @@ import useAppLayout from '../../../hooks/useAppLayout';
 import useEnsureStory from '../../../hooks/useEnsureStory';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Audio from '../../common/Audio';
 import Document from '../../common/Document';
@@ -102,7 +101,6 @@ const WebPage: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const stickersRef = useRef<HTMLDivElement>(null);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const handleMediaClick = useLastCallback(() => {
@@ -207,7 +205,7 @@ const WebPage: FC<OwnProps & StateProps> = ({
     <PeerColorWrapper
       className={className}
       data-initial={(siteName || displayUrl)[0]}
-      dir={oldLang.isRtl ? 'rtl' : 'auto'}
+      dir={lang.isRtl ? 'rtl' : 'auto'}
       onClick={handleContainerClick}
     >
       <div className={buildClassName(
@@ -330,7 +328,7 @@ const WebPage: FC<OwnProps & StateProps> = ({
         {inPreview && displayUrl && !isArticle && (
           <div className="WebPage-text">
             <p className="site-name">{displayUrl}</p>
-            <p className="site-description">{oldLang('Chat.Empty.LinkPreview')}</p>
+            <p className="site-description">{lang('LinkPreview')}</p>
           </div>
         )}
       </div>
