@@ -4,7 +4,7 @@ import { getActions } from '../../global';
 
 import type { ApiChatFolder } from '../../api/types';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import ConfirmDialog from '../ui/ConfirmDialog';
@@ -17,7 +17,7 @@ const DeleteFolderDialog: FC<OwnProps> = ({
   folder,
 }) => {
   const { closeDeleteChatFolderModal, deleteChatFolder, openDeleteChatFolderModal } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isOpen = Boolean(folder);
 

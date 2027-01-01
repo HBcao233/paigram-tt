@@ -14,7 +14,7 @@ import {
 } from '../../global/selectors';
 
 import useFlag from '../../hooks/useFlag';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import RecipientPicker from '../common/RecipientPicker';
@@ -46,7 +46,7 @@ const ForwardRecipientPicker: FC<OwnProps & StateProps> = ({
     showNotification,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const renderingIsStory = usePreviousDeprecated(isStory, true);
   const [isShown, markIsShown, unmarkIsShown] = useFlag();
@@ -64,10 +64,10 @@ const ForwardRecipientPicker: FC<OwnProps & StateProps> = ({
       if (isUserId(recipientId)) {
         showNotification({
           message: isSelf
-            ? lang('Conversation.StoryForwardTooltip.SavedMessages.One')
+            ? lang('ConversationStoryForwardTooltipSavedMessagesOne')
             : lang(
               'StorySharedTo',
-              getUserFirstOrLastName(selectUser(global, recipientId)),
+              { user: getUserFirstOrLastName(selectUser(global, recipientId)) },
             ),
         });
       } else {
@@ -75,7 +75,7 @@ const ForwardRecipientPicker: FC<OwnProps & StateProps> = ({
         if (!chat) return;
 
         showNotification({
-          message: lang('StorySharedTo', getChatTitle(lang, chat)),
+          message: lang('StorySharedTo', { user: getChatTitle(lang, chat) }),
         });
       }
       return;
@@ -84,8 +84,8 @@ const ForwardRecipientPicker: FC<OwnProps & StateProps> = ({
     if (isSelf) {
       const message = lang(
         isManyMessages
-          ? 'Conversation.ForwardTooltip.SavedMessages.Many'
-          : 'Conversation.ForwardTooltip.SavedMessages.One',
+          ? 'ConversationForwardTooltipSavedMessagesMany'
+          : 'ConversationForwardTooltipSavedMessagesOne',
       );
 
       forwardToSavedMessages();

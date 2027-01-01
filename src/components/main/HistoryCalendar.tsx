@@ -4,7 +4,7 @@ import { getActions, withGlobal } from '../../global';
 
 import { selectTabState } from '../../global/selectors';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import CalendarModal from '../common/CalendarModal';
 
@@ -26,7 +26,7 @@ const HistoryCalendar: FC<OwnProps & StateProps> = ({
     closeHistoryCalendar();
   }, [closeHistoryCalendar, searchMessagesByDate]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <CalendarModal

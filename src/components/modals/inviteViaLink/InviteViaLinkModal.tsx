@@ -16,7 +16,7 @@ import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 import renderText from '../../common/helpers/renderText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AvatarList from '../../common/AvatarList';
 import Icon from '../../common/icons/Icon';
@@ -42,7 +42,7 @@ const InviteViaLinkModal: FC<OwnProps & StateProps> = ({
   const { sendInviteMessages, closeInviteViaLinkModal, openPremiumModal } = getActions();
   const { missingUsers } = modal || {};
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);
 
   const userIds = useMemo(() => missingUsers?.map((user) => user.id) || MEMO_EMPTY_ARRAY, [missingUsers]);
@@ -90,30 +90,34 @@ const InviteViaLinkModal: FC<OwnProps & StateProps> = ({
   const inviteSectionText = useMemo(() => {
     return canSendInviteLink
       ? lang(missingUsers?.length === 1 ? 'InviteBlockedOneMessage' : 'InviteBlockedManyMessage')
-      : lang('InviteRestrictedUsers2', missingUsers?.length);
+      : lang('InviteRestrictedUsers2', { count: missingUsers?.length ?? 0 });
   }, [canSendInviteLink, lang, missingUsers?.length]);
 
   const premiumSectionText = useMemo(() => {
     if (!invitableWithPremiumIds?.length || !topListPeers?.length) return undefined;
-    const prefix = isEveryPremiumBlocksPm ? 'InviteMessagePremiumBlocked' : 'InvitePremiumBlocked';
-    let langKey = `${prefix}One`;
-    let params = [getUserFullName(topListPeers[0])];
+    const names = topListPeers.map(getUserFullName);
     if (invitableWithPremiumIds.length === 2) {
-      langKey = `${prefix}Two`;
-      params = [getUserFullName(topListPeers[0]), getUserFullName(topListPeers[1])];
-    } else if (invitableWithPremiumIds.length === 3) {
-      langKey = `${prefix}Three`;
-      params = [getUserFullName(topListPeers[0]), getUserFullName(topListPeers[1]), getUserFullName(topListPeers[2])];
-    } else if (invitableWithPremiumIds.length > 3) {
-      langKey = `${prefix}Many`;
-      params = [
-        getUserFullName(topListPeers[0]),
-        getUserFullName(topListPeers[1]),
-        (invitableWithPremiumIds!.length - 2).toString(),
-      ];
+      const variables = { user: names[0], user2: names[1] };
+      return isEveryPremiumBlocksPm
+        ? lang('InviteMessagePremiumBlockedTwo', variables)
+        : lang('InvitePremiumBlockedTwo', variables);
+    }
+    if (invitableWithPremiumIds.length === 3) {
+      const variables = { user: names[0], user2: names[1], user3: names[2] };
+      return isEveryPremiumBlocksPm
+        ? lang('InviteMessagePremiumBlockedThree', variables)
+        : lang('InvitePremiumBlockedThree', variables);
+    }
+    if (invitableWithPremiumIds.length > 3) {
+      const variables = { user: names[0], user2: names[1], count: invitableWithPremiumIds.length - 2 };
+      return isEveryPremiumBlocksPm
+        ? lang('InviteMessagePremiumBlockedMany', variables)
+        : lang('InvitePremiumBlockedMany', variables);
     }
 
-    return lang(langKey, params, undefined, topListPeers.length);
+    return isEveryPremiumBlocksPm
+      ? lang('InviteMessagePremiumBlockedOne', { user: names[0] })
+      : lang('InvitePremiumBlockedOne', { user: names[0] });
   }, [invitableWithPremiumIds, isEveryPremiumBlocksPm, lang, topListPeers]);
 
   const hasPremiumSection = Boolean(topListPeers?.length);
@@ -189,7 +193,7 @@ const InviteViaLinkModal: FC<OwnProps & StateProps> = ({
               onClick={handleSendInviteLink}
               disabled={!selectedMemberIds.length}
             >
-              {lang('SendInviteLink.ActionInvite')}
+              {lang('SendInviteLinkActionInvite')}
             </Button>
           )}
         </>

@@ -17,7 +17,7 @@ import buildStyle from '../../util/buildStyle';
 import renderText from '../common/helpers/renderText';
 
 import useMedia from '../../hooks/useMedia';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import OptimizedVideo from '../ui/OptimizedVideo';
 import Skeleton from '../ui/placeholder/Skeleton';
@@ -40,7 +40,7 @@ const MessageListBotInfo: FC<OwnProps & StateProps> = ({
   isLoadingBotInfo,
   isInMessageList,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const botInfoPhotoUrl = useMedia(botInfo?.photo ? getBotCoverMediaHash(botInfo.photo) : undefined);
   const botInfoGifUrl = useMedia(botInfo?.gif ? getVideoMediaHash(botInfo.gif, 'full') : undefined);

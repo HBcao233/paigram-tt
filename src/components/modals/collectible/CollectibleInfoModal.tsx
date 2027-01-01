@@ -17,7 +17,7 @@ import formatUsername from '../../common/helpers/formatUsername';
 import renderText from '../../common/helpers/renderText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import Icon from '../../common/icons/Icon';
@@ -47,7 +47,7 @@ const CollectibleInfoModal: FC<OwnProps & StateProps> = ({
     openUrl,
     showNotification,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isUsername = modal?.type === 'username';
 
@@ -84,7 +84,7 @@ const CollectibleInfoModal: FC<OwnProps & StateProps> = ({
     const formattedCollectible = isUsername
       ? formatUsername(modal.collectible)
       : formatPhoneNumberWithCode(phoneCodeList, modal.collectible);
-    return lang(key, formattedCollectible);
+    return lang(key, { value: formattedCollectible });
   }, [modal, isUsername, phoneCodeList, lang]);
 
   const description = useMemo(() => {
@@ -94,7 +94,7 @@ const CollectibleInfoModal: FC<OwnProps & StateProps> = ({
     const currency = formatCurrencyAsString(modal.amount, modal.currency, lang.code);
     const cryptoCurrency = formatCurrencyAsString(modal.cryptoAmount, modal.cryptoCurrency, lang.code);
     const paid = `${cryptoCurrency} (${currency})`;
-    return lang(key, [date, paid]);
+    return lang(key, { date, amount: paid });
   }, [modal, isUsername, lang]);
 
   return (

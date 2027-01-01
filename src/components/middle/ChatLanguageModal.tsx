@@ -15,7 +15,7 @@ import buildClassName from '../../util/buildClassName';
 import renderText from '../common/helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import InputText from '../ui/InputText';
 import ListItem from '../ui/ListItem';
@@ -55,7 +55,7 @@ const ChatLanguageModal: FC<OwnProps & StateProps> = ({
   } = getActions();
 
   const [search, setSearch] = useState('');
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleSelect = useLastCallback((langCode: string) => {
     if (!chatId) return;

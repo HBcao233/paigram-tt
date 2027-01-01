@@ -5,6 +5,7 @@ import React, {
 import { getActions, withGlobal } from '../../global';
 
 import type { IAnchorPosition, MessageListType, ThreadId } from '../../types';
+import type { RegularLangKey } from '../../types/language';
 import { MAIN_THREAD_ID } from '../../api/types';
 import { ManagementScreens } from '../../types';
 
@@ -35,7 +36,7 @@ import { ARE_CALLS_SUPPORTED, IS_APP } from '../../util/windowEnvironment';
 
 import { useHotkeys } from '../../hooks/useHotkeys';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from '../common/icons/Icon';
 import Button from '../ui/Button';
@@ -140,7 +141,7 @@ const HeaderActions: FC<OwnProps & StateProps> = ({
   } = getActions();
   // eslint-disable-next-line no-null/no-null
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<IAnchorPosition | undefined>(undefined);
 
@@ -231,17 +232,19 @@ const HeaderActions: FC<OwnProps & StateProps> = ({
     handleSearchClick();
   });
 
-  const getTextWithLanguage = useLastCallback((langKey: string, langCode: string) => {
+  const getTextWithLanguage = useLastCallback((
+    langKey: 'TranslateToButton' | 'DoNotTranslateLanguage' | 'AddedToDoNotTranslate',
+    langCode: string,
+  ) => {
     const simplified = langCode.split('-')[0];
     const translationKey = `TranslateLanguage${simplified.toUpperCase()}`;
-    const name = lang(translationKey);
-    if (name !== translationKey) {
-      return lang(langKey, name);
+    const name = lang(translationKey as RegularLangKey);
+    let languageName = name;
+    if (name === translationKey) {
+      const translatedNames = new Intl.DisplayNames([language], { type: 'language' });
+      languageName = translatedNames.of(langCode)!;
     }
-
-    const translatedNames = new Intl.DisplayNames([language], { type: 'language' });
-    const translatedName = translatedNames.of(langCode)!;
-    return lang(`${langKey}Other`, translatedName);
+    return lang(langKey, { language: languageName });
   });
 
   const buttonText = useMemo(() => {
@@ -308,7 +311,7 @@ const HeaderActions: FC<OwnProps & StateProps> = ({
             {buttonText}
           </MenuItem>
           <MenuItem icon="replace" onClick={handleChangeLanguage}>
-            {lang('Chat.Translate.Menu.To')}
+            {lang('ChatTranslateMenuTo')}
           </MenuItem>
           <MenuSeparator />
           {detectedChatLanguage
@@ -375,7 +378,7 @@ const HeaderActions: FC<OwnProps & StateProps> = ({
               color="translucent"
               size="smaller"
               onClick={handleSearchClick}
-              ariaLabel={lang('Conversation.SearchPlaceholder')}
+              ariaLabel={lang('ConversationSearchPlaceholder')}
             >
               <Icon name="search" />
             </Button>

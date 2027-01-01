@@ -7,6 +7,7 @@ import { getActions, withGlobal } from '../../global';
 import type { ApiBotCommand, ApiChat } from '../../api/types';
 import type { IAnchorPosition, ThreadId } from '../../types';
 import type { IconName } from '../../types/icons';
+import type { RegularLangKey } from '../../types/language';
 import { MAIN_THREAD_ID } from '../../api/types';
 
 import {
@@ -44,7 +45,7 @@ import { disableScrolling } from '../../util/scrollLock';
 import useAppLayout from '../../hooks/useAppLayout';
 import useFlag from '../../hooks/useFlag';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePrevDuringAnimation from '../../hooks/usePrevDuringAnimation';
 import useShowTransitionDeprecated from '../../hooks/useShowTransitionDeprecated';
 
@@ -391,7 +392,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
 
   useEffect(disableScrolling, []);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const botButtons = useMemo(() => {
     const commandButtons = botCommands?.map(({ command }) => {
@@ -410,7 +411,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
           // eslint-disable-next-line react/jsx-no-bind
           onClick={handleClick}
         >
-          {lang(cmd.label)}
+          {lang(cmd.label as RegularLangKey)}
         </MenuItem>
       );
     });
@@ -449,14 +450,14 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
     }
 
     if (canDeleteChat) {
-      return lang('GroupInfo.DeleteAndExit');
+      return lang('GroupInfoDeleteAndExit');
     }
 
     if (isChannel) {
       return lang('LeaveChannel');
     }
 
-    return lang('Group.LeaveGroup');
+    return lang('GroupLeaveGroup');
   }, [canDeleteChat, chat, isChannel, isPrivate, savedDialog, lang]);
 
   return (
@@ -483,7 +484,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
                 icon="comments"
                 onClick={handleCreateTopicClick}
               >
-                {lang('lng_forum_create_topic')}
+                {lang('ForumCreateTopic')}
               </MenuItem>
               <MenuSeparator />
             </>
@@ -493,7 +494,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="info"
               onClick={handleViewGroupInfo}
             >
-              {isTopic ? lang('lng_context_view_topic') : lang('lng_context_view_group')}
+              {isTopic ? lang('ContextViewTopic') : lang('ContextViewGroup')}
             </MenuItem>
           )}
           {canManage && !canEditTopic && (
@@ -509,7 +510,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="edit"
               onClick={handleEditTopicClick}
             >
-              {lang('lng_forum_topic_edit')}
+              {lang('ForumTopicEdit')}
             </MenuItem>
           )}
           {isMobile && !withForumActions && isForum && !isTopic && (
@@ -517,7 +518,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="forums"
               onClick={handleViewAsTopicsClick}
             >
-              {lang('Chat.ContextViewAsTopics')}
+              {lang('ChatContextViewAsTopics')}
             </MenuItem>
           )}
           {withForumActions && Boolean(pendingJoinRequests) && (
@@ -534,7 +535,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="message"
               onClick={handleOpenAsMessages}
             >
-              {lang('lng_forum_view_as_messages')}
+              {lang('ViewAsMessages')}
             </MenuItem>
           )}
           {withExtraActions && canStartBot && (
@@ -615,7 +616,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon={isChannel ? 'comments' : 'channel'}
               onClick={handleLinkedChatClick}
             >
-              {lang(isChannel ? 'ViewDiscussion' : 'lng_profile_view_channel')}
+              {lang(isChannel ? 'ViewDiscussion' : 'ProfileViewChannel')}
             </MenuItem>
           )}
           {!withForumActions && (
@@ -647,7 +648,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="cash-circle"
               onClick={handleMonetizationClick}
             >
-              {lang('lng_channel_earn_title')}
+              {lang('ChannelEarnTitle')}
             </MenuItem>
           )}
           {canTranslate && (
@@ -655,7 +656,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="language"
               onClick={handleEnableTranslations}
             >
-              {lang('lng_context_translate')}
+              {lang('TranslateMessage')}
             </MenuItem>
           )}
           {canReportChat && (
@@ -663,7 +664,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon="flag"
               onClick={handleReport}
             >
-              {lang('ReportPeer.Report')}
+              {lang('ReportPeerReport')}
             </MenuItem>
           )}
           {botButtons}
@@ -680,7 +681,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
               icon={isBlocked ? 'bots' : 'hand-stop'}
               onClick={isBlocked ? handleRestartBot : handleBlock}
             >
-              {isBlocked ? lang('BotRestart') : lang('Bot.Stop')}
+              {isBlocked ? lang('BotRestart') : lang('BotStop')}
             </MenuItem>
           )}
           {isPrivate && !isChatWithSelf && !isBot && (

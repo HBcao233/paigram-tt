@@ -14,7 +14,7 @@ import renderText from '../common/helpers/renderText';
 
 import useCurrentOrPrev from '../../hooks/useCurrentOrPrev';
 import useFlag from '../../hooks/useFlag';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Avatar from '../common/Avatar';
 import Button from '../ui/Button';
@@ -48,7 +48,7 @@ const NewContactModal: FC<OwnProps & StateProps> = ({
 }) => {
   const { updateContact, importContact, closeNewContactDialog } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const renderingUser = useCurrentOrPrev(user);
   const renderingIsByPhoneNumber = useCurrentOrPrev(isByPhoneNumber);
   // eslint-disable-next-line no-null/no-null
@@ -152,7 +152,7 @@ const NewContactModal: FC<OwnProps & StateProps> = ({
         />
         <p className="NewContactModal__help-text">
           {renderText(
-            lang('NewContact.Phone.Hidden.Text', renderingUser?.firstName || ''),
+            lang('NewContactPhoneHiddenText', { user: renderingUser?.firstName || '' }),
             ['emoji', 'simple_markdown'],
           )}
         </p>
@@ -161,10 +161,10 @@ const NewContactModal: FC<OwnProps & StateProps> = ({
           checked={shouldSharePhoneNumber}
           tabIndex={0}
           onCheck={setShouldSharePhoneNumber}
-          label={lang('lng_new_contact_share')}
+          label={lang('NewContactShare')}
         />
         <p className="NewContactModal__help-text NewContactModal__help-text__negative">
-          {renderText(lang('AddContact.SharedContactExceptionInfo', renderingUser?.firstName))}
+          {renderText(lang('AddContactSharedContactExceptionInfo', { user: renderingUser?.firstName }))}
         </p>
       </>
     );
@@ -179,7 +179,7 @@ const NewContactModal: FC<OwnProps & StateProps> = ({
             ref={inputRef}
             value={phone}
             inputMode="tel"
-            label={lang('lng_contact_phone')}
+            label={lang('ContactPhone')}
             tabIndex={0}
             onChange={handlePhoneChange}
           />

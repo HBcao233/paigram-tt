@@ -24,7 +24,7 @@ import { isAlbum } from './helpers/groupMessages';
 import { preventMessageInputBlur } from './helpers/preventMessageInputBlur';
 
 import useDerivedSignal from '../../hooks/useDerivedSignal';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useMessageObservers from './hooks/useMessageObservers';
 import useScrollHooks from './hooks/useScrollHooks';
@@ -126,7 +126,7 @@ const MessageListContent: FC<OwnProps> = ({
     isReady,
   );
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const unreadDivider = (
     <div className={buildClassName(UNREAD_DIVIDER_CLASS, 'local-action-message')} key="unread-messages">
@@ -317,7 +317,7 @@ const MessageListContent: FC<OwnProps> = ({
               lang('MessageScheduledUntilOnline')
             )}
             {isSchedule && dateGroup.originalDate !== SCHEDULED_WHEN_ONLINE && (
-              lang('MessageScheduledOn', formatHumanDate(lang, dateGroup.datetime, undefined, true))
+              lang('MessageScheduledOn', { date: formatHumanDate(lang, dateGroup.datetime, undefined, true) })
             )}
             {!isSchedule && formatHumanDate(lang, dateGroup.datetime)}
           </span>

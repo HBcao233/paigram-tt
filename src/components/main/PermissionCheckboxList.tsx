@@ -12,7 +12,7 @@ import buildClassName from '../../util/buildClassName';
 import stopEvent from '../../util/stopEvent';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Checkbox from '../ui/Checkbox';
 
@@ -60,7 +60,7 @@ const PermissionCheckboxList: FC<OwnProps & StateProps> = ({
 
   const { isForum } = chat || {};
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isPublic = useMemo(() => chat && isChatPublic(chat), [chat]);
   const shouldDisablePermissionForPublicGroup = hasLinkedChat || isPublic;
@@ -80,7 +80,7 @@ const PermissionCheckboxList: FC<OwnProps & StateProps> = ({
   });
 
   const handleDisabledClick = useLastCallback(() => {
-    showNotification({ message: lang('lng_rights_permission_unavailable') });
+    showNotification({ message: lang('PermissionUnavailable') });
   });
 
   return (

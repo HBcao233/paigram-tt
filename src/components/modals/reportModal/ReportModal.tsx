@@ -11,7 +11,7 @@ import buildClassName from '../../../util/buildClassName';
 import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import Icon from '../../common/icons/Icon';
@@ -36,7 +36,7 @@ const ReportModal = ({
   const {
     reportMessages, reportStory, closeReportModal, openPreviousReportModal,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const isOpen = Boolean(modal);
 
   // eslint-disable-next-line no-null/no-null

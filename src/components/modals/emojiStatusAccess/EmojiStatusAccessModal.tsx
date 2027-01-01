@@ -15,7 +15,7 @@ import buildClassName from '../../../util/buildClassName';
 import useInterval from '../../../hooks/schedulers/useInterval';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import PeerChip from '../../common/PeerChip';
 import Button from '../../ui/Button';
@@ -51,7 +51,6 @@ const EmojiStatusAccessModal: FC<OwnProps & StateProps> = ({
 
   const isOpen = Boolean(modal);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
@@ -175,7 +174,7 @@ const EmojiStatusAccessModal: FC<OwnProps & StateProps> = ({
             onClick={confirmHandler}
             color="primary"
           >
-            {oldLang('lng_bot_allow_write_confirm')}
+            {lang('BotAllowWriteConfirm')}
           </Button>
           <Button
             className="confirm-dialog-button"

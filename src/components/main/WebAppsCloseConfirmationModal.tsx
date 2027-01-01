@@ -8,7 +8,6 @@ import buildClassName from '../../util/buildClassName';
 
 import useKeyboardListNavigation from '../../hooks/useKeyboardListNavigation';
 import useLang from '../../hooks/useLang';
-import useOldLang from '../../hooks/useOldLang';
 
 import Button from '../ui/Button';
 import Checkbox from '../ui/Checkbox';
@@ -21,7 +20,6 @@ type OwnProps = {
 const WebAppsCloseConfirmationModal: FC<OwnProps> = ({
   isOpen,
 }) => {
-  const oldLang = useOldLang();
   const lang = useLang();
   const { closeWebAppsCloseConfirmationModal, closeWebAppModal } = getActions();
 
@@ -70,10 +68,10 @@ const WebAppsCloseConfirmationModal: FC<OwnProps> = ({
           onClick={confirmHandler}
           color="danger"
         >
-          {oldLang('Confirm')}
+          {lang('Confirm')}
         </Button>
         <Button className="confirm-dialog-button" isText onClick={onClose}>
-          {oldLang('Cancel')}
+          {lang('Cancel')}
         </Button>
       </div>
     </Modal>

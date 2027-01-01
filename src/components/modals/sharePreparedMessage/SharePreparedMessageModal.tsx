@@ -13,7 +13,7 @@ import { selectPeer } from '../../../global/selectors';
 
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import RecipientPicker from '../../common/RecipientPicker';
 
@@ -30,7 +30,7 @@ const SharePreparedMessageModal: FC<OwnProps> = ({
     sendWebAppEvent,
     showNotification,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const isOpen = Boolean(modal);
 
   const [isShown, markIsShown, unmarkIsShown] = useFlag();
@@ -72,7 +72,7 @@ const SharePreparedMessageModal: FC<OwnProps> = ({
         },
       });
       showNotification({
-        message: lang('BotSharedToOne', getPeerTitle(lang, peer!)),
+        message: lang('BotSharedToOne', { peer: getPeerTitle(lang, peer!) }),
       });
       closeSharePreparedMessageModal();
     }

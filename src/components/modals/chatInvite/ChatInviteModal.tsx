@@ -9,7 +9,7 @@ import buildClassName from '../../../util/buildClassName';
 
 import useHorizontalScroll from '../../../hooks/useHorizontalScroll';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePrevious from '../../../hooks/usePrevious';
 
 import Avatar from '../../common/Avatar';
@@ -29,7 +29,7 @@ const ChatInviteModal = ({ modal }: OwnProps) => {
   // eslint-disable-next-line no-null/no-null
   const participantsRef = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const prevModal = usePrevious(modal);
   const { hash, inviteInfo } = modal || prevModal || {};
@@ -51,9 +51,9 @@ const ChatInviteModal = ({ modal }: OwnProps) => {
     handleClose();
   });
 
-  const acceptLangKey = isBroadcast ? 'ProfileJoinChannel' : 'JoinGroup';
-  const requestToJoinLangKey = isBroadcast ? 'MemberRequests.RequestToJoinChannel'
-    : 'MemberRequests.RequestToJoinGroup';
+  const acceptLangKey = isBroadcast ? 'ProfileJoinChannel' : 'ProfileJoinGroup';
+  const requestToJoinLangKey = isBroadcast ? 'MemberRequestsRequestToJoinChannel'
+    : 'MemberRequestsRequestToJoinGroup';
 
   const customPeer = useMemo(() => {
     if (!inviteInfo) return undefined;
@@ -84,7 +84,11 @@ const ChatInviteModal = ({ modal }: OwnProps) => {
       {customPeer && <FullNameTitle className={styles.title} peer={customPeer} />}
       {about && <p className={styles.about}>{about}</p>}
       <p className={styles.participantCount}>
-        {lang(isBroadcast ? 'Subscribers' : 'Members', participantsCount, 'i')}
+        {lang(
+          isBroadcast ? 'Subscribers' : 'NMembers',
+          { count: participantsCount ?? 0 },
+          { pluralValue: participantsCount ?? 0 },
+        )}
       </p>
       {participants && (
         <div ref={participantsRef} className={buildClassName(styles.participants, 'no-scrollbar')}>

@@ -39,7 +39,7 @@ import useConnectionStatus from '../../hooks/useConnectionStatus';
 import useElectronDrag from '../../hooks/useElectronDrag';
 import useLastCallback from '../../hooks/useLastCallback';
 import useLongPress from '../../hooks/useLongPress';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useWindowSize from '../../hooks/window/useWindowSize';
 
@@ -125,7 +125,7 @@ const MiddleHeader: FC<OwnProps & StateProps> = ({
     openUniqueGiftBySlug,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const isBackButtonActive = useRef(true);
   const { isTablet } = useAppLayout();
 
@@ -243,11 +243,21 @@ const MiddleHeader: FC<OwnProps & StateProps> = ({
           {messagesCount !== undefined ? (
             messageListType === 'thread' ? (
               (messagesCount
-                ? lang(isComments ? 'Comments' : 'Replies', messagesCount, 'i')
+                ? lang(
+                  isComments ? 'Comments' : 'Replies',
+                  { count: messagesCount },
+                  { pluralValue: messagesCount },
+                )
                 : lang(isComments ? 'CommentsTitle' : 'RepliesTitle')))
-              : messageListType === 'pinned' ? (lang('PinnedMessagesCount', messagesCount, 'i'))
+              : messageListType === 'pinned' ? (lang(
+                'PinnedMessagesCount',
+                { count: messagesCount },
+                { pluralValue: messagesCount },
+              ))
                 : messageListType === 'scheduled' ? (
-                  isChatWithSelf ? lang('Reminders') : lang('messages', messagesCount, 'i')
+                  isChatWithSelf
+                    ? lang('Reminders')
+                    : lang('Messages', { count: messagesCount }, { pluralValue: messagesCount })
                 ) : undefined
           ) : lang('Loading')}
         </h3>

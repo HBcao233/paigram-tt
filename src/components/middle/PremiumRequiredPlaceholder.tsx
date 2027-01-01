@@ -5,7 +5,7 @@ import { getUserFirstOrLastName } from '../../global/helpers';
 import { selectUser } from '../../global/selectors';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Link from '../ui/Link';
 
@@ -18,15 +18,15 @@ type StateProps = {
 };
 
 function PremiumRequiredPlaceholder({ userName }: StateProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   const { openPremiumModal } = getActions();
 
   const handleOpenPremiumModal = useLastCallback(() => openPremiumModal());
 
   return (
     <div>
-      <div>{lang('Chat.MessagingRestrictedPlaceholder', userName)}</div>
-      <Link isPrimary onClick={handleOpenPremiumModal}>{lang('Chat.MessagingRestrictedPlaceholderAction')}</Link>
+      <div>{lang('ChatMessagingRestrictedPlaceholder', { user: userName })}</div>
+      <Link isPrimary onClick={handleOpenPremiumModal}>{lang('ChatMessagingRestrictedPlaceholderAction')}</Link>
     </div>
   );
 }

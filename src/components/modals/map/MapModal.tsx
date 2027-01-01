@@ -7,7 +7,7 @@ import { prepareMapUrl } from '../../../util/map';
 import { IS_IOS, IS_MAC_OS } from '../../../util/windowEnvironment';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Button from '../../ui/Button';
 import Modal from '../../ui/Modal';
@@ -23,7 +23,7 @@ const OpenMapModal = ({ modal }: OwnProps) => {
 
   const { point: geoPoint, zoom } = modal || {};
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isOpen = Boolean(geoPoint);
 

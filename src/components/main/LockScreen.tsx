@@ -11,7 +11,7 @@ import { LOCAL_TGS_URLS } from '../common/helpers/animatedAssets';
 
 import useTimeout from '../../hooks/schedulers/useTimeout';
 import useFlag from '../../hooks/useFlag';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import useShowTransitionDeprecated from '../../hooks/useShowTransitionDeprecated';
 
 import AnimatedIconWithPreview from '../common/AnimatedIconWithPreview';
@@ -51,7 +51,7 @@ const LockScreen: FC<OwnProps & StateProps> = ({
     isLoading,
   } = passcodeSettings;
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [validationError, setValidationError] = useState<string>('');
   const [shouldShowPasscode, setShouldShowPasscode] = useState(false);
   const [isSignOutDialogOpen, openSignOutConfirmation, closeSignOutConfirmation] = useFlag(false);
@@ -76,7 +76,7 @@ const LockScreen: FC<OwnProps & StateProps> = ({
       }
 
       logInvalidUnlockAttempt();
-      setValidationError(lang('lng_passcode_wrong'));
+      setValidationError(lang('PasscodeWrong'));
     });
   }, [lang, timeoutUntil]);
 
@@ -106,7 +106,7 @@ const LockScreen: FC<OwnProps & StateProps> = ({
         </p>
         <p>
           <Button color="translucent" size="tiny" isText onClick={openSignOutConfirmation}>
-            {lang('AccountSettings.Logout')}
+            {lang('AccountSettingsLogout')}
           </Button>
         </p>
       </div>
@@ -129,7 +129,7 @@ const LockScreen: FC<OwnProps & StateProps> = ({
           shouldDisablePasswordManager
           isLoading={isLoading}
           error={validationError}
-          placeholder={lang('Passcode.EnterPasscodePlaceholder')}
+          placeholder={lang('PasscodeEnterPasscodePlaceholder')}
           submitLabel={lang('Next')}
           clearError={handleClearError}
           isPasswordVisible={shouldShowPasscode}
@@ -144,8 +144,8 @@ const LockScreen: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isSignOutDialogOpen}
         onClose={closeSignOutConfirmation}
-        text={lang('lng_sure_logout')}
-        confirmLabel={lang('AccountSettings.Logout')}
+        text={lang('SureLogout')}
+        confirmLabel={lang('AccountSettingsLogout')}
         confirmHandler={handleSignOutMessage}
         confirmIsDestructive
       />

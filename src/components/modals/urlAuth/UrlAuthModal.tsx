@@ -13,7 +13,7 @@ import { ensureProtocol } from '../../../util/browser/url';
 import renderText from '../../common/helpers/renderText';
 
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Checkbox from '../../ui/Checkbox';
 import ConfirmDialog from '../../ui/ConfirmDialog';
@@ -36,7 +36,7 @@ const UrlAuthModal: FC<OwnProps & StateProps> = ({
   const { domain, botId, shouldRequestWriteAccess } = currentAuth?.request || {};
   const bot = botId ? getGlobal().users.byId[botId] : undefined;
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleOpen = useCallback(() => {
     if (modal?.url && isLoginChecked) {
@@ -77,7 +77,7 @@ const UrlAuthModal: FC<OwnProps & StateProps> = ({
       confirmLabel={lang('OpenUrlTitle')}
       confirmHandler={handleOpen}
     >
-      {renderText(lang('OpenUrlAlert2', currentAuth?.url), ['links'])}
+      {renderText(lang('OpenUrlAlert2', { url: currentAuth?.url }), ['links'])}
       {domain && (
         <Checkbox
           className="dialog-checkbox"
@@ -85,7 +85,7 @@ const UrlAuthModal: FC<OwnProps & StateProps> = ({
           label={(
             <>
               {renderText(
-                lang('Conversation.OpenBotLinkLogin', [domain, getUserFullName(currentUser)]),
+                lang('ConversationOpenBotLinkLogin', { url: domain, user: getUserFullName(currentUser) }),
                 ['simple_markdown'],
               )}
             </>
@@ -100,7 +100,7 @@ const UrlAuthModal: FC<OwnProps & StateProps> = ({
           label={(
             <>
               {renderText(
-                lang('Conversation.OpenBotLinkAllowMessages', getUserFullName(bot)),
+                lang('ConversationOpenBotLinkAllowMessages', { bot: getUserFullName(bot) }),
                 ['simple_markdown'],
               )}
             </>

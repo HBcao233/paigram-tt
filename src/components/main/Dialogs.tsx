@@ -13,7 +13,7 @@ import { pick } from '../../util/iteratees';
 import renderText from '../common/helpers/renderText';
 
 import useFlag from '../../hooks/useFlag';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
@@ -30,7 +30,7 @@ const Dialogs: FC<StateProps> = ({ dialogs, currentMessageList }) => {
   } = getActions();
   const [isModalOpen, openModal, closeModal] = useFlag();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useEffect(() => {
     if (dialogs.length > 0) {

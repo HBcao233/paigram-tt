@@ -9,7 +9,7 @@ import { requestMeasure, requestMutation } from '../../../lib/fasterdom/fasterdo
 import buildClassName from '../../../util/buildClassName';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import SafeLink from '../../common/SafeLink';
@@ -32,7 +32,7 @@ const ReportAdModal = ({
   const {
     reportSponsoredMessage, closeReportAdModal, openPreviousReportAdModal,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const isOpen = Boolean(modal);
 
   // eslint-disable-next-line no-null/no-null
@@ -60,16 +60,16 @@ const ReportAdModal = ({
 
   const bottomText = useMemo(() => {
     if (!modal) return undefined;
-    const template = lang('lng_report_sponsored_reported_learn');
-    const parts = template.split('{link}');
-    return [
-      parts[0],
-      <SafeLink
-        text={lang('lng_report_sponsored_reported_link')}
-        url={lang('ReportAd.Help_URL')}
-      />,
-      parts[1],
-    ];
+    return lang('ReportSponsoredReportedLearn', {
+      link: (
+        <SafeLink
+          text={lang('ReportSponsoredReportedLink')}
+          url={lang('ReportAdHelpUrl')}
+        />
+      ),
+    }, {
+      withNodes: true,
+    });
   }, [lang, modal]);
 
   const header = useMemo(() => {

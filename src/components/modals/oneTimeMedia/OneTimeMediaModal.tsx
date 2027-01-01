@@ -10,7 +10,7 @@ import buildClassName from '../../../util/buildClassName';
 
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
 import Audio from '../../common/Audio';
@@ -30,7 +30,7 @@ const OneTimeMediaModal = ({
     closeOneTimeMediaModal,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const message = useCurrentOrPrev(modal?.message, true);
 
   const {
@@ -52,7 +52,7 @@ const OneTimeMediaModal = ({
 
   const isOwn = isOwnMessage(message);
   const theme = selectTheme(getGlobal());
-  const closeBtnTitle = isOwn ? lang('Chat.Voice.Single.Close') : lang('Chat.Voice.Single.DeleteAndClose');
+  const closeBtnTitle = isOwn ? lang('ChatVoiceSingleClose') : lang('ChatVoiceSingleDeleteAndClose');
 
   function renderMedia() {
     if (!message?.content) {

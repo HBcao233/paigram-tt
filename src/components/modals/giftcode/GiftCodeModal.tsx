@@ -11,7 +11,7 @@ import { formatDateTimeToString } from '../../../util/dates/dateFormat';
 import renderText from '../../common/helpers/renderText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import LinkField from '../../common/LinkField';
 import TableInfoModal, { type TableData } from '../common/TableInfoModal';
@@ -39,7 +39,7 @@ const GiftCodeModal = ({
   const {
     closeGiftCodeModal, applyGiftCode, focusMessage,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const isOpen = Boolean(modal);
 
   const canUse = (!modal?.info.toId || modal?.info.toId === currentUserId) && !modal?.info.usedAt;
@@ -70,7 +70,7 @@ const GiftCodeModal = ({
     const header = (
       <>
         <img src={PremiumLogo} alt="" className={styles.logo} />
-        <p className={styles.centered}>{renderText(lang('lng_gift_link_about'), ['simple_markdown'])}</p>
+        <p className={styles.centered}>{renderText(lang('GiftLinkAbout'), ['simple_markdown'])}</p>
         <LinkField title="BoostingGiftLink" link={`${TME_LINK_PREFIX}/${GIFTCODE_PATH}/${slug}`} />
       </>
     );
@@ -78,7 +78,9 @@ const GiftCodeModal = ({
     const tableData = [
       [lang('BoostingFrom'), fromId ? { chatId: fromId } : lang('BoostingNoRecipient')],
       [lang('BoostingTo'), info.toId ? { chatId: info.toId } : lang('BoostingNoRecipient')],
-      [lang('BoostingGift'), lang('BoostingTelegramPremiumFor', lang('Months', info.months, 'i'))],
+      [lang('BoostingGift'), lang('BoostingTelegramPremiumFor', {
+        duration: lang('Months', { count: info.months }, { pluralValue: info.months }),
+      })],
       [lang('BoostingReason'), (
         <span className={buildClassName(info.giveawayMessageId && styles.clickable)} onClick={handleOpenGiveaway}>
           {info.isFromGiveaway && !info.toId ? lang('BoostingIncompleteGiveaway')
@@ -91,7 +93,8 @@ const GiftCodeModal = ({
     const footer = (
       <span className={styles.centered}>
         {renderText(
-          info.usedAt ? lang('BoostingUsedLinkDate', formatDateTimeToString(info.usedAt * 1000, lang.code, true))
+          info.usedAt
+            ? lang('BoostingUsedLinkDate', { date: formatDateTimeToString(info.usedAt * 1000, lang.code, true) })
             : lang('BoostingSendLinkToAnyone'),
           ['simple_markdown'],
         )}
@@ -110,7 +113,7 @@ const GiftCodeModal = ({
   return (
     <TableInfoModal
       isOpen={isOpen}
-      title={lang('lng_gift_link_title')}
+      title={lang('GiftLinkTitle')}
       tableData={modalData.tableData}
       header={modalData.header}
       footer={modalData.footer}

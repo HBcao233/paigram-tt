@@ -1965,6 +1965,103 @@ export interface LangPair {
   'PremiumLastSeenButton2': undefined;
   'Checking': undefined;
   'Unlock': undefined;
+  'AppName': undefined;
+  'FilterDeleteAlertLinks': undefined;
+  'Confirm': undefined;
+  'PermissionUnavailable': undefined;
+  'ChatTranslateMenuTo': undefined;
+  'ConversationSearchPlaceholder': undefined;
+  'BotDefaultPrivacyPolicy': undefined;
+  'BotPrivacyPolicy': undefined;
+  'ForumCreateTopic': undefined;
+  'ContextViewTopic': undefined;
+  'ContextViewGroup': undefined;
+  'ForumTopicEdit': undefined;
+  'ChatContextViewAsTopics': undefined;
+  'ViewAsMessages': undefined;
+  'ChannelEarnTitle': undefined;
+  'BotStop': undefined;
+  'ConversationStoryForwardTooltipSavedMessagesOne': undefined;
+  'ConversationForwardTooltipSavedMessagesMany': undefined;
+  'ConversationForwardTooltipSavedMessagesOne': undefined;
+  'NoComments': undefined;
+  'NoReplies': undefined;
+  'SavedOpenChat': undefined;
+  'MessagePremiumUnlock': undefined;
+  'ChatMessagingRestrictedPlaceholderAction': undefined;
+  'UserRestrictionsSendPhotos': undefined;
+  'UserRestrictionsSendVideos': undefined;
+  'UserRestrictionsSendMusic': undefined;
+  'UserRestrictionsSendFiles': undefined;
+  'UserRestrictionsSendVoices': undefined;
+  'UserRestrictionsSendRound': undefined;
+  'CreateTopicsPermission': undefined;
+  'VerifyChatInfo': undefined;
+  'CommentsTitle': undefined;
+  'ChatVoiceSingleClose': undefined;
+  'ChatVoiceSingleDeleteAndClose': undefined;
+  'OpenMapWith': undefined;
+  'PremiumNeeded': undefined;
+  'PremiumNeededForBoosting': undefined;
+  'CommonYes': undefined;
+  'BoostChannel': undefined;
+  'BoostGroup': undefined;
+  'BoostsMaxLevelReached': undefined;
+  'ChannelBoostErrorBoostTooOftenTitle': undefined;
+  'FragmentUsernameOpen': undefined;
+  'FragmentUsernameCopy': undefined;
+  'FragmentPhoneCopy': undefined;
+  'GiftLinkAbout': undefined;
+  'GiftLinkTitle': undefined;
+  'MiniAppsDisclaimerTitle': undefined;
+  'MiniAppsDisclaimerLink': undefined;
+  'ReportSponsoredReportedLink': undefined;
+  'ReportAdHelpUrl': undefined;
+  'InviteBlockedOneMessage': undefined;
+  'InviteBlockedManyMessage': undefined;
+  'SendInviteLinkActionInvite': undefined;
+  'StarsReactionTitle': undefined;
+  'StarsReactionTopSenders': undefined;
+  'StarsReactionShowMeInTopSenders': undefined;
+  'BoostingFrom': undefined;
+  'BoostingTo': undefined;
+  'BoostingReason': undefined;
+  'BoostingIncompleteGiveaway': undefined;
+  'BoostingYouWereSelected': undefined;
+  'BoostingSendLinkToAnyone': undefined;
+  'BoostingUseLink': undefined;
+  'BoostingDate': undefined;
+  'RevenueSharingAdsAlertSubtitle': undefined;
+  'RevenueSharingAdsInfo1Title': undefined;
+  'RevenueSharingAdsInfo1Subtitle': undefined;
+  'RevenueSharingAdsInfo2Title': undefined;
+  'RevenueSharingAdsInfo2Subtitle': undefined;
+  'RevenueSharingAdsInfo3Title': undefined;
+  'RevenueSharingAdsInfo4Title': undefined;
+  'RevenueSharingAdsInfo4Subtitle2': undefined;
+  'PromoteUrl': undefined;
+  'LearnMoreArrow': undefined;
+  'BoostingBoostChannelMenu': undefined;
+  'BoostingBoostGroupMenu': undefined;
+  'BotWebViewStartPermission': undefined;
+  'ReplyToDialog': undefined;
+  'Hide': undefined;
+  'Boosts': undefined;
+  'ProfileSendAGift': undefined;
+  'BlockUser': undefined;
+  'Replace': undefined;
+  'Report2CommentOptional': undefined;
+  'Report2Comment': undefined;
+  'ReportSend': undefined;
+  'ReportStory': undefined;
+  'Report': undefined;
+  'InvitePremiumBlockedTitle': undefined;
+  'ChannelInviteViaLinkRestricted': undefined;
+  'InvitePremiumBlockedSubscribe': undefined;
+  'InvitePremiumBlockedOr': undefined;
+  'InviteBlockedTitle': undefined;
+  'InvitePremiumBlockedUser': undefined;
+  'BoostingNoRecipient': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -3108,6 +3205,132 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'Gift2Limited1OfRibbon': {
     'count': V;
   };
+  'WebAppAddToAttachmentAllowMessages': {
+    'bot': V;
+  };
+  'ChatEmptyStateIntroFooter': {
+    'user': V;
+  };
+  'StorySharedTo': {
+    'user': V;
+  };
+  'TranslateToButton': {
+    'language': V;
+  };
+  'DoNotTranslateLanguage': {
+    'language': V;
+  };
+  'AddedToDoNotTranslate': {
+    'language': V;
+  };
+  'MessageLockedPremium': {
+    'user': V;
+  };
+  'ChatMessagingRestrictedPlaceholder': {
+    'user': V;
+  };
+  'GroupBoostBoostToUnrestrictTimes': {
+    'count': V;
+  };
+  'GroupBoostBoostToUnrestrict': {
+    'times': V;
+    'chat': V;
+  };
+  'ChannelBoostMoreBoostsNeededText': {
+    'chat': V;
+    'moreBoosts': V;
+  };
+  'ChannelBoostYouBoostedChannelText': {
+    'chat': V;
+  };
+  'ChannelBoostReplaceBoost': {
+    'from': V;
+    'to': V;
+  };
+  'ChannelBoostErrorBoostTooOftenText': {
+    'time': V;
+  };
+  'FragmentUsernameTitle': {
+    'value': V;
+  };
+  'FragmentUsernameMessage': {
+    'date': V;
+    'amount': V;
+  };
+  'FragmentPhoneTitle': {
+    'value': V;
+  };
+  'FragmentPhoneMessage': {
+    'date': V;
+    'amount': V;
+  };
+  'MiniAppsDisclaimerButton': {
+    'link': V;
+  };
+  'MiniAppsDisclaimerText': {
+    'bot': V;
+  };
+  'WebBotAccountDisclaimerDesc': {
+    'bot': V;
+  };
+  'ReportSponsoredReportedLearn': {
+    'link': V;
+  };
+  'InviteRestrictedUsers2': {
+    'count': V;
+  };
+  'InviteMessagePremiumBlockedOne': {
+    'user': V;
+  };
+  'InviteMessagePremiumBlockedTwo': {
+    'user': V;
+    'user2': V;
+  };
+  'InviteMessagePremiumBlockedThree': {
+    'user': V;
+    'user2': V;
+    'user3': V;
+  };
+  'InviteMessagePremiumBlockedMany': {
+    'user': V;
+    'user2': V;
+    'count': V;
+  };
+  'InvitePremiumBlockedOne': {
+    'user': V;
+  };
+  'InvitePremiumBlockedTwo': {
+    'user': V;
+    'user2': V;
+  };
+  'InvitePremiumBlockedThree': {
+    'user': V;
+    'user2': V;
+    'user3': V;
+  };
+  'InvitePremiumBlockedMany': {
+    'user': V;
+    'user2': V;
+    'count': V;
+  };
+  'OpenUrlAlert2': {
+    'url': V;
+  };
+  'StarsReactionText': {
+    'chat': V;
+  };
+  'BoostingUsedLinkDate': {
+    'date': V;
+  };
+  'BoostingTelegramPremiumFor': {
+    'duration': V;
+  };
+  'RevenueSharingAdsInfo3Subtitle': {
+    'level': V;
+  };
+  'ChannelBoostMoreBoosts': {
+    'count': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3576,6 +3799,9 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'StickerPackAddEmojiCount': {
+    'count': V;
+  };
+  'Replies': {
     'count': V;
   };
 }

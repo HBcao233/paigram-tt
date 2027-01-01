@@ -2,12 +2,13 @@ import type { FC } from '../../lib/teact/teact';
 import React, { memo, useRef } from '../../lib/teact/teact';
 
 import type { IconName } from '../../types/icons';
+import type { RegularLangKey } from '../../types/language';
 
 import buildClassName from '../../util/buildClassName';
 import { formatIntegerCompact } from '../../util/textFormat';
 
 import useContextMenuHandlers from '../../hooks/useContextMenuHandlers';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from '../common/icons/Icon';
 import Button from '../ui/Button';
@@ -33,7 +34,7 @@ const ScrollDownButton: FC<OwnProps> = ({
   onReadAll,
   className,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
@@ -52,7 +53,7 @@ const ScrollDownButton: FC<OwnProps> = ({
         className={styles.button}
         onClick={onClick}
         onContextMenu={handleContextMenu}
-        ariaLabel={lang(ariaLabelLang)}
+        ariaLabel={lang(ariaLabelLang as RegularLangKey)}
       >
         <Icon name={icon} className={styles.icon} />
       </Button>

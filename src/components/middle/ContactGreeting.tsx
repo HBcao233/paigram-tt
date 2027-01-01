@@ -19,7 +19,7 @@ import {
 } from '../../global/selectors';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import StickerView from '../common/StickerView';
 
@@ -52,7 +52,7 @@ const ContactGreeting: FC<OwnProps & StateProps> = ({
     markMessageListRead,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
@@ -93,8 +93,8 @@ const ContactGreeting: FC<OwnProps & StateProps> = ({
     });
   });
 
-  const title = businessIntro?.title || lang('Conversation.EmptyPlaceholder');
-  const description = businessIntro?.description || lang('Conversation.GreetingText');
+  const title = businessIntro?.title || lang('ConversationEmptyPlaceholder');
+  const description = businessIntro?.description || lang('ConversationGreetingText');
 
   return (
     <div className={styles.root}>
@@ -115,7 +115,7 @@ const ContactGreeting: FC<OwnProps & StateProps> = ({
       </div>
       {businessIntro && (
         <div className={styles.explainer}>
-          {lang('Chat.EmptyStateIntroFooter', getUserFullName(user!))}
+          {lang('ChatEmptyStateIntroFooter', { user: getUserFullName(user!) })}
         </div>
       )}
     </div>

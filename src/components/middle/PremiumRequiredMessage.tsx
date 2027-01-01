@@ -7,7 +7,7 @@ import { LOCAL_TGS_URLS } from '../common/helpers/animatedAssets';
 import renderText from '../common/helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../common/AnimatedIconWithPreview';
 import Icon from '../common/icons/Icon';
@@ -25,7 +25,7 @@ type StateProps = {
 };
 
 function PremiumRequiredMessage({ patternColor, userName }: StateProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   const { openPremiumModal } = getActions();
 
   const handleOpenPremiumModal = useLastCallback(() => openPremiumModal());
@@ -43,7 +43,7 @@ function PremiumRequiredMessage({ patternColor, userName }: StateProps) {
           <Icon name="comments-sticker" className={styles.commentsIcon} />
         </div>
         <span className={styles.description}>
-          {renderText(lang('MessageLockedPremium', userName), ['simple_markdown'])}
+          {renderText(lang('MessageLockedPremium', { user: userName }), ['simple_markdown'])}
         </span>
         <Button
           color="translucent-black"

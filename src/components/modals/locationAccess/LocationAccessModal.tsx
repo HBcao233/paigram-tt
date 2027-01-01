@@ -14,7 +14,7 @@ import { getGeolocationStatus } from '../../../util/windowEnvironment';
 
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';
@@ -41,7 +41,6 @@ const LocationAccessModal: FC<OwnProps & StateProps> = ({
 
   const isOpen = Boolean(modal);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
@@ -142,7 +141,7 @@ const LocationAccessModal: FC<OwnProps & StateProps> = ({
             onClick={confirmHandler}
             color="primary"
           >
-            {oldLang('lng_bot_allow_write_confirm')}
+            {lang('BotAllowWriteConfirm')}
           </Button>
           <Button
             className="confirm-dialog-button"

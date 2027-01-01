@@ -20,7 +20,7 @@ import captureKeyboardListeners from '../../util/captureKeyboardListeners';
 
 import useFlag from '../../hooks/useFlag';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useCopySelectedMessages from './hooks/useCopySelectedMessages';
 
@@ -77,7 +77,7 @@ const MessageSelectToolbar: FC<OwnProps & StateProps> = ({
     openDeleteMessageModal,
     setSettingOption,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   useCopySelectedMessages(isActive);
 
@@ -113,7 +113,7 @@ const MessageSelectToolbar: FC<OwnProps & StateProps> = ({
   const handleCopy = useLastCallback(() => {
     copySelectedMessages();
     showNotification({
-      message: lang('Share.Link.Copied'),
+      message: lang('LinkCopied'),
     });
     exitMessageSelectMode();
   });
@@ -141,7 +141,11 @@ const MessageSelectToolbar: FC<OwnProps & StateProps> = ({
   const prevSelectedMessagesCount = usePreviousDeprecated(selectedMessagesCount || undefined, true);
   const renderingSelectedMessagesCount = isActive ? selectedMessagesCount : prevSelectedMessagesCount;
 
-  const formattedMessagesCount = lang('VoiceOver.Chat.MessagesSelected', renderingSelectedMessagesCount, 'i');
+  const formattedMessagesCount = lang(
+    'VoiceOverChatMessagesSelected',
+    { count: renderingSelectedMessagesCount ?? 0 },
+    { pluralValue: renderingSelectedMessagesCount ?? 0 },
+  );
 
   const openMessageReport = useLastCallback(() => {
     if (!selectedMessageIds || !chat) return;
@@ -199,17 +203,17 @@ const MessageSelectToolbar: FC<OwnProps & StateProps> = ({
             <div className="MessageSelectToolbar-actions">
               {messageListType !== 'scheduled' && canForwardMessages && (
                 renderButton(
-                  'forward', lang('Chat.ForwardActionHeader'), openForwardMenuForSelectedMessages,
+                  'forward', lang('ChatForwardActionHeader'), openForwardMenuForSelectedMessages,
                 )
               )}
               {canReportMessages && (
-                renderButton('flag', lang('Conversation.ReportMessages'), openMessageReport)
+                renderButton('flag', lang('ConversationReportMessages'), openMessageReport)
               )}
               {canDownloadMessages && !hasProtectedMessage && (
-                renderButton('download', lang('lng_media_download'), handleMessageDownload)
+                renderButton('download', lang('MediaDownload'), handleMessageDownload)
               )}
               {!hasProtectedMessage && (
-                renderButton('copy', lang('lng_context_copy_selected_items'), handleCopy)
+                renderButton('copy', lang('ContextCopySelectedItems'), handleCopy)
               )}
               {canDeleteMessages && (
                 renderButton('delete', lang('EditAdminGroupDeleteMessages'), handleDelete, true)
@@ -223,11 +227,11 @@ const MessageSelectToolbar: FC<OwnProps & StateProps> = ({
         onClose={closeSvgDialog}
         confirmHandler={handleSvgConfirm}
       >
-        {lang('lng_launch_svg_warning')}
+        {lang('LaunchSvgWarning')}
         <Checkbox
           className="dialog-checkbox"
           checked={shouldNotWarnAboutSvg}
-          label={lang('lng_launch_exe_dont_ask')}
+          label={lang('LaunchExeDontAsk')}
           onCheck={setShouldNotWarnAboutSvg}
         />
       </ConfirmDialog>

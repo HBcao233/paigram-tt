@@ -8,7 +8,7 @@ import { getCanPostInChat } from '../../global/helpers';
 import { selectChat, selectChatFullInfo } from '../../global/selectors';
 
 import useInterval from '../../hooks/schedulers/useInterval';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import useSendMessageAction from '../../hooks/useSendMessageAction';
 
 import Modal from '../ui/Modal';
@@ -30,7 +30,7 @@ type StateProps = {
 
 const GameModal: FC<OwnProps & StateProps> = ({ openedGame, gameTitle, canPost }) => {
   const { closeGame, openForwardMenu } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const { url, chatId, messageId } = openedGame || {};
   const isOpen = Boolean(url);
 
