@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": [
+      "dom",
+      "webworker",
+      "esnext"
+    ],
+    "module": "esnext",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "@teact",
+    "paths": {
+      "@teact": ["./src/lib/teact/teact.ts"],
+      "@teact/*": ["./src/lib/teact/*"],
+      "@gili/*": ["./src/components/gili/*"],
+      "qr-code-styling": ["./src/@types/qr-code-styling"]
+    },
+    "tsBuildInfoFile": ".cache/tsconfig.app.tsbuildinfo"
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/lib/widget-sandbox",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/lib/gramjs/tl/generateModules.ts",
+    "src/lib/gramjs/tl/types-generator"
+  ]
+}
