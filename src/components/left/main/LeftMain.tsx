@@ -14,7 +14,7 @@ import { IS_ELECTRON, IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 
 import useForumPanelRender from '../../../hooks/useForumPanelRender';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
 import Button from '../../ui/Button';
@@ -162,7 +162,7 @@ const LeftMain: FC<OwnProps> = ({
     };
   }, [content]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <div
@@ -226,7 +226,7 @@ const LeftMain: FC<OwnProps> = ({
           className={buildClassName('btn-update', updateButtonClassNames)}
           onClick={handleUpdateClick}
         >
-          {lang('lng_update_telegram')}
+          {lang('UpdateTelegram')}
         </Button>
       )}
       {shouldRenderForumPanel && (

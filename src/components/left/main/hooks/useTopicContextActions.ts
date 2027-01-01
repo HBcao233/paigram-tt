@@ -8,7 +8,7 @@ import { getCanManageTopic, getHasAdminRight } from '../../../../global/helpers'
 import { compact } from '../../../../util/iteratees';
 import { IS_OPEN_IN_NEW_TAB_SUPPORTED } from '../../../../util/windowEnvironment';
 
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 export default function useTopicContextActions({
   topic,
@@ -27,7 +27,7 @@ export default function useTopicContextActions({
   handleDelete?: NoneToVoidFunction;
   handleMute?: NoneToVoidFunction;
 }) {
-  const lang = useOldLang();
+  const lang = useLang();
 
   return useMemo(() => {
     const {
@@ -79,30 +79,30 @@ export default function useTopicContextActions({
 
     const actionMute = ((isChatMuted && notifySettings.mutedUntil === undefined) || notifySettings.mutedUntil)
       ? {
-        title: lang('ChatList.Unmute'),
+        title: lang('ChatsUnmute'),
         icon: 'unmute',
         handler: () => updateTopicMutedState({ chatId, topicId, isMuted: false }),
       }
       : {
-        title: `${lang('ChatList.Mute')}...`,
+        title: `${lang('ChatsMute')}...`,
         icon: 'mute',
         handler: handleMute,
       };
 
     const actionCloseTopic = canToggleClosed ? (isClosed
       ? {
-        title: lang('lng_forum_topic_reopen'),
+        title: lang('ForumTopicReopen'),
         icon: 'reopen-topic',
         handler: () => editTopic({ chatId, topicId, isClosed: false }),
       }
       : {
-        title: lang('lng_forum_topic_close'),
+        title: lang('ForumTopicClose'),
         icon: 'close-topic',
         handler: () => editTopic({ chatId, topicId, isClosed: true }),
       }) : undefined;
 
     const actionDelete = canDelete ? {
-      title: lang('lng_forum_topic_delete'),
+      title: lang('ForumTopicDelete'),
       icon: 'delete',
       destructive: true,
       handler: handleDelete,

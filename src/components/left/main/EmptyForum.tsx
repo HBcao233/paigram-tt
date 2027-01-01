@@ -10,7 +10,7 @@ import buildClassName from '../../../util/buildClassName';
 import { REM } from '../../common/helpers/mediaDimensions';
 
 import useAppLayout from '../../../hooks/useAppLayout';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconFromSticker from '../../common/AnimatedIconFromSticker';
 import Button from '../../ui/Button';
@@ -33,7 +33,7 @@ const EmptyForum: FC<OwnProps & StateProps> = ({
 }) => {
   const { openCreateTopicPanel } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
 
   const handleCreateTopic = useCallback(() => {
@@ -45,9 +45,9 @@ const EmptyForum: FC<OwnProps & StateProps> = ({
       <div className={styles.sticker}>
         {animatedEmoji && <AnimatedIconFromSticker sticker={animatedEmoji} size={ICON_SIZE} />}
       </div>
-      <h3 className={styles.title} dir="auto">{lang('ChatList.EmptyTopicsTitle')}</h3>
+      <h3 className={styles.title} dir="auto">{lang('ChatListEmptyTopicsTitle')}</h3>
       <p className={buildClassName(styles.description, styles.centered)} dir="auto">
-        {lang('ChatList.EmptyTopicsDescription')}
+        {lang('ChatListEmptyTopicsDescription')}
       </p>
       {canManageTopics && (
         <Button
@@ -58,7 +58,7 @@ const EmptyForum: FC<OwnProps & StateProps> = ({
           isRtl={lang.isRtl}
         >
           <div className={styles.buttonText}>
-            {lang('ChatList.EmptyTopicsCreate')}
+            {lang('ChatListEmptyTopicsCreate')}
           </div>
         </Button>
       )}

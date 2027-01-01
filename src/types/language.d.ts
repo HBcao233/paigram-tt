@@ -1665,6 +1665,23 @@ export interface LangPair {
   'RemoveQuote': undefined;
   'ReplyToAnotherChat': undefined;
   'DoNotReply': undefined;
+  'ContextArchiveCollapse': undefined;
+  'ContextArchiveExpand': undefined;
+  'ContextArchiveToMenu': undefined;
+  'ChatListEmptyTopicsTitle': undefined;
+  'ChatListEmptyTopicsDescription': undefined;
+  'ChatListEmptyTopicsCreate': undefined;
+  'ForumTopicReopen': undefined;
+  'ForumTopicClose': undefined;
+  'ForumTopicDelete': undefined;
+  'ForumTopicDeleteSure': undefined;
+  'UnconfirmedAuthDeniedTitle': undefined;
+  'UnconfirmedAuthTitle': undefined;
+  'UnconfirmedAuthConfirm': undefined;
+  'UnconfirmedAuthDeny': undefined;
+  'SettingsMyStories': undefined;
+  'AppearanceAnimations': undefined;
+  'BotChatMiniAppOpen': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2682,6 +2699,12 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   };
   'AttachmentReplaceFile': {
     'count': V;
+  };
+  'UnconfirmedAuthDeniedMessage': {
+    'location': V;
+  };
+  'UnconfirmedAuthSingle': {
+    'location': V;
   };
 }
 

@@ -4,7 +4,7 @@ import { getActions } from '../../../global';
 import type { ApiSession } from '../../../api/types';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useResizeObserver from '../../../hooks/useResizeObserver';
 
 import Button from '../../ui/Button';
@@ -20,7 +20,7 @@ const UnconfirmedSession = ({ sessions, onHeightChange } : OwnProps) => {
   const { changeSessionSettings, terminateAuthorization, showNotification } = getActions();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
 
   useResizeObserver(ref, (entry) => {
     const height = entry.borderBoxSize?.[0]?.blockSize || entry.contentRect.height;
@@ -46,8 +46,8 @@ const UnconfirmedSession = ({ sessions, onHeightChange } : OwnProps) => {
   const handleReject = useLastCallback(() => {
     terminateAuthorization({ hash: firstUnconfirmed.hash });
     showNotification({
-      title: lang('UnconfirmedAuthDeniedTitle', 1),
-      message: lang('UnconfirmedAuthDeniedMessageSingle', locationString),
+      title: lang('UnconfirmedAuthDeniedTitle'),
+      message: lang('UnconfirmedAuthDeniedMessage', { location: locationString }),
     });
   });
 
@@ -55,7 +55,7 @@ const UnconfirmedSession = ({ sessions, onHeightChange } : OwnProps) => {
     <div className={styles.root} ref={ref}>
       <h2 className={styles.title}>{lang('UnconfirmedAuthTitle')}</h2>
       <p className={styles.info}>
-        {lang('UnconfirmedAuthSingle', locationString)}
+        {lang('UnconfirmedAuthSingle', { location: locationString })}
       </p>
       <div className={styles.buttons}>
         <Button fluid isText size="smaller" className={styles.button} onClick={handleAccept}>

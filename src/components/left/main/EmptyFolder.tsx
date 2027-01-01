@@ -9,7 +9,7 @@ import { SettingsScreens } from '../../../types';
 import { selectAnimatedEmoji, selectChatFolder } from '../../../global/selectors';
 
 import useAppLayout from '../../../hooks/useAppLayout';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconFromSticker from '../../common/AnimatedIconFromSticker';
 import Icon from '../../common/icons/Icon';
@@ -34,7 +34,7 @@ const ICON_SIZE = 96;
 const EmptyFolder: FC<OwnProps & StateProps> = ({
   chatFolder, animatedEmoji, foldersDispatch, onSettingsScreenSelect,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
 
   const handleEditFolder = useCallback(() => {
@@ -49,7 +49,7 @@ const EmptyFolder: FC<OwnProps & StateProps> = ({
       </div>
       <h3 className={styles.title} dir="auto">{lang('FilterNoChatsToDisplay')}</h3>
       <p className={styles.description} dir="auto">
-        {lang(chatFolder ? 'ChatList.EmptyChatListFilterText' : 'Chat.EmptyChat')}
+        {lang(chatFolder ? 'ChatListEmptyChatListFilterText' : 'ChatEmptyChat')}
       </p>
       {chatFolder && (
         <Button
@@ -62,7 +62,7 @@ const EmptyFolder: FC<OwnProps & StateProps> = ({
         >
           <Icon name="settings" />
           <div className={styles.buttonText}>
-            {lang('ChatList.EmptyChatListEditFilter')}
+            {lang('ChatListEmptyChatListEditFilter')}
           </div>
         </Button>
       )}

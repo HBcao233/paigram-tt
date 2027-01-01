@@ -11,7 +11,7 @@ import { filterPeersByQuery } from '../../../global/helpers/peers';
 import useAppLayout from '../../../hooks/useAppLayout';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -45,7 +45,7 @@ const ContactList: FC<OwnProps & StateProps> = ({
     openNewContactDialog,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
 
   useHistoryBack({

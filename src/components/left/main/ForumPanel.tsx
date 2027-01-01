@@ -33,7 +33,7 @@ import useHistoryBack from '../../../hooks/useHistoryBack';
 import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import { useIntersectionObserver, useOnIntersect } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 import useOrderDiff from './hooks/useOrderDiff';
 
@@ -98,7 +98,7 @@ const ForumPanel: FC<OwnProps & StateProps> = ({
   }, [topicsInfo, chatId]);
 
   const [isScrolled, setIsScrolled] = useState(false);
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleClose = useLastCallback(() => {
     closeForumPanel();

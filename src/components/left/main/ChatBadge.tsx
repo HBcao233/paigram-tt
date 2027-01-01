@@ -13,7 +13,7 @@ import { extractCurrentThemeParams } from '../../../util/themeStyle';
 
 import useDerivedState from '../../../hooks/useDerivedState';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedCounter from '../../common/AnimatedCounter';
 import Icon from '../../common/icons/Icon';
@@ -51,7 +51,7 @@ const ChatBadge: FC<OwnProps> = ({
 }) => {
   const { requestMainWebView } = getActions();
 
-  const oldLang = useOldLang();
+  const lang = useLang();
 
   const {
     unreadMentionsCount = 0, unreadReactionsCount = 0,
@@ -154,7 +154,7 @@ const ChatBadge: FC<OwnProps> = ({
         size="tiny"
         onClick={handleOpenApp}
       >
-        {oldLang('BotOpen')}
+        {lang('BotChatMiniAppOpen')}
       </Button>
     );
 

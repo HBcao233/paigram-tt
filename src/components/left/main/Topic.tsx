@@ -34,7 +34,7 @@ import renderText from '../../common/helpers/renderText';
 
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useChatListEntry from './hooks/useChatListEntry';
 import useTopicContextActions from './hooks/useTopicContextActions';
 
@@ -103,7 +103,7 @@ const Topic: FC<OwnProps & StateProps> = ({
     setViewForumAsMessages,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [isDeleteModalOpen, openDeleteModal, closeDeleteModal] = useFlag();
   const [isMuteModalOpen, openMuteModal, closeMuteModal] = useFlag();
@@ -218,7 +218,7 @@ const Topic: FC<OwnProps & StateProps> = ({
           onCloseAnimationEnd={unmarkRenderDeleteModal}
           confirmIsDestructive
           confirmHandler={handleDelete}
-          text={lang('lng_forum_topic_delete_sure')}
+          text={lang('ForumTopicDeleteSure')}
           confirmLabel={lang('Delete')}
         />
       )}
