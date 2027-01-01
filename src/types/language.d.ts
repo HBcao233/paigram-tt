@@ -2160,6 +2160,9 @@ export interface LangPair {
   'ChatListPeerTypeGroup': undefined;
   'ChatListPeerTypeNonContact': undefined;
   'ChatListPeerTypeNonContactUser': undefined;
+  'BoostingToBeDistributed': undefined;
+  'PrivacyUserTypes': undefined;
+  'StarsTransactionHidden': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {

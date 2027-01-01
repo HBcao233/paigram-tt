@@ -2856,3 +2856,6 @@
 "ChatListPeerTypeGroup" = "group";
 "ChatListPeerTypeNonContact" = "non-contact";
 "ChatListPeerTypeNonContactUser" = "non-contact";
+"BoostingToBeDistributed" = "To be distributed";
+"PrivacyUserTypes" = "User Types";
+"StarsTransactionHidden" = "Hidden User";
