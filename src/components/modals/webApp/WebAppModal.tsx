@@ -31,7 +31,6 @@ import useDraggable from '../../../hooks/useDraggable';
 import useHorizontalScroll from '../../../hooks/useHorizontalScroll';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';
@@ -211,7 +210,6 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
     }
   }, [currentHeight, currentWidth, isResizing, setMaximizedStateSize]);
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const {
     queryId,
@@ -361,12 +359,12 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
     return (
       <>
         {chat && bot && chat.id !== bot.id && (
-          <MenuItem icon="bots" onClick={openBotChat}>{oldLang('BotWebViewOpenBot')}</MenuItem>
+          <MenuItem icon="bots" onClick={openBotChat}>{lang('BotWebViewOpenBot')}</MenuItem>
         )}
-        <MenuItem icon="reload" onClick={handleRefreshClick}>{oldLang('WebApp.ReloadPage')}</MenuItem>
+        <MenuItem icon="reload" onClick={handleRefreshClick}>{lang('WebAppReloadPage')}</MenuItem>
         {isSettingsButtonVisible && (
           <MenuItem icon="settings" onClick={handleSettingsButtonClick}>
-            {oldLang('Settings')}
+            {lang('Settings')}
           </MenuItem>
         )}
         {bot?.isAttachBot && (
@@ -375,7 +373,7 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
             onClick={handleToggleClick}
             destructive={Boolean(attachBot)}
           >
-            {oldLang(attachBot ? 'WebApp.RemoveBot' : 'WebApp.AddToAttachmentAdd')}
+            {lang(attachBot ? 'WebAppRemoveBot' : 'WebAppAddToAttachmentAdd')}
           </MenuItem>
         )}
       </>
@@ -480,7 +478,7 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
             round
             color="translucent"
             size="tiny"
-            ariaLabel={oldLang('Close')}
+            ariaLabel={lang('Close')}
             onClick={handleTabClose}
           >
             <Icon className={styles.tabCloseIcon} name="close" />
@@ -510,7 +508,7 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
             round
             color="translucent"
             size="tiny"
-            ariaLabel={oldLang('Close')}
+            ariaLabel={lang('Close')}
             onClick={handleCloseMoreAppsTab}
           >
             <Icon className={styles.tabCloseIcon} name="close" />
@@ -594,7 +592,7 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
           round
           color="translucent"
           size="tiny"
-          ariaLabel={oldLang(isBackButtonVisible ? 'Back' : 'Close')}
+          ariaLabel={lang(isBackButtonVisible ? 'Back' : 'Close')}
           onClick={handleBackClick}
         >
           <div className={backButtonClassName} />
@@ -651,7 +649,7 @@ const WebAppModal: FC<OwnProps & StateProps> = ({
           round
           color="translucent"
           size="smaller"
-          ariaLabel={oldLang(isBackButtonVisible ? 'Back' : 'Close')}
+          ariaLabel={lang(isBackButtonVisible ? 'Back' : 'Close')}
           onClick={handleBackClick}
         >
           <div className={backButtonClassName} />

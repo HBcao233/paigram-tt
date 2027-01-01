@@ -48,7 +48,6 @@ import useEffectWithPrevDeps from '../../../hooks/useEffectWithPrevDeps';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
 import useDevicePixelRatio from '../../../hooks/window/useDevicePixelRatio';
 
 import Chat from '../../left/main/Chat';
@@ -143,7 +142,6 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
     personalChannelMessageId,
     birthday,
   } = userFullInfo || {};
-  const oldLang = useOldLang();
   const lang = useLang();
 
   useEffectWithPrevDeps(([prevPeerId]) => {
@@ -195,7 +193,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
     const { address, geo } = businessLocation!;
     if (!geo) {
       copyTextToClipboard(address);
-      showNotification({ message: oldLang('BusinessLocationCopied') });
+      showNotification({ message: lang('BusinessLocationCopied') });
       return;
     }
 
@@ -240,7 +238,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
       requestCollectibleInfo({ collectible: phoneNumber, peerId: peerId!, type: 'phone' });
       return;
     }
-    copy(formattedNumber!, oldLang('Phone'));
+    copy(formattedNumber!, lang('Phone'));
   });
 
   const handleUsernameClick = useLastCallback((username: ApiUsername, isChat?: boolean) => {
@@ -248,7 +246,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
       requestCollectibleInfo({ collectible: username.username, peerId: peerId!, type: 'username' });
       return;
     }
-    copy(formatUsername(username.username, isChat), oldLang(isChat ? 'Link' : 'Username'));
+    copy(formatUsername(username.username, isChat), lang(isChat ? 'SetUrlPlaceholder' : 'Username'));
   });
 
   const handleOpenApp = useLastCallback(() => {
@@ -281,35 +279,25 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
   function renderUsernames(usernameList: ApiUsername[], isChat?: boolean) {
     const [mainUsername, ...otherUsernames] = usernameList;
 
-    const usernameLinks = otherUsernames.length
-      ? (oldLang('UsernameAlso', '%USERNAMES%') as string)
-        .split('%')
-        .map((s) => {
-          return (s === 'USERNAMES' ? (
-            <>
-              {otherUsernames.map((username, idx) => {
-                return (
-                  <>
-                    {idx > 0 ? ', ' : ''}
-                    <a
-                      key={username.username}
-                      href={formatUsername(username.username, true)}
-                      onMouseDown={stopEvent}
-                      onClick={(e) => {
-                        stopEvent(e);
-                        handleUsernameClick(username, isChat);
-                      }}
-                      className="text-entity-link username-link"
-                    >
-                      {formatUsername(username.username)}
-                    </a>
-                  </>
-                );
-              })}
-            </>
-          ) : s);
-        })
-      : undefined;
+    const usernameLinks = otherUsernames.length ? lang('UsernameAlso', {
+      usernames: otherUsernames.map((username, idx) => (
+        <>
+          {idx > 0 ? ', ' : ''}
+          <a
+            key={username.username}
+            href={formatUsername(username.username, true)}
+            onMouseDown={stopEvent}
+            onClick={(e) => {
+              stopEvent(e);
+              handleUsernameClick(username, isChat);
+            }}
+            className="text-entity-link username-link"
+          >
+            {formatUsername(username.username)}
+          </a>
+        </>
+      )),
+    }, { withNodes: true }) : undefined;
 
     return (
       <ListItem
@@ -327,7 +315,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
         </span>
         <span className="subtitle">
           {usernameLinks && <span className="other-usernames">{usernameLinks}</span>}
-          {oldLang(isChat ? 'Link' : 'Username')}
+          {lang(isChat ? 'SetUrlPlaceholder' : 'Username')}
         </span>
       </ListItem>
     );
@@ -337,9 +325,11 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
     <div className="ChatExtra">
       {personalChannel && (
         <div className={styles.personalChannel}>
-          <h3 className={styles.personalChannelTitle}>{oldLang('ProfileChannel')}</h3>
+          <h3 className={styles.personalChannelTitle}>{lang('ProfileChannel')}</h3>
           <span className={styles.personalChannelSubscribers}>
-            {oldLang('Subscribers', personalChannel.membersCount, 'i')}
+            {personalChannel.membersCount !== undefined && lang('Subscribers', {
+              count: lang.number(personalChannel.membersCount),
+            }, { pluralValue: personalChannel.membersCount })}
           </span>
           <Chat
             chatId={personalChannel.id}
@@ -355,7 +345,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
         // eslint-disable-next-line react/jsx-no-bind
         <ListItem icon="phone" multiline narrow ripple onClick={handlePhoneClick}>
           <span className="title" dir={lang.isRtl ? 'rtl' : undefined}>{formattedNumber}</span>
-          <span className="subtitle">{oldLang('Phone')}</span>
+          <span className="subtitle">{lang('Phone')}</span>
         </ListItem>
       )}
       {activeUsernames && renderUsernames(activeUsernames)}
@@ -376,7 +366,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
               ])
             }
           </span>
-          <span className="subtitle">{oldLang(userId ? 'UserBio' : 'Info')}</span>
+          <span className="subtitle">{lang(userId ? 'UserBio' : 'Info')}</span>
         </ListItem>
       )}
       {activeChatUsernames && !isTopicInfo && renderUsernames(activeChatUsernames, true)}
@@ -387,10 +377,10 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
           narrow
           ripple
           // eslint-disable-next-line react/jsx-no-bind
-          onClick={() => copy(link, oldLang('SetUrlPlaceholder'))}
+          onClick={() => copy(link, lang('SetUrlPlaceholder'))}
         >
           <div className="title">{link}</div>
-          <span className="subtitle">{oldLang('SetUrlPlaceholder')}</span>
+          <span className="subtitle">{lang('SetUrlPlaceholder')}</span>
         </ListItem>
       )}
       {birthday && (
@@ -407,7 +397,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
             size="smaller"
             onClick={handleOpenApp}
           >
-            {oldLang('ProfileBotOpenApp')}
+            {lang('OpenApp')}
           </Button>
           <div className={styles.sectionInfo}>
             {appTermsInfo}
@@ -416,7 +406,7 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
       )}
       {!isInSettings && (
         <ListItem icon="unmute" narrow ripple onClick={handleNotificationChange}>
-          <span>{oldLang('Notifications')}</span>
+          <span>{lang('Notifications')}</span>
           <Switcher
             id="group-notifications"
             label={userId ? 'Toggle User Notifications' : 'Toggle Chat Notifications'}
@@ -438,19 +428,19 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
           onClick={handleClickLocation}
         >
           <div className="title">{businessLocation.address}</div>
-          <span className="subtitle">{oldLang('BusinessProfileLocation')}</span>
+          <span className="subtitle">{lang('BusinessProfileLocation')}</span>
         </ListItem>
       )}
       {hasSavedMessages && !isInSettings && (
         <ListItem icon="saved-messages" narrow ripple onClick={handleOpenSavedDialog}>
-          <span>{oldLang('SavedMessagesTab')}</span>
+          <span>{lang('MenuSavedMessages')}</span>
         </ListItem>
       )}
       {userFullInfo && 'isBotAccessEmojiGranted' in userFullInfo && (
         <ListItem icon="user" narrow ripple onClick={manageEmojiStatusChange}>
-          <span>{oldLang('BotProfilePermissionEmojiStatus')}</span>
+          <span>{lang('BotProfilePermissionEmojiStatus')}</span>
           <Switcher
-            label={oldLang('BotProfilePermissionEmojiStatus')}
+            label={lang('BotProfilePermissionEmojiStatus')}
             checked={isBotCanManageEmojiStatus}
             inactive
           />
@@ -458,9 +448,9 @@ const ChatExtra: FC<OwnProps & StateProps> = ({
       )}
       {botAppPermissions?.geolocation !== undefined && (
         <ListItem icon="location" narrow ripple onClick={handleLocationPermissionChange}>
-          <span>{oldLang('BotProfilePermissionLocation')}</span>
+          <span>{lang('BotProfilePermissionLocation')}</span>
           <Switcher
-            label={oldLang('BotProfilePermissionLocation')}
+            label={lang('BotProfilePermissionLocation')}
             checked={botAppPermissions?.geolocation}
             inactive
           />

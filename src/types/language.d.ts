@@ -1861,6 +1861,36 @@ export interface LangPair {
   'StarsTransactionBot': undefined;
   'StarsTransactionAds': undefined;
   'Start': undefined;
+  'SearchThisChat': undefined;
+  'SearchMyMessages': undefined;
+  'ProfileTabPublicPosts': undefined;
+  'HashtagSearchPlaceholder': undefined;
+  'SearchHashtagsHint': undefined;
+  'SearchAsChat': undefined;
+  'SearchAsList': undefined;
+  'ProfileBirthday': undefined;
+  'ProfileBirthdayToday': undefined;
+  'BusinessHoursDayClosed': undefined;
+  'BusinessHoursDayFullOpened': undefined;
+  'BusinessHoursProfile': undefined;
+  'BusinessHoursProfileNowOpen': undefined;
+  'BusinessHoursProfileNowClosed': undefined;
+  'BusinessHoursProfileSwitchMy': undefined;
+  'BusinessHoursProfileSwitchLocal': undefined;
+  'BusinessLocationCopied': undefined;
+  'BusinessProfileLocation': undefined;
+  'ProfileChannel': undefined;
+  'MenuSavedMessages': undefined;
+  'BotProfilePermissionEmojiStatus': undefined;
+  'BotProfilePermissionLocation': undefined;
+  'PermissionNoLocationPosition': undefined;
+  'ContactShare': undefined;
+  'BotAllowWriteTitle': undefined;
+  'BotAllowWriteConfirm': undefined;
+  'BotCloseWarningTitle': undefined;
+  'BotCloseWarning': undefined;
+  'BotCloseWarningSure': undefined;
+  'BotRemoveFromMenuTitle': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2955,6 +2985,28 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'PricePerMonth': {
     'amount': V;
   };
+  'ProfileBirthdayValue': {
+    'date': V;
+  };
+  'ProfileBirthdayTodayValue': {
+    'date': V;
+  };
+  'GiftAuctionRoundValue': {
+    'current': V;
+    'total': V;
+  };
+  'NoResultFoundFor': {
+    'query': V;
+  };
+  'UsernameAlso': {
+    'usernames': V;
+  };
+  'BotAllowWriteDescription': {
+    'bot': V;
+  };
+  'BotRemoveFromMenu': {
+    'user': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3401,6 +3453,14 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   };
   'Media': {
     'count': V;
+  };
+  'ProfileBirthdayValueAge': {
+    'date': V;
+    'age': V;
+  };
+  'ProfileBirthdayTodayValueAge': {
+    'date': V;
+    'age': V;
   };
 }
 export type RegularLangKey = keyof LangPair;

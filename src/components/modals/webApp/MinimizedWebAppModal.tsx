@@ -13,7 +13,6 @@ import { unique } from '../../../util/iteratees';
 
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AvatarList from '../../common/AvatarList';
 import Icon from '../../common/icons/Icon';
@@ -35,7 +34,6 @@ const MinimizedWebAppModal = ({
     closeWebAppModal,
   } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
@@ -98,7 +96,7 @@ const MinimizedWebAppModal = ({
         round
         color="translucent"
         size="tiny"
-        ariaLabel={oldLang('Close')}
+        ariaLabel={lang('Close')}
         onClick={handleCloseClick}
       >
         <Icon className={styles.icon} name="close" />

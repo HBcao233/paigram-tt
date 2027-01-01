@@ -47,7 +47,6 @@ import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import useKeyboardListNavigation from '../../../hooks/useKeyboardListNavigation';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';
@@ -86,7 +85,7 @@ type StateProps = {
 const CHANNELS_PEER: CustomPeer = {
   isCustomPeer: true,
   avatarIcon: 'channel-filled',
-  titleKey: 'SearchPublicPosts',
+  titleKey: 'ProfileTabPublicPosts',
 };
 const FOCUSED_SEARCH_TRIGGER_OFFSET = 5;
 const HIDE_TIMEOUT = 200;
@@ -132,7 +131,6 @@ const MiddleSearch: FC<StateProps> = ({
   const shouldCancelSearchRef = useRef(false);
 
   const { isMobile } = useAppLayout();
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const [query, setQuery] = useState(requestedQuery || '');
@@ -522,7 +520,7 @@ const MiddleSearch: FC<StateProps> = ({
           <PeerChip
             className={buildClassName(styles.searchType, isSelected && styles.selectedType)}
             peerId={chat?.id}
-            title={oldLang('SearchThisChat')}
+            title={lang('SearchThisChat')}
             clickArg="chat"
             onClick={isForTag ? handleDeleteTag : handleChangeSearchType}
           />
@@ -533,7 +531,7 @@ const MiddleSearch: FC<StateProps> = ({
             className={buildClassName(styles.searchType, isSelected && styles.selectedType)}
             peerId={currentUserId}
             forceShowSelf
-            title={oldLang('SearchMyMessages')}
+            title={lang('SearchMyMessages')}
             clickArg="myChats"
             onClick={isForTag ? handleDeleteTag : handleChangeSearchType}
           />
@@ -543,7 +541,7 @@ const MiddleSearch: FC<StateProps> = ({
           <PeerChip
             className={buildClassName(styles.searchType, isSelected && styles.selectedType)}
             customPeer={CHANNELS_PEER}
-            title={oldLang('SearchPublicPosts')}
+            title={lang('ProfileTabPublicPosts')}
             clickArg="channels"
             onClick={isForTag ? handleDeleteTag : handleChangeSearchType}
           />
@@ -601,12 +599,12 @@ const MiddleSearch: FC<StateProps> = ({
           >
             {areResultsEmpty && (
               <span key="nothing" className={styles.placeholder}>
-                {oldLang('NoResultFoundFor', query)}
+                {lang('NoResultFoundFor', { query })}
               </span>
             )}
             {isOnlyHash && (
               <span key="enterhash" className={styles.placeholder}>
-                {oldLang('HashtagSearchPlaceholder')}
+                {lang('HashtagSearchPlaceholder')}
               </span>
             )}
             {viewportResults?.map(({
@@ -665,7 +663,7 @@ const MiddleSearch: FC<StateProps> = ({
           resultsItemSelector={`.${styles.results} .${RESULT_ITEM_CLASS_NAME}`}
           hasUpButton={hasNavigationButtons && !isMobile}
           hasDownButton={hasNavigationButtons && !isMobile}
-          placeholder={isHashtagQuery ? oldLang('SearchHashtagsHint') : oldLang('Search')}
+          placeholder={isHashtagQuery ? lang('SearchHashtagsHint') : lang('Search')}
           teactExperimentControlled
           onChange={handleQueryChange}
           onStartBackspace={handleDeleteTag}
@@ -698,7 +696,7 @@ const MiddleSearch: FC<StateProps> = ({
               color="translucent"
               // eslint-disable-next-line react/jsx-no-bind
               onClick={() => openHistoryCalendar({ selectedAt: getDayStartAt(Date.now()) })}
-              ariaLabel={oldLang('JumpToDate')}
+              ariaLabel={lang('JumpToDate')}
             >
               <Icon name="calendar" />
             </Button>
@@ -714,16 +712,16 @@ const MiddleSearch: FC<StateProps> = ({
             color="translucent"
             // eslint-disable-next-line react/jsx-no-bind
             onClick={() => openHistoryCalendar({ selectedAt: getDayStartAt(Date.now()) })}
-            ariaLabel={oldLang('JumpToDate')}
+            ariaLabel={lang('JumpToDate')}
           >
             <Icon name="calendar" />
           </Button>
           <div className={styles.counter}>
             {hasQueryData && (
               foundIds?.length ? (
-                oldLang('Of', [Math.max(focusedIndex + 1, 1), totalCount])
+                lang('GiftAuctionRoundValue', { current: Math.max(focusedIndex + 1, 1), total: totalCount })
               ) : foundIds && !foundIds.length && (
-                oldLang('NoResult')
+                lang('ChatListSearchNoResults')
               )
             )}
           </div>
@@ -736,7 +734,7 @@ const MiddleSearch: FC<StateProps> = ({
               noForcedUpperCase
               onClick={handleTriggerViewStyle}
             >
-              {isViewAsList ? oldLang('SearchAsChat') : oldLang('SearchAsList')}
+              {isViewAsList ? lang('SearchAsChat') : lang('SearchAsList')}
             </Button>
           )}
           {hasNavigationButtons && !hasResultsDropdown && (

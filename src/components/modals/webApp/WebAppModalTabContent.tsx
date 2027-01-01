@@ -11,6 +11,7 @@ import type {
 } from '../../../api/types';
 import type { TabState } from '../../../global/types';
 import type { BotAppPermissions, ThemeKey } from '../../../types';
+import type { RegularLangKey } from '../../../types/language';
 import type {
   PopupOptions,
   WebApp,
@@ -43,7 +44,6 @@ import useEffectWithPrevDeps from '../../../hooks/useEffectWithPrevDeps';
 import useFlag from '../../../hooks/useFlag';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import useSyncEffect from '../../../hooks/useSyncEffect';
 import useFullscreen, { checkIfFullscreen } from '../../../hooks/window/useFullscreen';
 import usePopupLimit from './hooks/usePopupLimit';
@@ -109,7 +109,7 @@ const SANDBOX_ATTRIBUTES = [
   'allow-storage-access-by-user-activation',
 ].join(' ');
 
-const DEFAULT_BUTTON_TEXT: Record<string, string> = {
+const DEFAULT_BUTTON_TEXT: Record<string, RegularLangKey> = {
   ok: 'OK',
   cancel: 'Cancel',
   close: 'Close',
@@ -250,7 +250,6 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const frameRef = useRef<HTMLIFrameElement>(null);
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const isOpen = modal?.isModalOpen || false;
   const isSimple = Boolean(buttonText);
@@ -737,7 +736,7 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
               available: false,
             },
           });
-          showNotification({ message: oldLang('PermissionNoLocationPosition') });
+          showNotification({ message: lang('PermissionNoLocationPosition') });
           handleAppPopupClose(undefined);
           return;
         }
@@ -761,7 +760,7 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
             openLocationAccessModal({ bot, webAppKey });
           }
         } else {
-          showNotification({ message: oldLang('PermissionNoLocationPosition') });
+          showNotification({ message: lang('PermissionNoLocationPosition') });
           handleAppPopupClose(undefined);
         }
       };
@@ -927,7 +926,7 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
     isBackButtonVisible && styles.stateBack,
   );
   const backButtonCaption = shouldShowAppNameInFullscreen ? activeWebAppName
-    : oldLang(isBackButtonVisible ? 'Back' : 'Close');
+    : lang(isBackButtonVisible ? 'Back' : 'Close');
 
   const hasHeaderElement = headerButtonCaptionRef?.current;
 
@@ -1135,7 +1134,7 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
                 // eslint-disable-next-line react/jsx-no-bind
                 onClick={() => handleAppPopupClose(button.id)}
               >
-                {button.text || oldLang(DEFAULT_BUTTON_TEXT[button.type])}
+                {button.text || lang(DEFAULT_BUTTON_TEXT[button.type])}
               </Button>
             ))}
           </div>
@@ -1145,22 +1144,25 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isRequestingPhone}
         onClose={handleRejectPhone}
-        title={oldLang('ShareYouPhoneNumberTitle')}
-        text={oldLang('AreYouSureShareMyContactInfoBot')}
+        title={lang('ShareYouPhoneNumberTitle')}
+        text={lang('AreYouSureShareMyContactInfoBot')}
         confirmHandler={handleAcceptPhone}
-        confirmLabel={oldLang('ContactShare')}
+        confirmLabel={lang('ContactShare')}
       />
       <ConfirmDialog
         isOpen={isRequestingWriteAccess}
         onClose={handleRejectWriteAccess}
-        title={oldLang('lng_bot_allow_write_title')}
-        text={oldLang('lng_bot_allow_write')}
+        title={lang('BotAllowWriteTitle')}
+        textParts={lang('BotAllowWriteDescription', { bot: bot?.firstName }, {
+          withNodes: true,
+          withMarkdown: true,
+        })}
         confirmHandler={handleAcceptWriteAccess}
-        confirmLabel={oldLang('lng_bot_allow_write_confirm')}
+        confirmLabel={lang('BotAllowWriteConfirm')}
       />
       <ConfirmDialog
         isOpen={Boolean(requestedFileDownload)}
-        title={oldLang('BotDownloadFileTitle')}
+        title={lang('BotDownloadFileTitle')}
         textParts={lang('BotDownloadFileDescription', {
           bot: bot?.firstName,
           filename: requestedFileDownload?.fileName,
@@ -1168,7 +1170,7 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
           withNodes: true,
           withMarkdown: true,
         })}
-        confirmLabel={oldLang('BotDownloadFileButton')}
+        confirmLabel={lang('BotDownloadFileButton')}
         onClose={handleRejectFileDownload}
         confirmHandler={handleDownloadFile}
       />
@@ -1176,17 +1178,17 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isCloseModalOpen}
         onClose={handleHideCloseModal}
-        title={oldLang('lng_bot_close_warning_title')}
-        text={oldLang('lng_bot_close_warning')}
+        title={lang('BotCloseWarningTitle')}
+        text={lang('BotCloseWarning')}
         confirmHandler={handleConfirmCloseModal}
         confirmIsDestructive
-        confirmLabel={oldLang('lng_bot_close_warning_sure')}
+        confirmLabel={lang('BotCloseWarningSure')}
       />
       <ConfirmDialog
         isOpen={isRemoveModalOpen}
         onClose={handleHideRemoveModal}
-        title={oldLang('BotRemoveFromMenuTitle')}
-        textParts={renderText(oldLang('BotRemoveFromMenu', bot?.firstName), ['simple_markdown'])}
+        title={lang('BotRemoveFromMenuTitle')}
+        textParts={renderText(lang('BotRemoveFromMenu', { user: bot?.firstName }), ['simple_markdown'])}
         confirmHandler={handleRemoveAttachBot}
         confirmIsDestructive
       />
