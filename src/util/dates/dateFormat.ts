@@ -79,13 +79,13 @@ export function formatPastTimeShort(lang: OldLangFn, datetime: number | Date, al
   weekAgo.setDate(today.getDate() - 7);
   if (date >= weekAgo) {
     const weekday = formatWeekday(lang, date.getDay(), true);
-    return alwaysShowTime ? lang('FullDateTimeFormat', [weekday, time]) : weekday;
+    return alwaysShowTime ? `${weekday}, ${time}` : weekday;
   }
 
   const noYear = date.getFullYear() === today.getFullYear();
 
   const formattedDate = formatDateToString(date, lang.code, noYear);
-  return alwaysShowTime ? lang('FullDateTimeFormat', [formattedDate, time]) : formattedDate;
+  return alwaysShowTime ? `${formattedDate}, ${time}` : formattedDate;
 }
 
 export function formatFullDate(lang: OldLangFn, datetime: number | Date) {
@@ -101,41 +101,45 @@ export function formatCountdownShort(lang: OldLangFn, msLeft: number): string {
 }
 
 export function formatLastUpdated(lang: OldLangFn, currentTime: number, lastUpdated = currentTime) {
+  const t = lang as unknown as LangFn;
   const seconds = currentTime - lastUpdated;
   if (seconds < 60) {
-    return lang('LiveLocationUpdated.JustNow');
+    return t('LiveLocationUpdatedJustNow');
   } else if (seconds < 60 * 60) {
-    return lang('LiveLocationUpdated.MinutesAgo', Math.floor(seconds / 60));
+    const count = Math.floor(seconds / 60);
+    return t('LiveLocationUpdatedMinutesAgo', { count }, { pluralValue: count });
   } else {
-    return lang('LiveLocationUpdated.TodayAt', formatTime(lang, lastUpdated));
+    return t('LiveLocationUpdatedTodayAt', { time: formatTime(lang, lastUpdated) });
   }
 }
 
 export function formatRelativeTime(lang: OldLangFn, currentTime: number, lastUpdated = currentTime) {
+  const t = lang as unknown as LangFn;
   const seconds = currentTime - lastUpdated;
 
   if (seconds < 60) {
-    return lang('Time.JustNow');
+    return t('TimeJustNow');
   }
 
   // within an hour
   if (seconds < 60 * 60) {
-    return lang('Time.MinutesAgo', Math.floor(seconds / 60));
+    const count = Math.floor(seconds / 60);
+    return t('TimeMinutesAgo', { count }, { pluralValue: count });
   }
 
   const lastUpdatedDate = new Date(lastUpdated * 1000);
   const today = getDayStart(new Date());
   if (lastUpdatedDate >= today) {
-    return lang('Time.TodayAt', formatTime(lang, lastUpdatedDate));
+    return t('TimeTodayAt', { time: formatTime(lang, lastUpdatedDate) });
   }
 
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
   if (lastUpdatedDate > yesterday) {
-    return lang('Time.YesterdayAt', formatTime(lang, lastUpdatedDate));
+    return t('TimeYesterdayAt', { time: formatTime(lang, lastUpdatedDate) });
   }
 
-  return lang('Time.AtDate', formatFullDate(lang, lastUpdatedDate));
+  return t('TimeAtDate', { date: formatFullDate(lang, lastUpdatedDate) });
 }
 
 export function formatTimeDuration(lang: OldLangFn, duration: number, showLast = 2) {
@@ -154,14 +158,15 @@ export function formatHumanDate(
   const today = getDayStart(new Date());
 
   if (!noWeekdays) {
+    const t = lang as unknown as LangFn;
     if (toIsoString(date) === toIsoString(today)) {
-      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('WeekdayToday'));
+      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(t('WeekdayToday'));
     }
 
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
     if (toIsoString(date) === toIsoString(yesterday)) {
-      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('WeekdayYesterday'));
+      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(t('WeekdayYesterday'));
     }
 
     const limitBefore = new Date(today);
@@ -252,25 +257,26 @@ export function formatDateAtTime(
   lang: OldLangFn,
   datetime: number | Date,
 ) {
+  const t = lang as unknown as LangFn;
   const date = typeof datetime === 'number' ? new Date(datetime) : datetime;
 
   const today = getDayStart(new Date());
   const time = formatTime(lang, date);
 
   if (toIsoString(date) === toIsoString(today)) {
-    return lang('Time.TodayAt', time);
+    return t('TimeTodayAt', { time });
   }
 
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
   if (toIsoString(date) === toIsoString(yesterday)) {
-    return lang('Time.YesterdayAt', time);
+    return t('TimeYesterdayAt', { time });
   }
 
   const noYear = date.getFullYear() === today.getFullYear();
   const formattedDate = formatDateToString(date, lang.code, noYear);
 
-  return lang('formatDateAtTime', [formattedDate, time]);
+  return t('FormatDateAtTime', { date: formattedDate, time });
 }
 
 function isValidDate(day: number, month: number, year = 2021): boolean {

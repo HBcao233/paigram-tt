@@ -1419,6 +1419,7 @@ export interface LangPair {
   'PeerChannel': undefined;
   'WebAppCollapse': undefined;
   'GiftSent': undefined;
+  'TimeJustNow': undefined;
   'JustNowAgo': undefined;
   'ShortNow': undefined;
   'StoryRepliesLockedButton': undefined;
@@ -1738,6 +1739,15 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   };
   'TimeIn': {
     'time': V;
+  };
+  'TimeTodayAt': {
+    'time': V;
+  };
+  'TimeYesterdayAt': {
+    'time': V;
+  };
+  'TimeAtDate': {
+    'date': V;
   };
   'MediaViewDownloading': {
     'count': V;
@@ -2403,6 +2413,9 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'ShortHoursAgo': {
+    'count': V;
+  };
+  'TimeMinutesAgo': {
     'count': V;
   };
   'Seconds': {
