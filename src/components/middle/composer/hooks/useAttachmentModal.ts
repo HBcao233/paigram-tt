@@ -10,6 +10,13 @@ import buildAttachment from '../helpers/buildAttachment';
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
 
+function revokeAttachmentUrls(attachment: ApiAttachment) {
+  const blobUrls = new Set([attachment.blobUrl, attachment.compressedBlobUrl, attachment.previewBlobUrl]);
+  blobUrls.forEach((url) => {
+    if (url) URL.revokeObjectURL(url);
+  });
+}
+
 export default function useAttachmentModal({
   attachments,
   fileSizeLimit,
@@ -92,7 +99,8 @@ export default function useAttachmentModal({
         if (canReplace) {
           handleSetAttachments([newAttachment]);
         } else {
-          showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: 1 }) });
+          revokeAttachmentUrls(newAttachment);
+          showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: files.length }) });
         }
       } else {
         handleSetAttachments([newAttachment]);
@@ -114,7 +122,8 @@ export default function useAttachmentModal({
         if (canReplace) {
           handleSetAttachments([newAttachment]);
         } else {
-          showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: 1 }) });
+          revokeAttachmentUrls(newAttachment);
+          showNotification({ message: lang('MediaReplaceInvalidError', undefined, { pluralValue: files.length }) });
         }
       } else {
         handleSetAttachments([newAttachment]);

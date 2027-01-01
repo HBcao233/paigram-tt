@@ -110,8 +110,20 @@ const Statistics: FC<OwnProps & StateProps> = ({
 
   const graphs = useMemo(() => {
     return isGroup
-      ? GROUP_GRAPHS.map((name) => ({ name, title: GROUP_GRAPHS_TITLES[name] }))
-      : CHANNEL_GRAPHS.map((name) => ({ name, title: CHANNEL_GRAPHS_TITLES[name] }));
+      ? GROUP_GRAPHS.map((name) => ({
+        name,
+        title: GROUP_GRAPHS_TITLES[name],
+        getGraph: (statistics: ApiChannelStatistics | ApiGroupStatistics) => (
+          'period' in statistics ? statistics[name] : undefined
+        ),
+      }))
+      : CHANNEL_GRAPHS.map((name) => ({
+        name,
+        title: CHANNEL_GRAPHS_TITLES[name],
+        getGraph: (statistics: ApiChannelStatistics | ApiGroupStatistics) => (
+          'period' in statistics ? undefined : statistics[name]
+        ),
+      }));
   }, [isGroup]);
 
   // Load async graphs
@@ -120,8 +132,8 @@ const Statistics: FC<OwnProps & StateProps> = ({
       return;
     }
 
-    graphs.forEach(({ name }) => {
-      const graph = statistics[name as keyof typeof statistics];
+    graphs.forEach(({ name, getGraph }) => {
+      const graph = getGraph(statistics);
       const isAsync = typeof graph === 'string';
 
       if (isAsync) {
@@ -149,8 +161,8 @@ const Statistics: FC<OwnProps & StateProps> = ({
         return;
       }
 
-      graphs.forEach(({ name, title }, index: number) => {
-        const graph = statistics[name as keyof typeof statistics];
+      graphs.forEach(({ name, title, getGraph }, index: number) => {
+        const graph = getGraph(statistics);
         const isAsync = typeof graph === 'string';
 
         if (isAsync || loadedCharts.current.includes(name)) {
