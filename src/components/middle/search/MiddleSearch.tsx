@@ -719,7 +719,10 @@ const MiddleSearch: FC<StateProps> = ({
           <div className={styles.counter}>
             {hasQueryData && (
               foundIds?.length ? (
-                lang('GiftAuctionRoundValue', { current: Math.max(focusedIndex + 1, 1), total: totalCount })
+                lang('SearchResultsCounter', {
+                  current: Math.max(focusedIndex + 1, 1),
+                  total: totalCount ?? foundIds.length,
+                })
               ) : foundIds && !foundIds.length && (
                 lang('ChatListSearchNoResults')
               )

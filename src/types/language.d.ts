@@ -2991,15 +2991,15 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'ProfileBirthdayTodayValue': {
     'date': V;
   };
-  'GiftAuctionRoundValue': {
+  'UsernameAlso': {
+    'usernames': V;
+  };
+  'SearchResultsCounter': {
     'current': V;
     'total': V;
   };
   'NoResultFoundFor': {
     'query': V;
-  };
-  'UsernameAlso': {
-    'usernames': V;
   };
   'BotAllowWriteDescription': {
     'bot': V;

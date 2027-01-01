@@ -109,7 +109,7 @@ const SANDBOX_ATTRIBUTES = [
   'allow-storage-access-by-user-activation',
 ].join(' ');
 
-const DEFAULT_BUTTON_TEXT: Record<string, RegularLangKey> = {
+const DEFAULT_BUTTON_TEXT: Partial<Record<PopupOptions['buttons'][number]['type'], RegularLangKey>> = {
   ok: 'OK',
   cancel: 'Cancel',
   close: 'Close',
@@ -1124,19 +1124,23 @@ const WebAppModalTabContent: FC<OwnProps & StateProps> = ({
         >
           {popupParameters.message}
           <div className="dialog-buttons mt-2">
-            {popupParameters.buttons.map((button) => (
-              <Button
-                key={button.id || button.type}
-                className="confirm-dialog-button"
-                color={button.type === 'destructive' ? 'danger' : 'primary'}
-                isText
-                size="smaller"
-                // eslint-disable-next-line react/jsx-no-bind
-                onClick={() => handleAppPopupClose(button.id)}
-              >
-                {button.text || lang(DEFAULT_BUTTON_TEXT[button.type])}
-              </Button>
-            ))}
+            {popupParameters.buttons.map((button) => {
+              const defaultTextKey = DEFAULT_BUTTON_TEXT[button.type];
+
+              return (
+                <Button
+                  key={button.id || button.type}
+                  className="confirm-dialog-button"
+                  color={button.type === 'destructive' ? 'danger' : 'primary'}
+                  isText
+                  size="smaller"
+                  // eslint-disable-next-line react/jsx-no-bind
+                  onClick={() => handleAppPopupClose(button.id)}
+                >
+                  {button.text || (defaultTextKey && lang(defaultTextKey))}
+                </Button>
+              );
+            })}
           </div>
         </Modal>
       )}

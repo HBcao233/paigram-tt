@@ -2495,7 +2495,7 @@
 "BotProfilePermissionEmojiStatus" = "Emoji Status";
 "BotProfilePermissionLocation" = "Geolocation";
 "UsernameAlso" = "also {usernames}";
-"GiftAuctionRoundValue" = "{current} of {total}";
+"SearchResultsCounter" = "{current} of {total}";
 "NoResultFoundFor" = "No results found for \"{query}\".";
 "PermissionNoLocationPosition" = "Teamgram needs access to your location.";
 "ContactShare" = "Share Contact";
