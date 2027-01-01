@@ -249,7 +249,7 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
     const footer = (
       <span className={styles.footer}>
         {lang('StarsTransactionTOS', {
-          link: <SafeLink url={lang('StarsTOSLink')} text={lang('CreditsSummaryOptionsAboutLink')} />,
+          link: <SafeLink url={lang('StarsTransactionTOSLink')} text={lang('StarsTransactionTOSLinkText')} />,
         }, { withNodes: true })}
       </span>
     );

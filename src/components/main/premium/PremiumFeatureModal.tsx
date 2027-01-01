@@ -11,7 +11,7 @@ import type {
   ApiPremiumSubscriptionOption,
 } from '../../../api/types';
 import type { GlobalState } from '../../../global/types';
-import type { LangKey, RegularLangKey, RegularLangKeyWithVariables } from '../../../types/language';
+import type { RegularLangKey, RegularLangKeyWithVariables } from '../../../types/language';
 
 import { PREMIUM_BOTTOM_VIDEOS, PREMIUM_FEATURE_SECTIONS, PREMIUM_LIMITS_ORDER } from '../../../config';
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
@@ -75,7 +75,7 @@ export const PREMIUM_FEATURE_DESCRIPTIONS = {
   last_seen: 'PremiumPreviewLastSeenDescription',
   message_privacy: 'PremiumPreviewMessagePrivacyDescription',
   effects: 'PremiumMessageEffectsInfo',
-} as const satisfies Record<ApiPremiumSection, LangKey>;
+} as const satisfies Record<ApiPremiumSection, RegularLangKey | RegularLangKeyWithVariables>;
 
 const LIMITS_TITLES = {
   channels: 'GroupsAndChannelsLimitTitle',
