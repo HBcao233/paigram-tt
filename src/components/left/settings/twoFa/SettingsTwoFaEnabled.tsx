@@ -7,7 +7,7 @@ import { LOCAL_TGS_URLS } from '../../../common/helpers/animatedAssets';
 import renderText from '../../../common/helpers/renderText';
 
 import useHistoryBack from '../../../../hooks/useHistoryBack';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../../common/AnimatedIconWithPreview';
 import ListItem from '../../../ui/ListItem';
@@ -23,7 +23,7 @@ type OwnProps = {
 const SettingsTwoFaEnabled: FC<OwnProps> = ({
   isActive, onReset, onScreenSelect,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,

@@ -5,7 +5,7 @@ import { STICKER_SIZE_PASSCODE } from '../../../../config';
 import { LOCAL_TGS_URLS } from '../../../common/helpers/animatedAssets';
 
 import useHistoryBack from '../../../../hooks/useHistoryBack';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import AnimatedIcon from '../../../common/AnimatedIcon';
 import Button from '../../../ui/Button';
@@ -18,7 +18,7 @@ type OwnProps = {
 const SettingsPasscodeCongratulations: FC<OwnProps> = ({
   isActive, onReset,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const fullReset = useCallback(() => {
     onReset(true);

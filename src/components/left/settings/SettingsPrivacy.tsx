@@ -10,7 +10,6 @@ import { selectCanSetPasscode, selectIsCurrentUserPremium } from '../../../globa
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 
 import StarIcon from '../../common/icons/StarIcon';
 import Checkbox from '../../ui/Checkbox';
@@ -80,7 +79,6 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
     }
   }, [isActive, loadGlobalPrivacySettings]);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   useHistoryBack({
@@ -105,7 +103,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
   }, [updateContentSettings]);
 
   function getVisibilityValue(setting?: ApiPrivacySettings) {
-    if (!setting) return oldLang('Loading');
+    if (!setting) return lang('Loading');
 
     const { visibility, shouldAllowPremium, botsPrivacy } = setting;
 
@@ -126,18 +124,18 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
     if (shouldShowBotsString && !isVisibilityEverybody) return exceptionString;
 
     if (shouldAllowPremium) {
-      return oldLang(exceptionString ? 'ContactsAndPremium' : 'PrivacyPremium');
+      return lang(exceptionString ? 'ContactsAndPremium' : 'PrivacyPremium');
     }
 
     switch (visibility) {
       case 'everybody':
-        return `${oldLang('P2PEverybody')} ${exceptionString}`;
+        return `${lang('P2PEverybody')} ${exceptionString}`;
 
       case 'contacts':
-        return `${oldLang('P2PContacts')} ${exceptionString}`;
+        return `${lang('P2PContacts')} ${exceptionString}`;
 
       case 'nobody':
-        return `${oldLang('P2PNobody')} ${exceptionString}`;
+        return `${lang('P2PNobody')} ${exceptionString}`;
     }
 
     return undefined;
@@ -152,7 +150,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           // eslint-disable-next-line react/jsx-no-bind
           onClick={() => onScreenSelect(SettingsScreens.PrivacyBlockedUsers)}
         >
-          {oldLang('BlockedUsers')}
+          {lang('BlockedUsers')}
           <span className="settings-item__current-value">{blockedCount || ''}</span>
         </ListItem>
         {canSetPasscode && (
@@ -165,9 +163,9 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
             )}
           >
             <div className="multiline-item">
-              <span className="title">{oldLang('Passcode')}</span>
+              <span className="title">{lang('Passcode')}</span>
               <span className="subtitle" dir="auto">
-                {oldLang(hasPasscode ? 'PasswordOn' : 'PasswordOff')}
+                {lang(hasPasscode ? 'PasswordOn' : 'PasswordOff')}
               </span>
             </div>
           </ListItem>
@@ -181,9 +179,9 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           )}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('TwoStepVerification')}</span>
+            <span className="title">{lang('TwoStepVerification')}</span>
             <span className="subtitle" dir="auto">
-              {oldLang(hasPassword ? 'PasswordOn' : 'PasswordOff')}
+              {lang(hasPassword ? 'PasswordOn' : 'PasswordOff')}
             </span>
           </div>
         </ListItem>
@@ -194,14 +192,14 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
             // eslint-disable-next-line react/jsx-no-bind
             onClick={() => onScreenSelect(SettingsScreens.ActiveWebsites)}
           >
-            {oldLang('PrivacySettings.WebSessions')}
+            {lang('PrivacySettingsWebSessions')}
             <span className="settings-item__current-value">{webAuthCount}</span>
           </ListItem>
         )}
       </div>
 
       <div className="settings-item">
-        <h4 className="settings-item-header" dir={oldLang.isRtl ? 'rtl' : undefined}>{oldLang('PrivacyTitle')}</h4>
+        <h4 className="settings-item-header" dir={lang.isRtl ? 'rtl' : undefined}>{lang('PrivacyTitle')}</h4>
 
         <ListItem
           narrow
@@ -210,7 +208,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyPhoneNumber)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyPhoneTitle')}</span>
+            <span className="title">{lang('PrivacyPhoneTitle')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.phoneNumber)}
             </span>
@@ -223,7 +221,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyLastSeen)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('LastSeenTitle')}</span>
+            <span className="title">{lang('LastSeenTitle')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.lastSeen)}
             </span>
@@ -236,7 +234,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyProfilePhoto)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyProfilePhotoTitle')}</span>
+            <span className="title">{lang('PrivacyProfilePhotoTitle')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.profilePhoto)}
             </span>
@@ -249,7 +247,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyBio)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyBio')}</span>
+            <span className="title">{lang('PrivacyBio')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.bio)}
             </span>
@@ -262,7 +260,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyBirthday)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyBirthday')}</span>
+            <span className="title">{lang('PrivacyBirthday')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.birthday)}
             </span>
@@ -288,7 +286,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyForwarding)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyForwardsTitle')}</span>
+            <span className="title">{lang('PrivacyForwardsTitle')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.forwards)}
             </span>
@@ -301,7 +299,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyPhoneCall)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('WhoCanCallMe')}</span>
+            <span className="title">{lang('WhoCanCallMe')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.phoneCall)}
             </span>
@@ -316,7 +314,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyVoiceMessages)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyVoiceMessagesTitle')}</span>
+            <span className="title">{lang('PrivacyVoiceMessagesTitle')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.voiceMessages)}
             </span>
@@ -330,11 +328,11 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyMessages)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('PrivacyMessagesTitle')}</span>
+            <span className="title">{lang('PrivacyMessagesTitle')}</span>
             <span className="subtitle" dir="auto">
               {shouldNewNonContactPeersRequirePremium
-                ? oldLang('PrivacyMessagesContactsAndPremium')
-                : oldLang('P2PEverybody')}
+                ? lang('PrivacyMessagesContactsAndPremium')
+                : lang('P2PEverybody')}
             </span>
           </div>
         </ListItem>
@@ -345,7 +343,7 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.PrivacyGroupChats)}
         >
           <div className="multiline-item">
-            <span className="title">{oldLang('WhoCanAddMe')}</span>
+            <span className="title">{lang('WhoCanAddMe')}</span>
             <span className="subtitle" dir="auto">
               {getVisibilityValue(privacy.chatInvite)}
             </span>
@@ -355,12 +353,12 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
 
       {canChangeSensitive && (
         <div className="settings-item">
-          <h4 className="settings-item-header" dir={oldLang.isRtl ? 'rtl' : undefined}>
-            {oldLang('lng_settings_sensitive_title')}
+          <h4 className="settings-item-header" dir={lang.isRtl ? 'rtl' : undefined}>
+            {lang('SettingsSensitiveTitle')}
           </h4>
           <Checkbox
-            label={oldLang('lng_settings_sensitive_disable_filtering')}
-            subLabel={oldLang('lng_settings_sensitive_about')}
+            label={lang('SettingsSensitiveDisableFiltering')}
+            subLabel={lang('SettingsSensitiveAbout')}
             checked={Boolean(isSensitiveEnabled)}
             disabled={!canChangeSensitive}
             onCheck={handleUpdateContentSettings}
@@ -370,12 +368,12 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
 
       {canDisplayAutoarchiveSetting && (
         <div className="settings-item">
-          <h4 className="settings-item-header" dir={oldLang.isRtl ? 'rtl' : undefined}>
-            {oldLang('NewChatsFromNonContacts')}
+          <h4 className="settings-item-header" dir={lang.isRtl ? 'rtl' : undefined}>
+            {lang('NewChatsFromNonContacts')}
           </h4>
           <Checkbox
-            label={oldLang('ArchiveAndMute')}
-            subLabel={oldLang('ArchiveAndMuteInfo')}
+            label={lang('ArchiveAndMute')}
+            subLabel={lang('ArchiveAndMuteInfo')}
             checked={Boolean(shouldArchiveAndMuteNewNonContact)}
             onCheck={handleArchiveAndMuteChange}
           />
@@ -383,11 +381,11 @@ const SettingsPrivacy: FC<OwnProps & StateProps> = ({
       )}
 
       <div className="settings-item">
-        <h4 className="settings-item-header" dir={oldLang.isRtl ? 'rtl' : undefined}>
-          {oldLang('lng_settings_window_system')}
+        <h4 className="settings-item-header" dir={lang.isRtl ? 'rtl' : undefined}>
+          {lang('SettingsWindowSystem')}
         </h4>
         <Checkbox
-          label={oldLang('lng_settings_title_chat_name')}
+          label={lang('SettingsTitleChatName')}
           checked={Boolean(canDisplayChatInTitle)}
           onCheck={handleChatInTitleChange}
         />

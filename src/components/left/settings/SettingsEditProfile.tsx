@@ -19,7 +19,7 @@ import renderText from '../../common/helpers/renderText';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 
 import Icon from '../../common/icons/Icon';
@@ -73,7 +73,7 @@ const SettingsEditProfile: FC<OwnProps & StateProps> = ({
     updateProfile,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const firstEditableUsername = useMemo(() => usernames?.find(({ isEditable }) => isEditable), [usernames]);
   const currentUsername = firstEditableUsername?.username || '';
@@ -198,8 +198,7 @@ const SettingsEditProfile: FC<OwnProps & StateProps> = ({
 
     return (
       <p className="settings-item-description" dir={lang.isRtl ? 'rtl' : undefined}>
-        {(lang('lng_username_purchase_available') as string)
-          .replace('{link}', '%PURCHASE_LINK%')
+        {lang('UsernamePurchaseAvailable', { link: '%PURCHASE_LINK%' })
           .split('%')
           .map((s) => {
             return (s === 'PURCHASE_LINK' ? <SafeLink url={purchaseInfoLink} text={`@${PURCHASE_USERNAME}`} /> : s);
@@ -243,7 +242,7 @@ const SettingsEditProfile: FC<OwnProps & StateProps> = ({
           </div>
 
           <p className="settings-item-description" dir={lang.isRtl ? 'rtl' : undefined}>
-            {renderText(lang('lng_settings_about_bio'), ['br', 'simple_markdown'])}
+            {renderText(lang('SettingsAboutBio'), ['br', 'simple_markdown'])}
           </p>
         </div>
 
@@ -266,7 +265,7 @@ const SettingsEditProfile: FC<OwnProps & StateProps> = ({
           </p>
           {editableUsername && (
             <p className="settings-item-description" dir={lang.isRtl ? 'rtl' : undefined}>
-              {lang('lng_username_link')}<br />
+              {lang('UsernameLink')}<br />
               <span className="username-link">{TME_LINK_PREFIX}{editableUsername}</span>
             </p>
           )}

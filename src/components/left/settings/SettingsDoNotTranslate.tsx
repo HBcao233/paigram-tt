@@ -13,7 +13,7 @@ import { partition } from '../../../util/iteratees';
 import useEffectWithPrevDeps from '../../../hooks/useEffectWithPrevDeps';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import ItemPicker, { type ItemPickerOption } from '../../common/pickers/ItemPicker';
 
@@ -59,7 +59,7 @@ const SettingsDoNotTranslate: FC<OwnProps & StateProps> = ({
 }) => {
   const { setSettingOption } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const language = lang.code || 'en';
   const [displayedOptions, setDisplayedOptions] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>('');

@@ -11,7 +11,7 @@ import { formatPhoneNumberWithCode } from '../../../util/phoneNumber';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import FullNameTitle from '../../common/FullNameTitle';
@@ -43,7 +43,7 @@ const SettingsPrivacyBlockedUsers: FC<OwnProps & StateProps> = ({
 }) => {
   const { unblockUser } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isBlockUserModalOpen, openBlockUserModal, closeBlockUserModal] = useFlag();
   const handleUnblockClick = useCallback((userId: string) => {
     unblockUser({ userId });

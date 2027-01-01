@@ -11,7 +11,7 @@ import { IS_TOUCH_ENV } from '../../../../util/windowEnvironment';
 
 import useAppLayout from '../../../../hooks/useAppLayout';
 import useHistoryBack from '../../../../hooks/useHistoryBack';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import AnimatedIconFromSticker from '../../../common/AnimatedIconFromSticker';
 import InputText from '../../../ui/InputText';
@@ -60,7 +60,7 @@ const SettingsTwoFaEmailCode: FC<OwnProps & StateProps> = ({
     }
   }, [focusDelayTimeoutMs]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -88,7 +88,7 @@ const SettingsTwoFaEmailCode: FC<OwnProps & StateProps> = ({
         <AnimatedIconFromSticker sticker={animatedEmoji} size={ICON_SIZE} className="settings-content-icon" />
         {recoveryEmail && (
           <p className="settings-item-description mb-3" dir="auto">
-            {lang('TwoStepAuth.ConfirmEmailDescription', recoveryEmail)}
+            {lang('TwoStepAuthConfirmEmailDescription', { recoveryEmail })}
           </p>
         )}
       </div>

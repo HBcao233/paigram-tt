@@ -15,7 +15,7 @@ import { IS_TRANSLATION_SUPPORTED } from '../../../util/windowEnvironment';
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import ItemPicker, { type ItemPickerOption } from '../../common/pickers/ItemPicker';
 import Checkbox from '../../ui/Checkbox';
@@ -55,7 +55,7 @@ const SettingsLanguage: FC<OwnProps & StateProps> = ({
 
   const canTranslateChatsEnabled = isCurrentUserPremium && canTranslateChats;
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useEffect(() => {
     if (!languages?.length) {
@@ -120,7 +120,7 @@ const SettingsLanguage: FC<OwnProps & StateProps> = ({
       return originalNames.of(doNotTranslate[0])!;
     }
 
-    return lang('Languages', doNotTranslate.length);
+    return lang('Languages', { count: doNotTranslate.length }, { pluralValue: doNotTranslate.length });
   }, [doNotTranslate, lang, language]);
 
   const handleDoNotSelectOpen = useLastCallback(() => {
@@ -159,13 +159,13 @@ const SettingsLanguage: FC<OwnProps & StateProps> = ({
             </ListItem>
           )}
           <p className="settings-item-description mb-0 mt-1">
-            {lang('lng_translate_settings_about')}
+            {lang('TranslateSettingsAbout')}
           </p>
         </div>
       )}
       <div className="settings-item settings-item-picker">
         <h4 className="settings-item-header">
-          {lang('Localization.InterfaceLanguage')}
+          {lang('LocalizationInterfaceLanguage')}
         </h4>
         {options ? (
           <ItemPicker

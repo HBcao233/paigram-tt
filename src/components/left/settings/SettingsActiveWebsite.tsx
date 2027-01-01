@@ -7,7 +7,7 @@ import type { ApiUser, ApiWebSession } from '../../../api/types';
 import buildClassName from '../../../util/buildClassName';
 
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import FullNameTitle from '../../common/FullNameTitle';
@@ -35,7 +35,7 @@ const SettingsActiveWebsite: FC<OwnProps & StateProps> = ({
   onClose,
 }) => {
   const { terminateWebAuthorization } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const renderingSession = useCurrentOrPrev(session, true);
   const renderingBot = useCurrentOrPrev(bot, true);
@@ -61,7 +61,7 @@ const SettingsActiveWebsite: FC<OwnProps & StateProps> = ({
           onClick={handleTerminateSessionClick}
           className={buildClassName('modal-action-button', styles.headerButton)}
         >
-          {lang('AuthSessions.LogOut')}
+          {lang('AuthSessionsLogOut')}
         </Button>
       </div>
     );
@@ -85,18 +85,18 @@ const SettingsActiveWebsite: FC<OwnProps & StateProps> = ({
       </div>
 
       <dl className={styles.box}>
-        <dt>{lang('AuthSessions.View.Browser')}</dt>
+        <dt>{lang('AuthSessionsViewBrowser')}</dt>
         <dd>
           {renderingSession?.browser}
         </dd>
 
-        <dt>{lang('SessionPreview.Ip')}</dt>
+        <dt>{lang('SessionPreviewIp')}</dt>
         <dd>{renderingSession?.ip}</dd>
 
-        <dt>{lang('SessionPreview.Location')}</dt>
+        <dt>{lang('SessionPreviewLocation')}</dt>
         <dd>{renderingSession?.region}</dd>
       </dl>
-      <p className={styles.note}>{lang('AuthSessions.View.LocationInfo')}</p>
+      <p className={styles.note}>{lang('AuthSessionsViewLocationInfo')}</p>
     </Modal>
   );
 };

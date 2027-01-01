@@ -1,7 +1,7 @@
 import React, { memo } from '../../../lib/teact/teact';
 import { getActions } from '../../../global';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 
@@ -12,7 +12,7 @@ type OwnProps = {
 };
 
 function PrivacyLockedOption({ label }: OwnProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   const { showNotification } = getActions();
 
   return (

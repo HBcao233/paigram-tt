@@ -12,7 +12,7 @@ import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import { animateSnap } from '../../main/visualEffects/SnapEffectContainer';
@@ -41,7 +41,7 @@ const SettingsExperimental: FC<OwnProps & StateProps> = ({
   const snapButtonRef = useRef<HTMLDivElement>(null);
   const [isSnapButtonAnimating, setIsSnapButtonAnimating] = useState(false);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [isAutoUpdateEnabled, setIsAutoUpdateEnabled] = useState(false);
   useEffect(() => {
@@ -94,7 +94,7 @@ const SettingsExperimental: FC<OwnProps & StateProps> = ({
           nonInteractive
           noLoop={false}
         />
-        <p className="settings-item-description pt-3" dir="auto">{lang('lng_settings_experimental_about')}</p>
+        <p className="settings-item-description pt-3" dir="auto">{lang('SettingsExperimentalAbout')}</p>
       </div>
       <div className="settings-item">
         <ListItem

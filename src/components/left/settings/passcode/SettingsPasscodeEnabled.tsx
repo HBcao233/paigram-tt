@@ -6,7 +6,7 @@ import { SettingsScreens } from '../../../../types';
 import { LOCAL_TGS_URLS } from '../../../common/helpers/animatedAssets';
 
 import useHistoryBack from '../../../../hooks/useHistoryBack';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../../common/AnimatedIconWithPreview';
 import ListItem from '../../../ui/ListItem';
@@ -22,7 +22,7 @@ type OwnProps = {
 const SettingsPasscodeEnabled: FC<OwnProps> = ({
   isActive, onReset, onScreenSelect,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({ isActive, onBack: onReset });
 
@@ -47,14 +47,14 @@ const SettingsPasscodeEnabled: FC<OwnProps> = ({
           // eslint-disable-next-line react/jsx-no-bind
           onClick={() => onScreenSelect(SettingsScreens.PasscodeChangePasscodeCurrent)}
         >
-          {lang('Passcode.Change')}
+          {lang('PasscodeChange')}
         </ListItem>
         <ListItem
           icon="password-off"
           // eslint-disable-next-line react/jsx-no-bind
           onClick={() => onScreenSelect(SettingsScreens.PasscodeTurnOff)}
         >
-          {lang('Passcode.TurnOff')}
+          {lang('PasscodeTurnOff')}
         </ListItem>
       </div>
     </div>

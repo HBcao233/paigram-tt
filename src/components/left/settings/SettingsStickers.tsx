@@ -20,7 +20,7 @@ import renderText from '../../common/helpers/renderText';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import { useIntersectionObserver } from '../../../hooks/useIntersectionObserver';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import ReactionStaticEmoji from '../../common/reactions/ReactionStaticEmoji';
 import StickerSetCard from '../../common/StickerSetCard';
@@ -64,7 +64,7 @@ const SettingsStickers: FC<OwnProps & StateProps> = ({
     setSettingOption,
     openStickerSet,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const stickerSettingsRef = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ const SettingsStickers: FC<OwnProps & StateProps> = ({
           onClick={() => onScreenSelect(SettingsScreens.CustomEmoji)}
           icon="smile"
         >
-          {lang('StickersList.EmojiItem')}
+          {lang('StickersListEmojiItem')}
           {customEmojiSetIds && <span className="settings-item__current-value">{customEmojiSetIds.length}</span>}
         </ListItem>
         {defaultReaction && (
@@ -129,15 +129,15 @@ const SettingsStickers: FC<OwnProps & StateProps> = ({
       </div>
       <div className="settings-item">
         <h4 className="settings-item-header" dir={lang.isRtl ? 'rtl' : undefined}>
-          {lang('InstalledStickers.DynamicPackOrder')}
+          {lang('InstalledStickersDynamicPackOrder')}
         </h4>
         <Checkbox
-          label={lang('InstalledStickers.DynamicPackOrder')}
+          label={lang('InstalledStickersDynamicPackOrder')}
           checked={shouldUpdateStickerSetOrder}
           onCheck={handleSuggestStickerSetOrderChange}
         />
         <p className="settings-item-description mt-3" dir="auto">
-          {lang('InstalledStickers.DynamicPackOrderInfo')}
+          {lang('InstalledStickersDynamicPackOrderInfo')}
         </p>
       </div>
       {stickerSets && (

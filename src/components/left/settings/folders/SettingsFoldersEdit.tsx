@@ -21,7 +21,7 @@ import { LOCAL_TGS_URLS } from '../../../common/helpers/animatedAssets';
 
 import { selectChatFilters } from '../../../../hooks/reducers/useFoldersReducer';
 import useHistoryBack from '../../../../hooks/useHistoryBack';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../../common/AnimatedIconWithPreview';
 import GroupChatInfo from '../../../common/GroupChatInfo';
@@ -61,7 +61,7 @@ const SUBMIT_TIMEOUT = 500;
 const INITIAL_CHATS_LIMIT = 5;
 
 export const ERROR_NO_TITLE = 'Please provide a title for this folder.';
-export const ERROR_NO_CHATS = 'ChatList.Filter.Error.Empty';
+export const ERROR_NO_CHATS = 'ChatListFilterErrorEmpty';
 
 const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
   state,
@@ -144,7 +144,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
     loadedActiveChatIds, loadedArchivedChatIds,
   ]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -176,7 +176,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
 
     // Ignoring global updates is a known drawback here
     if (!selectCanShareFolder(getGlobal(), state.folderId!)) {
-      showNotification({ message: lang('ChatList.Filter.InviteLink.IncludeExcludeError') });
+      showNotification({ message: lang('ChatListFilterInviteLinkIncludeExcludeError') });
       return;
     }
 
@@ -272,7 +272,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
             onClick={clickHandler}
             icon="down"
           >
-            {lang('FilterShowMoreChats', leftChatsCount, 'i')}
+            {lang('ShowMoreChats', { count: leftChatsCount }, { pluralValue: leftChatsCount })}
           </ListItem>
         )}
       </>
@@ -309,7 +309,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
           <div className="settings-item">
             {state.error && state.error === ERROR_NO_CHATS && (
               <p className="settings-item-description color-danger mb-2" dir={lang.isRtl ? 'rtl' : undefined}>
-                {lang(state.error)}
+                {lang('ChatListFilterErrorEmpty')}
               </p>
             )}
 
@@ -347,7 +347,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
 
         <div className="settings-item pt-3">
           <h4 className="settings-item-header mb-3" dir={lang.isRtl ? 'rtl' : undefined}>
-            {lang('FolderLinkScreen.Title')}
+            {lang('FolderLinkScreenTitle')}
           </h4>
 
           <ListItem
@@ -356,7 +356,7 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
             narrow
             onClick={handleCreateInviteClick}
           >
-            {lang('ChatListFilter.CreateLinkNew')}
+            {lang('ChatListFilterCreateLinkNew')}
           </ListItem>
 
           {invites?.map((invite) => (
@@ -370,7 +370,11 @@ const SettingsFoldersEdit: FC<OwnProps & StateProps> = ({
             >
               <span className="title" dir="auto">{invite.title || invite.url}</span>
               <span className="subtitle">
-                {lang('ChatListFilter.LinkLabelChatCount', invite.peerIds.length, 'i')}
+                {lang(
+                  'ChatListFilterLinkLabelChatCount',
+                  { count: invite.peerIds.length },
+                  { pluralValue: invite.peerIds.length },
+                )}
               </span>
             </ListItem>
           ))}

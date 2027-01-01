@@ -11,7 +11,7 @@ import { formatPastTimeShort } from '../../../util/dates/dateFormat';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import FullNameTitle from '../../common/FullNameTitle';
@@ -42,7 +42,7 @@ const SettingsActiveWebsites: FC<OwnProps & StateProps> = ({
     terminateAllWebAuthorizations,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isConfirmTerminateAllDialogOpen, openConfirmTerminateAllDialog, closeConfirmTerminateAllDialog] = useFlag();
   const [openedWebsiteHash, setOpenedWebsiteHash] = useState<string | undefined>();
   const [isModalOpen, openModal, closeModal] = useFlag();
@@ -135,7 +135,7 @@ const SettingsActiveWebsites: FC<OwnProps & StateProps> = ({
           narrow
           onClick={openConfirmTerminateAllDialog}
         >
-          {lang('AuthSessions.LogOutApplications')}
+          {lang('AuthSessionsLogOutApplications')}
         </ListItem>
         <p className={buildClassName('settings-item-description', styles.clearHelp)}>
           {lang('ClearOtherWebSessionsHelp')}
@@ -145,7 +145,7 @@ const SettingsActiveWebsites: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isConfirmTerminateAllDialogOpen}
         onClose={closeConfirmTerminateAllDialog}
-        title={lang('AuthSessions.LogOutApplications')}
+        title={lang('AuthSessionsLogOutApplications')}
         text={lang('AreYouSureWebSessions')}
         confirmHandler={handleTerminateAllAuth}
         confirmIsDestructive

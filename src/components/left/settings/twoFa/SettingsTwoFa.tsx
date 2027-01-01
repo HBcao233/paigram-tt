@@ -7,7 +7,6 @@ import type { TwoFaDispatch, TwoFaState } from '../../../../hooks/reducers/useTw
 import { SettingsScreens } from '../../../../types';
 
 import useLang from '../../../../hooks/useLang';
-import useOldLang from '../../../../hooks/useOldLang';
 
 import SettingsTwoFaPassword from '../SettingsPasswordForm';
 import SettingsTwoFaCongratulations from './SettingsTwoFaCongratulations';
@@ -51,7 +50,6 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
   } = getActions();
 
   const lang = useLang();
-  const oldLang = useOldLang();
 
   useEffect(() => {
     if (waitingEmailCodeLength) {
@@ -177,8 +175,8 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
     case SettingsScreens.TwoFaNewPassword:
       return (
         <SettingsTwoFaPassword
-          placeholder={oldLang('PleaseEnterPassword')}
-          submitLabel={oldLang('Continue')}
+          placeholder={lang('PleaseEnterPassword')}
+          submitLabel={lang('Continue')}
           onSubmit={handleNewPassword}
           isActive={isActive || [
             SettingsScreens.TwoFaNewPasswordConfirm,
@@ -195,8 +193,8 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
       return (
         <SettingsTwoFaPassword
           expectedPassword={state.password}
-          placeholder={oldLang('PleaseReEnterPassword')}
-          submitLabel={oldLang('Continue')}
+          placeholder={lang('PleaseReEnterPassword')}
+          submitLabel={lang('Continue')}
           onSubmit={handleNewPasswordConfirm}
           isActive={isActive || [
             SettingsScreens.TwoFaNewPasswordHint,
@@ -212,7 +210,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
       return (
         <SettingsTwoFaSkippableForm
           icon="hint"
-          placeholder={oldLang('PasswordHintPlaceholder')}
+          placeholder={lang('PasswordHintPlaceholder')}
           onSubmit={handleNewPasswordHint}
           isActive={isActive || [
             SettingsScreens.TwoFaNewPasswordEmail,
@@ -231,7 +229,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
           isLoading={isLoading}
           error={errorKey && lang.withRegular(errorKey)}
           clearError={clearTwoFaError}
-          placeholder={oldLang('RecoveryEmailTitle')}
+          placeholder={lang('RecoveryEmailTitle')}
           shouldConfirm
           onSubmit={handleNewPasswordEmail}
           isActive={isActive || [
@@ -303,7 +301,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
     case SettingsScreens.TwoFaChangePasswordNew:
       return (
         <SettingsTwoFaPassword
-          placeholder={oldLang('PleaseEnterNewFirstPassword')}
+          placeholder={lang('PleaseEnterNewFirstPassword')}
           onSubmit={handleChangePasswordNew}
           isActive={isActive || [
             SettingsScreens.TwoFaChangePasswordConfirm,
@@ -318,7 +316,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
       return (
         <SettingsTwoFaPassword
           expectedPassword={state.password}
-          placeholder={oldLang('PleaseReEnterPassword')}
+          placeholder={lang('PleaseReEnterPassword')}
           onSubmit={handleChangePasswordConfirm}
           isActive={isActive || [
             SettingsScreens.TwoFaChangePasswordHint,
@@ -335,7 +333,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
           error={errorKey && lang.withRegular(errorKey)}
           clearError={clearTwoFaError}
           icon="hint"
-          placeholder={oldLang('PasswordHintPlaceholder')}
+          placeholder={lang('PasswordHintPlaceholder')}
           onSubmit={handleChangePasswordHint}
           isActive={isActive || shownScreen === SettingsScreens.TwoFaCongratulations}
           onReset={onReset}
@@ -377,7 +375,7 @@ const SettingsTwoFa: FC<OwnProps & StateProps> = ({
         <SettingsTwoFaSkippableForm
           icon="email"
           type="email"
-          placeholder={oldLang('RecoveryEmailTitle')}
+          placeholder={lang('RecoveryEmailTitle')}
           onSubmit={handleRecoveryEmail}
           isActive={isActive || [
             SettingsScreens.TwoFaRecoveryEmailCode,

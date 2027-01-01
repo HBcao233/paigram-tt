@@ -21,7 +21,6 @@ import useEffectWithPrevDeps from '../../../../hooks/useEffectWithPrevDeps';
 import useHistoryBack from '../../../../hooks/useHistoryBack';
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 
 import AnimatedIcon from '../../../common/AnimatedIcon';
 import Icon from '../../../common/icons/Icon';
@@ -57,7 +56,6 @@ const SettingsShareChatlist: FC<OwnProps & StateProps> = ({
   } = getActions();
 
   const lang = useLang();
-  const oldLang = useOldLang();
 
   const [isTouched, setIsTouched] = useState(false);
 
@@ -116,19 +114,19 @@ const SettingsShareChatlist: FC<OwnProps & StateProps> = ({
     const chat = selectChat(global, id);
     if (user && isUserBot(user)) {
       showNotification({
-        message: oldLang('FolderLinkScreen.AlertTextUnavailableBot'),
+        message: lang('FolderLinkScreenAlertTextUnavailableBot'),
       });
     } else if (user) {
       showNotification({
-        message: oldLang('FolderLinkScreen.AlertTextUnavailableUser'),
+        message: lang('FolderLinkScreenAlertTextUnavailableUser'),
       });
     } else if (chat && isChatChannel(chat)) {
       showNotification({
-        message: oldLang('FolderLinkScreen.AlertTextUnavailablePublicChannel'),
+        message: lang('FolderLinkScreenAlertTextUnavailablePublicChannel'),
       });
     } else {
       showNotification({
-        message: oldLang('FolderLinkScreen.AlertTextUnavailablePublicGroup'),
+        message: lang('FolderLinkScreenAlertTextUnavailablePublicGroup'),
       });
     }
   });
@@ -174,7 +172,7 @@ const SettingsShareChatlist: FC<OwnProps & StateProps> = ({
 
       <LinkField
         className="settings-item"
-        link={!url ? oldLang('Loading') : url}
+        link={!url ? lang('Loading') : url}
         withShare
         onRevoke={handleRevoke}
         isDisabled={!chatsCount || isTouched}

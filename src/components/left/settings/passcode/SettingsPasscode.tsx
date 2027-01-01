@@ -7,7 +7,7 @@ import { SettingsScreens } from '../../../../types';
 
 import { decryptSession } from '../../../../util/passcode';
 
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import SettingsPasscodeForm from '../SettingsPasswordForm';
 import SettingsPasscodeCongratulations from './SettingsPasscodeCongratulations';
@@ -44,7 +44,7 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
     clearPasscodeError,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleStartWizard = useCallback(() => {
     onSetPasscode('');
@@ -68,7 +68,7 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
       onScreenSelect(SettingsScreens.PasscodeChangePasscodeNew);
     }, () => {
       setPasscodeError({
-        error: lang('PasscodeController.Error.Current'),
+        error: lang('PasscodeControllerErrorCurrent'),
       });
     });
   }, [lang, onScreenSelect, onSetPasscode, setPasscodeError]);
@@ -84,7 +84,7 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
       onScreenSelect(SettingsScreens.Privacy);
     }, () => {
       setPasscodeError({
-        error: lang('PasscodeController.Error.Current'),
+        error: lang('PasscodeControllerErrorCurrent'),
       });
     });
   }, [clearPasscode, lang, onScreenSelect, setPasscodeError]);
@@ -163,7 +163,7 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
           shouldDisablePasswordManager
           error={error}
           clearError={clearPasscodeError}
-          placeholder={lang('PasscodeController.Current.Placeholder')}
+          placeholder={lang('PasscodeControllerCurrentPlaceholder')}
           onSubmit={handleChangePasswordCurrent}
           isActive={isActive || [
             SettingsScreens.PasscodeChangePasscodeNew,
@@ -193,7 +193,7 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
         <SettingsPasscodeForm
           shouldDisablePasswordManager
           expectedPassword={passcode}
-          placeholder={lang('PasscodeController.ReEnterPasscode.Placeholder')}
+          placeholder={lang('PasscodeControllerReEnterPasscodePlaceholder')}
           isLoading={isLoading}
           onSubmit={handleNewPasswordConfirm}
           isActive={isActive || [
@@ -207,9 +207,9 @@ const SettingsPasscode: FC<OwnProps & StateProps> = ({
       return (
         <SettingsPasscodeForm
           shouldDisablePasswordManager
-          error={error ? lang(error) : undefined}
+          error={error}
           clearError={clearPasscodeError}
-          placeholder={lang('PasscodeController.Current.Placeholder')}
+          placeholder={lang('PasscodeControllerCurrentPlaceholder')}
           onSubmit={handleTurnOff}
           isActive={isActive}
           onReset={onReset}

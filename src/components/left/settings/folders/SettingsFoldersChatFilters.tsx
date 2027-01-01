@@ -16,7 +16,7 @@ import { selectChatFilters } from '../../../../hooks/reducers/useFoldersReducer'
 import { useFolderManagerForOrderedIds } from '../../../../hooks/useFolderManager';
 import useHistoryBack from '../../../../hooks/useHistoryBack';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import Icon from '../../../common/icons/Icon';
 import PeerPicker from '../../../common/pickers/PeerPicker';
@@ -45,7 +45,7 @@ const SettingsFoldersChatFilters: FC<OwnProps & StateProps> = ({
   onSaveFilter,
   maxChats,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { openLimitReachedModal } = getActions();
 

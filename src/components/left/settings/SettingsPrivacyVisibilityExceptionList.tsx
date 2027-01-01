@@ -21,7 +21,6 @@ import { getPrivacyKey } from './helpers/privacy';
 import { useFolderManagerForOrderedIds } from '../../../hooks/useFolderManager';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 import PeerPicker from '../../common/pickers/PeerPicker';
@@ -57,7 +56,6 @@ const SettingsPrivacyVisibilityExceptionList: FC<OwnProps & StateProps> = ({
 }) => {
   const { setPrivacySettings } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const customPeerBots : UniqueCustomPeer = useMemo(() => {
@@ -184,7 +182,7 @@ const SettingsPrivacyVisibilityExceptionList: FC<OwnProps & StateProps> = ({
         selectedIds={newSelectedContactIds}
         selectedCategories={newSelectedCategoryTypes}
         filterValue={searchQuery}
-        filterPlaceholder={isAllowList ? oldLang('AlwaysAllowPlaceholder') : oldLang('NeverAllowPlaceholder')}
+        filterPlaceholder={isAllowList ? lang('AlwaysAllowPlaceholder') : lang('NeverAllowPlaceholder')}
         categoryPlaceholderKey="PrivacyUserTypes"
         searchInputId="new-group-picker-search"
         isSearchable
@@ -200,7 +198,7 @@ const SettingsPrivacyVisibilityExceptionList: FC<OwnProps & StateProps> = ({
       <FloatingActionButton
         isShown={isSubmitShown}
         onClick={handleSubmit}
-        ariaLabel={isAllowList ? oldLang('AlwaysAllow') : oldLang('NeverAllow')}
+        ariaLabel={isAllowList ? lang('AlwaysAllow') : lang('NeverAllow')}
       >
         <Icon name="check" />
       </FloatingActionButton>

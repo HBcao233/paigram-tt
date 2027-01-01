@@ -5,7 +5,7 @@ import { selectIsCurrentUserPremium, selectNewNoncontactPeersRequirePremium } fr
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import RadioGroup from '../../ui/RadioGroup';
 import PremiumStatusItem from './PremiumStatusItem';
@@ -30,7 +30,7 @@ function PrivacyMessages({
   onReset,
 }: OwnProps & StateProps) {
   const { updateGlobalPrivacySettings } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const canChange = isCurrentUserPremium || canLimitNewMessagesWithoutPremium;
 
@@ -71,7 +71,7 @@ function PrivacyMessages({
           selected={shouldNewNonContactPeersRequirePremium ? 'contacts_and_premium' : 'everybody'}
         />
         <p className="settings-item-description-larger" dir={lang.isRtl ? 'rtl' : undefined}>
-          {lang('Privacy.Messages.SectionFooter')}
+          {lang('PrivacyDescriptionMessagesContactsAndPremium')}
         </p>
       </div>
       {!canChange && <PremiumStatusItem premiumSection="message_privacy" />}

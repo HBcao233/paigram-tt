@@ -1498,6 +1498,63 @@ export interface LangPair {
   'Gift2TransactionSent': undefined;
   'Gift2ConvertedTitle': undefined;
   'Story': undefined;
+  'Emoji': undefined;
+  'Calls': undefined;
+  'DoNotTranslate': undefined;
+  'ShowTranslateButton': undefined;
+  'ShowTranslateChatButton': undefined;
+  'TranslateSettingsAbout': undefined;
+  'LocalizationInterfaceLanguage': undefined;
+  'OptionPremiumRequiredMessage': undefined;
+  'MessagesPrivacyPremiumAbout': undefined;
+  'PrivacyLastSeenPremium': undefined;
+  'PrivacyLastSeenPremiumForPremium': undefined;
+  'PrivacyLastSeenPremiumInfo': undefined;
+  'PrivacyLastSeenPremiumInfoForPremium': undefined;
+  'PrivacyMessagesContactsAndPremium': undefined;
+  'PrivacyMessagesTitle': undefined;
+  'PrivacyDescriptionMessagesContactsAndPremium': undefined;
+  'PrivacyBio': undefined;
+  'PrivacyBioTitle': undefined;
+  'PrivacyBirthday': undefined;
+  'PrivacyBirthdayTitle': undefined;
+  'PrivacyVoiceMessages': undefined;
+  'PrivacyMessages': undefined;
+  'PrivacyVoiceMessagesTitle': undefined;
+  'PrivacyVoiceMessagesInfo': undefined;
+  'PrivacyPhoneInfo': undefined;
+  'PrivacyPhoneInfo3': undefined;
+  'PrivacyPhoneTitle2': undefined;
+  'PrivacyPremium': undefined;
+  'PrivacyPremiumText': undefined;
+  'ContactsAndPremium': undefined;
+  'HideReadTime': undefined;
+  'HideReadTimeInfo': undefined;
+  'PrivacyProfilePhotoPublicPhotoSuccess': undefined;
+  'PrivacyProfilePhotoUpdatePublicPhoto': undefined;
+  'PrivacyProfilePhotoSetPublicPhoto': undefined;
+  'PrivacyProfilePhotoRemovePublicVideo': undefined;
+  'PrivacyProfilePhotoRemovePublicPhoto': undefined;
+  'PrivacyResetPhotoConfirm': undefined;
+  'PrivacyProfilePhotoPublicPhotoInfo': undefined;
+  'DebugMenuEnableLogs': undefined;
+  'StickersListEmojiItem': undefined;
+  'InstalledStickersDynamicPackOrder': undefined;
+  'InstalledStickersDynamicPackOrderInfo': undefined;
+  'ChooseStickerMyStickerSets': undefined;
+  'StickersBotInfo': undefined;
+  'EmojiBotInfo': undefined;
+  'SuggestAnimatedEmoji': undefined;
+  'ChatListFilterInviteLinkIncludeExcludeError': undefined;
+  'ChatListFilterCreateLinkNew': undefined;
+  'FolderLinkScreenTitle': undefined;
+  'FolderLinkScreenAlertTextUnavailableBot': undefined;
+  'FolderLinkScreenAlertTextUnavailableUser': undefined;
+  'FolderLinkScreenAlertTextUnavailablePublicChannel': undefined;
+  'FolderLinkScreenAlertTextUnavailablePublicGroup': undefined;
+  'SettingsWindowSystem': undefined;
+  'SettingsTitleChatName': undefined;
+  'RecoveryEmailSubtitle': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2424,6 +2481,12 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'LimitReachedPinSavedDialogsPremium': {
     'limit': V;
   };
+  'UsernamePurchaseAvailable': {
+    'link': V;
+  };
+  'TwoStepAuthConfirmEmailDescription': {
+    'recoveryEmail': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -2713,6 +2776,12 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'FolderLinkHeaderChatsQuit': {
+    'count': V;
+  };
+  'Languages': {
+    'count': V;
+  };
+  'ChatListFilterLinkLabelChatCount': {
     'count': V;
   };
 }

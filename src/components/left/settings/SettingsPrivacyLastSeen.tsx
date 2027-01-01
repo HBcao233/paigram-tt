@@ -7,7 +7,7 @@ import { selectIsCurrentUserPremium, selectShouldHideReadMarks } from '../../../
 import renderText from '../../common/helpers/renderText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import StarIcon from '../../common/icons/StarIcon';
 import Checkbox from '../../ui/Checkbox';
@@ -26,7 +26,7 @@ const SettingsPrivacyLastSeen = ({
   isCurrentUserPremium, shouldHideReadMarks, visibility,
 }: OwnProps & StateProps) => {
   const { updateGlobalPrivacySettings, openPremiumModal } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const canShowHideReadTime = visibility === 'nobody' || visibility === 'contacts';
 
   const handleChangeShouldHideReadMarks = useLastCallback(
