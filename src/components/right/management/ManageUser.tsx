@@ -22,7 +22,7 @@ import {
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';
@@ -74,7 +74,7 @@ const ManageUser: FC<OwnProps & StateProps> = ({
   const [isResetPersonalPhotoDialogOpen, openResetPersonalPhotoDialog, closeResetPersonalPhotoDialog] = useFlag();
   const [isProfileFieldsTouched, setIsProfileFieldsTouched] = useState(false);
   const [error, setError] = useState<string | undefined>();
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -198,14 +198,14 @@ const ManageUser: FC<OwnProps & StateProps> = ({
           <div className="settings-edit">
             <InputText
               id="user-first-name"
-              label={lang('UserInfo.FirstNamePlaceholder')}
+              label={lang('UserInfoFirstNamePlaceholder')}
               onChange={handleFirstNameChange}
               value={firstName}
               error={error === ERROR_FIRST_NAME_MISSING ? error : undefined}
             />
             <InputText
               id="user-last-name"
-              label={lang('UserInfo.LastNamePlaceholder')}
+              label={lang('UserInfoLastNamePlaceholder')}
               onChange={handleLastNameChange}
               value={lastName}
             />
@@ -215,8 +215,8 @@ const ManageUser: FC<OwnProps & StateProps> = ({
               checked={isNotificationsEnabled}
               label={lang('Notifications')}
               subLabel={lang(isNotificationsEnabled
-                ? 'UserInfo.NotificationsEnabled'
-                : 'UserInfo.NotificationsDisabled')}
+                ? 'UserInfoNotificationsEnabled'
+                : 'UserInfoNotificationsDisabled')}
               onChange={handleNotificationChange}
             />
           </div>
@@ -224,10 +224,10 @@ const ManageUser: FC<OwnProps & StateProps> = ({
         {canSetPersonalPhoto && (
           <div className="section">
             <ListItem icon="camera-add" ripple onClick={handleSuggestPhoto}>
-              <span className="list-item-ellipsis">{lang('UserInfo.SuggestPhoto', user.firstName)}</span>
+              <span className="list-item-ellipsis">{lang('UserInfoSuggestPhoto', { user: user.firstName })}</span>
             </ListItem>
             <ListItem icon="camera-add" ripple onClick={handleSetPersonalPhoto}>
-              <span className="list-item-ellipsis">{lang('UserInfo.SetCustomPhoto', user.firstName)}</span>
+              <span className="list-item-ellipsis">{lang('UserInfoSetCustomPhoto', { user: user.firstName })}</span>
             </ListItem>
             {personalPhoto && (
               <ListItem
@@ -243,10 +243,10 @@ const ManageUser: FC<OwnProps & StateProps> = ({
                 ripple
                 onClick={openResetPersonalPhotoDialog}
               >
-                {lang('UserInfo.ResetCustomPhoto')}
+                {lang('UserInfoResetCustomPhoto')}
               </ListItem>
             )}
-            <p className="section-help" dir="auto">{lang('UserInfo.CustomPhotoInfo', user.firstName)}</p>
+            <p className="section-help" dir="auto">{lang('UserInfoCustomPhotoInfo', { user: user.firstName })}</p>
           </div>
         )}
         <div className="section">
@@ -278,7 +278,7 @@ const ManageUser: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isResetPersonalPhotoDialogOpen}
         onClose={closeResetPersonalPhotoDialog}
-        text={lang('UserInfo.ResetToOriginalAlertText', user.firstName)}
+        text={lang('UserInfoResetToOriginalAlertText', { user: user.firstName })}
         confirmLabel={lang('Reset')}
         confirmHandler={handleResetPersonalAvatar}
         confirmIsDestructive

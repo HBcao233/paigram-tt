@@ -14,7 +14,7 @@ import { selectChat, selectChatFullInfo } from '../../../global/selectors';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -72,7 +72,7 @@ const ManageGroupAdminRights: FC<OwnProps & StateProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isDismissConfirmationDialogOpen, openDismissConfirmationDialog, closeDismissConfirmationDialog] = useFlag();
   const [customTitle, setCustomTitle] = useState('');
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -187,7 +187,7 @@ const ManageGroupAdminRights: FC<OwnProps & StateProps> = ({
       : undefined;
 
     if (promotedByUser) {
-      return lang('EditAdminPromotedBy', getUserFullName(promotedByUser));
+      return lang('EditAdminPromotedBy', { user: getUserFullName(promotedByUser) });
     }
 
     return lang('ChannelAdmin');
@@ -350,7 +350,7 @@ const ManageGroupAdminRights: FC<OwnProps & StateProps> = ({
               <Checkbox
                 name="manageTopics"
                 checked={Boolean(permissions.manageTopics)}
-                label={lang('ManageTopicsPermission')}
+                label={lang('EditAdminManageTopics')}
                 blocking
                 disabled={getControlIsDisabled('manageTopics')}
                 onChange={handlePermissionChange}
@@ -372,7 +372,7 @@ const ManageGroupAdminRights: FC<OwnProps & StateProps> = ({
 
           {isFormFullyDisabled && (
             <p className="section-info mb-4" dir="auto">
-              {lang('Channel.EditAdmin.CannotEdit')}
+              {lang('ChannelEditAdminCannotEdit')}
             </p>
           )}
 
@@ -413,7 +413,7 @@ const ManageGroupAdminRights: FC<OwnProps & StateProps> = ({
           isOpen={isDismissConfirmationDialogOpen}
           onClose={closeDismissConfirmationDialog}
           text="Are you sure you want to dismiss this admin?"
-          confirmLabel={lang('Channel.Admin.Dismiss')}
+          confirmLabel={lang('ChannelAdminDismiss')}
           confirmHandler={handleDismissAdmin}
           confirmIsDestructive
         />

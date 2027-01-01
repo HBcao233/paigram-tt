@@ -11,7 +11,7 @@ import { formatInviteLink } from '../../../util/inviteLinks';
 import { getServerTime } from '../../../util/serverTime';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import LinkField from '../../common/LinkField';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -49,7 +49,7 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
     openChat,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const {
     usage = 0, usageLimit, link, adminId,
   } = invite || {};
@@ -73,10 +73,18 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
     if (!importers) return <Spinner />;
     return (
       <div className="section">
-        <p className="section-heading">{importers.length ? lang('PeopleJoined', usage) : lang('NoOneJoined')}</p>
+        <p className="section-heading">
+          {importers.length
+            ? lang('PeopleJoined', { count: usage }, { pluralValue: usage })
+            : lang('NoOneJoined')}
+        </p>
         <p className="section-help">
           {!importers.length && (
-            usageLimit ? lang('PeopleCanJoinViaLinkCount', usageLimit - usage) : lang('NoOneJoinedYet')
+            usageLimit
+              ? lang('PeopleCanJoinViaLinkCount', {
+                count: usageLimit - usage,
+              }, { pluralValue: usageLimit - usage })
+              : lang('NoOneJoinedYet')
           )}
           {importers.map((importer) => {
             const joinTime = formatMediaDateTime(lang, importer.date * 1000, true);
@@ -140,7 +148,7 @@ const ManageInviteInfo: FC<OwnProps & StateProps> = ({
                 <p className="section-help">
                   {isExpired
                     ? lang('ExpiredLink')
-                    : lang('LinkExpiresIn', `${formatFullDate(lang, expireDate)} ${formatTime(lang, expireDate)}`)}
+                    : lang('LinkExpiresIn', { time: `${formatFullDate(lang, expireDate)} ${formatTime(lang, expireDate)}` })}
                 </p>
               )}
             </div>

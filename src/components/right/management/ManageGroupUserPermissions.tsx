@@ -13,7 +13,6 @@ import buildClassName from '../../../util/buildClassName';
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 import useManagePermissions from '../hooks/useManagePermissions';
 
 import Icon from '../../common/icons/Icon';
@@ -71,7 +70,6 @@ const ManageGroupUserPermissions: FC<OwnProps & StateProps> = ({
   } = useManagePermissions(selectedChatMember?.bannedRights || chat?.defaultBannedRights);
   const [isBanConfirmationDialogOpen, openBanConfirmationDialog, closeBanConfirmationDialog] = useFlag();
   const lang = useLang();
-  const oldLang = useOldLang();
 
   useHistoryBack({
     isActive,
@@ -141,7 +139,7 @@ const ManageGroupUserPermissions: FC<OwnProps & StateProps> = ({
             <PrivateChatInfo userId={selectedChatMember.userId} forceShowSelf />
           </ListItem>
 
-          <h3 className="section-heading mt-4" dir="auto">{oldLang('UserRestrictionsCanDo')}</h3>
+          <h3 className="section-heading mt-4" dir="auto">{lang('UserRestrictionsCanDo')}</h3>
           <PermissionCheckboxList
             chatId={chat?.id}
             isMediaDropdownOpen={isMediaDropdownOpen}
@@ -166,7 +164,7 @@ const ManageGroupUserPermissions: FC<OwnProps & StateProps> = ({
             )}
           >
             <ListItem icon="delete-user" ripple destructive onClick={openBanConfirmationDialog}>
-              {oldLang('UserRestrictionsBlock')}
+              {lang('UserRestrictionsBlock')}
             </ListItem>
           </div>
         )}
@@ -175,7 +173,7 @@ const ManageGroupUserPermissions: FC<OwnProps & StateProps> = ({
       <FloatingActionButton
         isShown={havePermissionChanged}
         onClick={handleSavePermissions}
-        ariaLabel={oldLang('Save')}
+        ariaLabel={lang('Save')}
         disabled={isLoading}
       >
         {isLoading ? (

@@ -1602,6 +1602,47 @@ export interface LangPair {
   'SendAnotherGift': undefined;
   'QuotePrivate': undefined;
   'ReplyPrivate': undefined;
+  'GroupMembersMembersHiddenOn': undefined;
+  'GroupMembersMembersHiddenOff': undefined;
+  'UserInfoResetCustomPhoto': undefined;
+  'Reset': undefined;
+  'EditAdminPostStories': undefined;
+  'EditAdminEditStories': undefined;
+  'EditAdminDeleteStories': undefined;
+  'EditAdminManageTopics': undefined;
+  'ChannelHideMembers': undefined;
+  'ChannelSignMessagesWithProfile': undefined;
+  'ChannelSignProfilesInfo': undefined;
+  'ChannelReactionsMaxCountInfo': undefined;
+  'GroupPermissionNoManageTopics': undefined;
+  'UserRestrictionsNoSendText': undefined;
+  'UserRestrictionsNoSendDocs': undefined;
+  'UserRestrictionsNoSendRound': undefined;
+  'UserRestrictionsNoSendVoice': undefined;
+  'UserRestrictionsNoSendMusic': undefined;
+  'UserRestrictionsNoSendVideos': undefined;
+  'UserRestrictionsNoSendPhotos': undefined;
+  'AllReactions': undefined;
+  'AvailableReactions': undefined;
+  'BotChangeSettings': undefined;
+  'BotEditCommands': undefined;
+  'BotEditIntro': undefined;
+  'BotManageInfo': undefined;
+  'ChannelTopics': undefined;
+  'ChatHistoryHiddenInfo2': undefined;
+  'ChatHistoryVisibleInfo': undefined;
+  'ChatSetPhotoOrVideo': undefined;
+  'DisableReactionsInfo': undefined;
+  'EnableAllReactionsInfo': undefined;
+  'EnableSomeReactionsInfo': undefined;
+  'ForumToggleDescription': undefined;
+  'JoinedViaFolder': undefined;
+  'MaximumReactionsHeader': undefined;
+  'NoReactions': undefined;
+  'OnlyAllowThisReactions': undefined;
+  'ReactionsAll': undefined;
+  'ReactionsOff': undefined;
+  'SomeReactions': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2593,6 +2634,21 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'BoostingGiveawayNotEligible': {
     'date': V;
   };
+  'UserInfoSuggestPhoto': {
+    'user': V;
+  };
+  'UserInfoSetCustomPhoto': {
+    'user': V;
+  };
+  'UserInfoCustomPhotoInfo': {
+    'user': V;
+  };
+  'UserInfoResetToOriginalAlertText': {
+    'user': V;
+  };
+  'ChannelVisibilityConfirmMakePrivateChannel': {
+    'currentUsername': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -2697,6 +2753,9 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'PeopleCanJoinViaLinkCount': {
+    'count': V;
+  };
+  'PeerInfoAllowedReactionsMaxCountValue': {
     'count': V;
   };
   'CanJoin': {

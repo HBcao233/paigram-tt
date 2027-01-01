@@ -21,7 +21,6 @@ import useFlag from '../../../hooks/useFlag';
 import useForceUpdate from '../../../hooks/useForceUpdate';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import Icon from '../../common/icons/Icon';
@@ -74,7 +73,6 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
   } = getActions();
 
   const lang = useLang();
-  const oldLang = useOldLang();
 
   const [isDeleteRevokeAllDialogOpen, openDeleteRevokeAllDialog, closeDeleteRevokeAllDialog] = useFlag();
   const [isRevokeDialogOpen, openRevokeDialog, closeRevokeDialog] = useFlag();
@@ -178,9 +176,9 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
   const copyLink = useCallback((link: string) => {
     copyTextToClipboard(link);
     showNotification({
-      message: oldLang('LinkCopied'),
+      message: lang('LinkCopied'),
     });
-  }, [oldLang, showNotification]);
+  }, [lang, showNotification]);
 
   const prepareUsageText = (invite: ApiExportedInvite) => {
     const {
@@ -188,34 +186,35 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
     } = invite;
     let text = '';
     if (!isRevoked && usageLimit && usage < usageLimit) {
-      text = oldLang('CanJoin', usageLimit - usage);
+      const count = usageLimit - usage;
+      text = lang('CanJoin', { count }, { pluralValue: count });
     } else if (usage) {
-      text = oldLang('PeopleJoined', usage);
+      text = lang('PeopleJoined', { count: usage }, { pluralValue: usage });
     } else {
-      text = oldLang('NoOneJoined');
+      text = lang('NoOneJoined');
     }
 
     if (isRevoked) {
-      text += ` ${BULLET} ${oldLang('Revoked')}`;
+      text += ` ${BULLET} ${lang('Revoked')}`;
       return text;
     }
 
     if (requested) {
-      text += ` ${BULLET} ${oldLang('JoinRequests', requested)}`;
+      text += ` ${BULLET} ${lang('JoinRequests', { count: requested }, { pluralValue: requested })}`;
     }
 
     if (usageLimit !== undefined && usage === usageLimit) {
-      text += ` ${BULLET} ${oldLang('LinkLimitReached')}`;
+      text += ` ${BULLET} ${lang('LinkLimitReached')}`;
     } else if (expireDate) {
       const diff = expireDate - getServerTime();
       text += ` ${BULLET} `;
       if (diff > 0) {
-        text += oldLang('InviteLink.ExpiresIn', formatCountdown(lang, diff));
+        text += lang('InviteLinkExpiresIn', { time: formatCountdown(lang, diff) });
       } else {
-        text += oldLang('InviteLink.Expired');
+        text += lang('InviteLinkExpired');
       }
     } else if (isPermanent) {
-      text += ` ${BULLET} ${oldLang('Permanent')}`;
+      text += ` ${BULLET} ${lang('Permanent')}`;
     }
 
     return text;
@@ -243,14 +242,14 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
   const prepareContextActions = (invite: ApiExportedInvite) => {
     const actions: MenuItemContextAction[] = [];
     actions.push({
-      title: oldLang('Copy'),
+      title: lang('Copy'),
       icon: 'copy',
       handler: () => copyLink(formatInviteLink(invite.link)),
     });
 
     if (!invite.isPermanent && !invite.isRevoked) {
       actions.push({
-        title: oldLang('Edit'),
+        title: lang('Edit'),
         icon: 'edit',
         handler: () => editInvite(invite),
       });
@@ -258,14 +257,14 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
 
     if (!invite.isRevoked) {
       actions.push({
-        title: oldLang('RevokeButton'),
+        title: lang('RevokeButton'),
         icon: 'delete',
         handler: () => askToRevoke(invite),
         destructive: true,
       });
     } else {
       actions.push({
-        title: oldLang('DeleteLink'),
+        title: lang('DeleteLink'),
         icon: 'delete',
         handler: () => askToDelete(invite),
         destructive: true,
@@ -283,7 +282,7 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
             size={STICKER_SIZE_INVITES}
             className="section-icon"
           />
-          <p className="section-help">{isChannel ? oldLang('PrimaryLinkHelpChannel') : oldLang('PrimaryLinkHelp')}</p>
+          <p className="section-help">{isChannel ? lang('PrimaryLinkHelpChannel') : lang('PrimaryLinkHelp')}</p>
         </div>
         {primaryInviteLink && (
           <div className="section">
@@ -292,13 +291,13 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
               link={primaryInviteLink}
               withShare
               onRevoke={!chat?.usernames ? handlePrimaryRevoke : undefined}
-              title={chat?.usernames ? oldLang('PublicLink') : oldLang('lng_create_permanent_link_title')}
+              title={chat?.usernames ? lang('PublicLink') : lang('CreatePermanentLinkTitle')}
             />
           </div>
         )}
         <div className="section" teactFastList>
           <ListItem icon="add" withPrimaryColor key="create" className="create-link" onClick={handleCreateNewClick}>
-            {oldLang('CreateNewLink')}
+            {lang('CreateNewLink')}
           </ListItem>
           {(!temporalInvites || !temporalInvites.length) && <NothingFound text="No links found" key="nothing" />}
           {temporalInvites?.map((invite) => (
@@ -317,18 +316,18 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
               </span>
             </ListItem>
           ))}
-          <p className="section-help hint" key="links-hint">{oldLang('ManageLinksInfoHelp')}</p>
+          <p className="section-help hint" key="links-hint">{lang('ManageLinksInfoHelp')}</p>
         </div>
         {revokedExportedInvites && Boolean(revokedExportedInvites.length) && (
           <div className="section" teactFastList>
-            <p className="section-help" key="title">{oldLang('RevokedLinks')}</p>
+            <p className="section-help" key="title">{lang('RevokedLinks')}</p>
             <ListItem
               icon="delete"
               destructive
               key="delete"
               onClick={openDeleteRevokeAllDialog}
             >
-              <span className="title">{oldLang('DeleteAllRevokedLinks')}</span>
+              <span className="title">{lang('DeleteAllRevokedLinks')}</span>
             </ListItem>
             {revokedExportedInvites?.map((invite) => (
               <ListItem
@@ -352,28 +351,28 @@ const ManageInvites: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isDeleteRevokeAllDialogOpen}
         onClose={closeDeleteRevokeAllDialog}
-        title={oldLang('DeleteAllRevokedLinks')}
-        text={oldLang('DeleteAllRevokedLinkHelp')}
+        title={lang('DeleteAllRevokedLinks')}
+        text={lang('DeleteAllRevokedLinkHelp')}
         confirmIsDestructive
-        confirmLabel={oldLang('DeleteAll')}
+        confirmLabel={lang('DeleteAll')}
         confirmHandler={handleDeleteAllRevoked}
       />
       <ConfirmDialog
         isOpen={isRevokeDialogOpen}
         onClose={closeRevokeDialog}
-        title={oldLang('RevokeLink')}
-        text={oldLang('RevokeAlert')}
+        title={lang('RevokeLink')}
+        text={lang('RevokeAlert')}
         confirmIsDestructive
-        confirmLabel={oldLang('RevokeButton')}
+        confirmLabel={lang('RevokeButton')}
         confirmHandler={handleRevoke}
       />
       <ConfirmDialog
         isOpen={isDeleteDialogOpen}
         onClose={closeDeleteDialog}
-        title={oldLang('DeleteLink')}
-        text={oldLang('DeleteLinkHelp')}
+        title={lang('DeleteLink')}
+        text={lang('DeleteLinkHelp')}
         confirmIsDestructive
-        confirmLabel={oldLang('Delete')}
+        confirmLabel={lang('Delete')}
         confirmHandler={handleDelete}
       />
     </div>

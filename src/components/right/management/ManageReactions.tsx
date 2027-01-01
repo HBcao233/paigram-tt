@@ -16,7 +16,7 @@ import { isChatChannel, isSameReaction } from '../../../global/helpers';
 import { selectChat, selectChatFullInfo } from '../../../global/selectors';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import ReactionStaticEmoji from '../../common/reactions/ReactionStaticEmoji';
@@ -53,7 +53,7 @@ const ManageReactions: FC<OwnProps & StateProps> = ({
 }) => {
   const { setChatEnabledReactions } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isTouched, setIsTouched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [localEnabledReactions, setLocalEnabledReactions] = useState<ApiChatReactions | undefined>(enabledReactions);
@@ -183,7 +183,7 @@ const ManageReactions: FC<OwnProps & StateProps> = ({
   }, []);
 
   const renderReactionsMaxCountValue = useCallback((value: number) => {
-    return lang('PeerInfo.AllowedReactions.MaxCountValue', value);
+    return lang('PeerInfoAllowedReactionsMaxCountValue', { count: value }, { pluralValue: value });
   }, [lang]);
 
   const shouldShowReactionsLimit = isChannel
@@ -206,7 +206,7 @@ const ManageReactions: FC<OwnProps & StateProps> = ({
               isCenteredLayout
             />
             <p className="section-info section-info_push">
-              {lang('ChannelReactions.MaxCount.Info')}
+              {lang('ChannelReactionsMaxCountInfo')}
             </p>
           </div>
         )}

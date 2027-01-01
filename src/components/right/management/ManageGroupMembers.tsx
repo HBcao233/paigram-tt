@@ -21,7 +21,7 @@ import useHistoryBack from '../../../hooks/useHistoryBack';
 import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import useKeyboardListNavigation from '../../../hooks/useKeyboardListNavigation';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import NothingFound from '../../common/NothingFound';
@@ -86,7 +86,7 @@ const ManageGroupMembers: FC<OwnProps & StateProps> = ({
     openChat, setUserSearchQuery, closeManagement,
     toggleParticipantsHidden, setNewChatMembersDialogState, toggleManagement,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const inputRef = useRef<HTMLInputElement>(null);
   // eslint-disable-next-line no-null/no-null
@@ -184,7 +184,7 @@ const ManageGroupMembers: FC<OwnProps & StateProps> = ({
 
   function getMemberContextAction(memberId: string): MenuItemContextAction[] | undefined {
     return memberId === currentUserId || !canDeleteMembers ? undefined : [{
-      title: lang('lng_context_remove_from_group'),
+      title: lang('ContextRemoveFromGroup'),
       icon: 'stop',
       handler: () => {
         setDeletingUserId(memberId);
@@ -216,7 +216,7 @@ const ManageGroupMembers: FC<OwnProps & StateProps> = ({
               <Switcher label={lang('ChannelHideMembers')} checked={areParticipantsHidden} />
             </ListItem>
             <p className="section-info">
-              {lang(areParticipantsHidden ? 'GroupMembers.MembersHiddenOn' : 'GroupMembers.MembersHiddenOff')}
+              {lang(areParticipantsHidden ? 'GroupMembersMembersHiddenOn' : 'GroupMembersMembersHiddenOff')}
             </p>
           </div>
         )}
@@ -258,7 +258,7 @@ const ManageGroupMembers: FC<OwnProps & StateProps> = ({
         <FloatingActionButton
           isShown
           onClick={handleNewMemberDialogOpen}
-          ariaLabel={lang('lng_channel_add_users')}
+          ariaLabel={lang('ChannelAddUsers')}
         >
           <Icon name="add-user-filled" />
         </FloatingActionButton>

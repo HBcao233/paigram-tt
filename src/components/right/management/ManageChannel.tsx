@@ -18,7 +18,7 @@ import { formatInteger } from '../../../util/textFormat';
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import AvatarEditable from '../../ui/AvatarEditable';
@@ -86,7 +86,7 @@ const ManageChannel: FC<OwnProps & StateProps> = ({
   const [error, setError] = useState<string | undefined>();
   const imageHash = chat && getChatAvatarHash(chat);
   const currentAvatarBlobUrl = useMedia(imageHash, false, ApiMediaFormat.BlobUrl);
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -261,7 +261,7 @@ const ManageChannel: FC<OwnProps & StateProps> = ({
               multiline
               disabled={!exportedInvites}
             >
-              <span className="title">{lang('GroupInfo.InviteLinks')}</span>
+              <span className="title">{lang('GroupInfoInviteLinks')}</span>
               <span className="subtitle">
                 {exportedInvites ? formatInteger(exportedInvites.length) : lang('Loading')}
               </span>

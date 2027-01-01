@@ -10,7 +10,7 @@ import type { ApiChat, ApiChatMember } from '../../../api/types';
 import { filterPeersByQuery } from '../../../global/helpers/peers';
 import { selectChatFullInfo } from '../../../global/selectors';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import ChatOrUserPicker from '../../common/pickers/ChatOrUserPicker';
 
@@ -37,7 +37,7 @@ const RemoveGroupUserModal: FC<OwnProps & StateProps> = ({
     deleteChatMember,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [search, setSearch] = useState('');
 
   const usersId = useMemo(() => {

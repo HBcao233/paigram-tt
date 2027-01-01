@@ -26,7 +26,7 @@ import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import AvatarEditable from '../../ui/AvatarEditable';
@@ -131,7 +131,7 @@ const ManageGroup: FC<OwnProps & StateProps> = ({
   const imageHash = getChatAvatarHash(chat);
   const currentAvatarBlobUrl = useMedia(imageHash, false, ApiMediaFormat.BlobUrl);
   const isPublicGroup = useMemo(() => isChatPublic(chat), [chat]);
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const isPreHistoryHiddenCheckboxRef = useRef<HTMLDivElement>(null);
 
@@ -402,7 +402,7 @@ const ManageGroup: FC<OwnProps & StateProps> = ({
               multiline
               disabled={!exportedInvites}
             >
-              <span className="title">{lang('GroupInfo.InviteLinks')}</span>
+              <span className="title">{lang('GroupInfoInviteLinks')}</span>
               <span className="subtitle">
                 {exportedInvites ? formatInteger(exportedInvites.length) : lang('Loading')}
               </span>
@@ -479,7 +479,7 @@ const ManageGroup: FC<OwnProps & StateProps> = ({
         textParts={renderText(
           isBasicGroup || !chat.isCreator
             ? lang('AreYouSureDeleteAndExit')
-            : lang('AreYouSureDeleteThisChatWithGroup', chat.title),
+            : lang('AreYouSureDeleteThisChatWithGroup', { chat: chat.title }),
           ['br', 'simple_markdown'],
         )}
         confirmLabel={isBasicGroup || !chat.isCreator ? lang('DeleteMega') : lang('DeleteGroupForAll')}

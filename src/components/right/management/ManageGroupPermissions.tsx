@@ -5,13 +5,14 @@ import React, {
 import { getActions, withGlobal } from '../../../global';
 
 import type { ApiChat, ApiChatBannedRights, ApiChatMember } from '../../../api/types';
+import type { RegularLangKey } from '../../../types/language';
 import { ManagementScreens } from '../../../types';
 
 import { selectChat, selectChatFullInfo } from '../../../global/selectors';
 import buildClassName from '../../../util/buildClassName';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useManagePermissions from '../hooks/useManagePermissions';
 
 import Icon from '../../common/icons/Icon';
@@ -40,7 +41,7 @@ const ITEM_HEIGHT = 48;
 const BEFORE_ITEMS_COUNT = 2;
 const ITEMS_COUNT = 9;
 
-function getLangKeyForBannedRightKey(key: keyof ApiChatBannedRights) {
+function getLangKeyForBannedRightKey(key: keyof ApiChatBannedRights): RegularLangKey | undefined {
   switch (key) {
     case 'sendMessages':
       return 'UserRestrictionsNoSend';
@@ -59,7 +60,7 @@ function getLangKeyForBannedRightKey(key: keyof ApiChatBannedRights) {
     case 'pinMessages':
       return 'UserRestrictionsPinMessages';
     case 'manageTopics':
-      return 'GroupPermission.NoManageTopics';
+      return 'GroupPermissionNoManageTopics';
     case 'sendPlain':
       return 'UserRestrictionsNoSendText';
     case 'sendDocs':
@@ -94,7 +95,7 @@ const ManageGroupPermissions: FC<OwnProps & StateProps> = ({
   const {
     permissions, havePermissionChanged, isLoading, handlePermissionChange, setIsLoading,
   } = useManagePermissions(chat?.defaultBannedRights);
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,

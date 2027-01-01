@@ -12,7 +12,7 @@ import { getServerTime } from '../../../util/serverTime';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useSyncEffect from '../../../hooks/useSyncEffect';
 
 import CalendarModal from '../../common/CalendarModal';
@@ -51,7 +51,7 @@ const ManageInvite: FC<OwnProps & StateProps> = ({
 }) => {
   const { editExportedChatInvite, exportChatInvite } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isCalendarOpened, openCalendar, closeCalendar] = useFlag();
   const [isRequestNeeded, setIsRequestNeeded] = useState(false);
   const [title, setTitle] = useState('');
@@ -183,15 +183,15 @@ const ManageInvite: FC<OwnProps & StateProps> = ({
             options={[
               {
                 value: 'hour',
-                label: lang('Hours', 1),
+                label: lang('Hours', { count: 1 }, { pluralValue: 1 }),
               },
               {
                 value: 'day',
-                label: lang('Days', 1),
+                label: lang('Days', { count: 1 }, { pluralValue: 1 }),
               },
               {
                 value: 'week',
-                label: lang('Weeks', 1),
+                label: lang('Weeks', { count: 1 }, { pluralValue: 1 }),
               },
               {
                 value: 'unlimited',
@@ -199,7 +199,7 @@ const ManageInvite: FC<OwnProps & StateProps> = ({
               },
               {
                 value: 'custom',
-                label: lang('lng_group_invite_expire_custom'),
+                label: lang('GroupInviteExpireCustom'),
               },
             ]}
             onChange={setSelectedExpireOption}
@@ -225,7 +225,7 @@ const ManageInvite: FC<OwnProps & StateProps> = ({
                 },
                 {
                   value: 'custom',
-                  label: lang('lng_group_invite_usage_custom'),
+                  label: lang('GroupInviteUsageCustom'),
                 },
               ]}
               onChange={setSelectedUsageOption}

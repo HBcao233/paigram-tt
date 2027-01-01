@@ -15,7 +15,7 @@ import renderText from '../../common/helpers/renderText';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import Avatar from '../../common/Avatar';
@@ -64,7 +64,7 @@ const ManageDiscussion: FC<OwnProps & StateProps> = ({
   const [isConfirmLinkGroupDialogOpen, openConfirmLinkGroupDialog, closeConfirmLinkGroupDialog] = useFlag();
   const [isJoinToSend, setIsJoinToSend] = useState(Boolean(linkedChat?.isJoinToSend));
   const [isJoinRequest, setIsJoinRequest] = useState(Boolean(linkedChat?.isJoinRequest));
-  const lang = useOldLang();
+  const lang = useLang();
   const linkedChatId = linkedChat?.id;
 
   useHistoryBack({
@@ -140,7 +140,7 @@ const ManageDiscussion: FC<OwnProps & StateProps> = ({
           peer={linkedGroup}
         />
         <div className="modal-title">
-          {lang('Channel.DiscussionGroup.LinkGroup')}
+          {lang('ChannelDiscussionGroupLinkGroup')}
         </div>
       </div>
     );
@@ -187,7 +187,9 @@ const ManageDiscussion: FC<OwnProps & StateProps> = ({
           onClose={closeConfirmUnlinkGroupDialog}
           header={renderUnlinkGroupHeader()}
           textParts={renderText(
-            lang(isChannel ? 'DiscussionUnlinkChannelAlert' : 'DiscussionUnlinkGroupAlert', linkedChat!.title),
+            isChannel
+              ? lang('DiscussionUnlinkChannelAlert', { chat: linkedChat!.title })
+              : lang('DiscussionUnlinkGroupAlert', { channel: linkedChat!.title }),
             ['br', 'simple_markdown'],
           )}
           confirmLabel={lang(isChannel ? 'DiscussionUnlinkGroup' : 'DiscussionUnlinkChannel')}

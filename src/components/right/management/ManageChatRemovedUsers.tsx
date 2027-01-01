@@ -10,7 +10,7 @@ import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -43,7 +43,7 @@ const ManageChatRemovedUsers: FC<OwnProps & StateProps> = ({
 }) => {
   const { updateChatMemberBannedRights } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isRemoveUserModalOpen, openRemoveUserModal, closeRemoveUserModal] = useFlag();
 
   useHistoryBack({
@@ -61,7 +61,7 @@ const ManageChatRemovedUsers: FC<OwnProps & StateProps> = ({
       return undefined;
     }
 
-    return lang('UserRemovedBy', getUserFullName(kickedByUser));
+    return lang('UserRemovedBy', { user: getUserFullName(kickedByUser) });
   }, [lang, usersById]);
 
   const getContextActions = useCallback((member: ApiChatMember): MenuItemContextAction[] | undefined => {
@@ -105,7 +105,7 @@ const ManageChatRemovedUsers: FC<OwnProps & StateProps> = ({
             <FloatingActionButton
               isShown
               onClick={openRemoveUserModal}
-              ariaLabel={lang('Channel.EditAdmin.Permission.BanUsers')}
+              ariaLabel={lang('ChannelEditAdminPermissionBanUsers')}
             >
               <Icon name="add-user-filled" />
             </FloatingActionButton>

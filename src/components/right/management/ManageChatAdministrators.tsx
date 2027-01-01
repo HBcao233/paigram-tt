@@ -11,7 +11,7 @@ import { partition } from '../../../util/iteratees';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -45,7 +45,7 @@ const ManageChatAdministrators: FC<OwnProps & StateProps> = ({
   onClose,
 }) => {
   const { toggleSignatures } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -103,7 +103,7 @@ const ManageChatAdministrators: FC<OwnProps & StateProps> = ({
     const promotedByUser = member.promotedByUserId ? usersById[member.promotedByUserId] : undefined;
 
     if (promotedByUser) {
-      return lang('EditAdminPromotedBy', getUserFullName(promotedByUser));
+      return lang('EditAdminPromotedBy', { user: getUserFullName(promotedByUser) });
     }
 
     return lang('ChannelAdmin');
@@ -126,8 +126,8 @@ const ManageChatAdministrators: FC<OwnProps & StateProps> = ({
         <div className="section" dir={lang.isRtl ? 'rtl' : undefined}>
           <p className="section-help" dir="auto">
             {lang(isChannel
-              ? 'Channel.Management.AddModeratorHelp'
-              : 'Group.Management.AddModeratorHelp')}
+              ? 'ChannelManagementAddAdminDescription'
+              : 'GroupManagementAddAdminDescription')}
           </p>
 
           {adminMembers.map((member) => (
@@ -148,7 +148,7 @@ const ManageChatAdministrators: FC<OwnProps & StateProps> = ({
           <FloatingActionButton
             isShown={canAddNewAdmins}
             onClick={handleAddAdminClick}
-            ariaLabel={lang('Channel.Management.AddModerator')}
+            ariaLabel={lang('ChannelManagementAddModerator')}
           >
             <Icon name="add-user-filled" />
           </FloatingActionButton>

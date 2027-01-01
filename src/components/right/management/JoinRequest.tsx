@@ -10,7 +10,7 @@ import { createClassNameBuilder } from '../../../util/buildClassName';
 import { formatHumanDate, formatTime, isToday } from '../../../util/dates/dateFormat';
 import { getServerTime } from '../../../util/serverTime';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import Button from '../../ui/Button';
@@ -41,7 +41,7 @@ const JoinRequest: FC<OwnProps & StateProps> = ({
   const { openChat, hideChatJoinRequest } = getActions();
 
   const buildClassName = createClassNameBuilder('JoinRequest');
-  const lang = useOldLang();
+  const lang = useLang();
 
   const fullName = getUserFullName(user);
   const fixedDate = (date - getServerTime()) * 1000 + Date.now();

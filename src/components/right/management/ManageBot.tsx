@@ -24,7 +24,7 @@ import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import AvatarEditable from '../../ui/AvatarEditable';
@@ -74,7 +74,7 @@ const ManageBot: FC<OwnProps & StateProps> = ({
   const [isFieldTouched, markFieldTouched, unmarkProfileTouched] = useFlag(false);
   const [isAvatarTouched, markAvatarTouched, unmarkAvatarTouched] = useFlag(false);
   const [error, setError] = useState<string | undefined>();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const username = useMemo(() => (user ? getMainUsername(user) : undefined), [user]);
 

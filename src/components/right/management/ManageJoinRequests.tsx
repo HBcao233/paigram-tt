@@ -11,7 +11,7 @@ import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import AnimatedIconWithPreview from '../../common/AnimatedIconWithPreview';
 import Button from '../../ui/Button';
@@ -41,7 +41,7 @@ const ManageJoinRequests: FC<OwnProps & StateProps> = ({
   const [isAcceptAllDialogOpen, openAcceptAllDialog, closeAcceptAllDialog] = useFlag();
   const [isRejectAllDialogOpen, openRejectAllDialog, closeRejectAllDialog] = useFlag();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -83,7 +83,9 @@ const ManageJoinRequests: FC<OwnProps & StateProps> = ({
         <div className="section" teactFastList>
           <p key="title">
             {!chat?.joinRequests ? lang('Loading') : chat.joinRequests.length
-              ? lang('JoinRequests', chat.joinRequests.length) : lang('NoMemberRequests')}
+              ? lang('JoinRequests', {
+                count: chat.joinRequests.length,
+              }, { pluralValue: chat.joinRequests.length }) : lang('NoMemberRequests')}
           </p>
           {!chat?.joinRequests && (
             <Spinner key="loading" />

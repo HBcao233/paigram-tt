@@ -19,7 +19,7 @@ import { selectCurrentLimit } from '../../../global/selectors/limits';
 
 import useFlag from '../../../hooks/useFlag';
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 
 import Icon from '../../common/icons/Icon';
@@ -163,21 +163,27 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
     updatePrivateLink();
   }, [closeRevokeConfirmDialog, updatePrivateLink]);
 
-  const lang = useOldLang();
-  const langPrefix1 = isChannel ? 'Channel' : 'Mega';
-  const langPrefix2 = isChannel ? 'Channel' : 'Group';
+  const lang = useLang();
 
   const options = [
-    { value: 'private', label: lang(`${langPrefix1}Private`), subLabel: lang(`${langPrefix1}PrivateInfo`) },
-    { value: 'public', label: lang(`${langPrefix1}Public`), subLabel: lang(`${langPrefix1}PublicInfo`) },
+    {
+      value: 'private',
+      label: lang(isChannel ? 'ChannelPrivate' : 'MegaPrivate'),
+      subLabel: lang(isChannel ? 'ChannelPrivateInfo' : 'MegaPrivateInfo'),
+    },
+    {
+      value: 'public',
+      label: lang(isChannel ? 'ChannelPublic' : 'MegaPublic'),
+      subLabel: lang(isChannel ? 'ChannelPublicInfo' : 'MegaPublicInfo'),
+    },
   ];
 
   const forwardingOptions = [{
     value: 'allowed',
-    label: lang('ChannelVisibility.Forwarding.Enabled'),
+    label: lang('ChannelVisibilityForwardingEnabled'),
   }, {
     value: 'protected',
-    label: lang('ChannelVisibility.Forwarding.Disabled'),
+    label: lang('ChannelVisibilityForwardingDisabled'),
   }];
 
   const isLoading = progress === ManagementProgress.InProgress;
@@ -188,12 +194,9 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
 
     return (
       <p className="section-info" dir="auto">
-        {(lang('lng_username_purchase_available') as string)
-          .replace('{link}', '%PURCHASE_LINK%')
-          .split('%')
-          .map((s) => {
-            return (s === 'PURCHASE_LINK' ? <SafeLink url={purchaseInfoLink} text={`@${PURCHASE_USERNAME}`} /> : s);
-          })}
+        {lang('UsernamePurchaseAvailable', {
+          link: <SafeLink url={purchaseInfoLink} text={`@${PURCHASE_USERNAME}`} />,
+        }, { withNodes: true })}
       </p>
     );
   }
@@ -202,7 +205,7 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
     <div className="Management">
       <div className="panel-content custom-scroll">
         <div className="section" dir={lang.isRtl ? 'rtl' : undefined}>
-          <h3 className="section-heading">{lang(`${langPrefix2}Type`)}</h3>
+          <h3 className="section-heading">{lang(isChannel ? 'ChannelType' : 'GroupType')}</h3>
           <RadioGroup
             selected={privacyType}
             name="channel-type"
@@ -216,7 +219,7 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
               <>
                 <LinkField link={formatInviteLink(privateInviteLink)} className="invite-link" />
                 <p className="section-info" dir={lang.isRtl ? 'rtl' : undefined}>
-                  {lang(`${langPrefix1}PrivateLinkHelp`)}
+                  {lang(isChannel ? 'ChannelPrivateLinkHelp' : 'MegaPrivateLinkHelp')}
                 </p>
 
                 <ListItem icon="delete" ripple destructive onClick={openRevokeConfirmDialog}>
@@ -249,7 +252,7 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
             </div>
             {error === USERNAME_PURCHASE_ERROR && renderPurchaseLink()}
             <p className="section-info" dir="auto">
-              {lang(`${langPrefix2}.Username.CreatePublicLinkHelp`)}
+              {lang(isChannel ? 'ChannelUsernameCreatePublicLinkHelp' : 'GroupUsernameCreatePublicLinkHelp')}
             </p>
           </div>
         )}
@@ -262,7 +265,7 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
         )}
         <div className="section" dir={lang.isRtl ? 'rtl' : undefined}>
           <h3 className="section-heading">
-            {lang(isChannel ? 'ChannelVisibility.Forwarding.ChannelTitle' : 'ChannelVisibility.Forwarding.GroupTitle')}
+            {lang(isChannel ? 'ChannelVisibilityForwardingChannelTitle' : 'ChannelVisibilityForwardingGroupTitle')}
           </h3>
           <RadioGroup
             selected={isProtected ? 'protected' : 'allowed'}
@@ -272,8 +275,8 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
           />
           <p className="section-info section-info_push">
             {isChannel
-              ? lang('ChannelVisibility.Forwarding.ChannelInfo')
-              : lang('ChannelVisibility.Forwarding.GroupInfo')}
+              ? lang('ChannelVisibilityForwardingChannelInfo')
+              : lang('ChannelVisibilityForwardingGroupInfo')}
           </p>
         </div>
       </div>
@@ -292,7 +295,7 @@ const ManageChatPrivacyType: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isUsernameLostDialogOpen}
         onClose={closeUsernameLostDialog}
-        text={lang('ChannelVisibility.Confirm.MakePrivate.Channel', currentUsername)}
+        text={lang('ChannelVisibilityConfirmMakePrivateChannel', { currentUsername })}
         confirmHandler={handleMakeChannelPrivateConfirm}
         confirmIsDestructive
       />
