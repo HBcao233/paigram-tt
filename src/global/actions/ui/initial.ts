@@ -6,7 +6,7 @@ import type { ActionReturnType, GlobalState } from '../../types';
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { subscribe, unsubscribe } from '../../../util/notifications';
-import { oldSetLanguage } from '../../../util/localization';
+import { oldSetLanguage, setTimeFormat } from '../../../util/localization';
 import { decryptSessionByCurrentHash } from '../../../util/passcode';
 import { applyPerformanceSettings } from '../../../util/perfomanceSettings';
 import { hasStoredSession, storeSession } from '../../../util/sessions';
@@ -130,13 +130,15 @@ addCallback((global: GlobalState) => {
     shouldInit: false,
   }, tabState.id);
 
-  const { messageTextSize, language } = global.settings.byKey;
+  const { messageTextSize, language, timeFormat } = global.settings.byKey;
 
   const globalTheme = selectTheme(global);
   const systemTheme = getSystemTheme();
   const theme = global.settings.byKey.shouldUseSystemTheme ? systemTheme : globalTheme;
 
   const performanceType = selectPerformanceSettings(global);
+
+  setTimeFormat(timeFormat);
 
   void oldSetLanguage(language as LangCode, undefined, true).then((isSuccess) => {
     if (!isSuccess) {

@@ -50,7 +50,8 @@ const TRANSLATION_CACHE = new LimitedMap<string, string>(STRING_CACHE_LIMIT);
 
 let language: ApiLanguage | undefined;
 let formatters: LangFormatters | undefined;
-let currentTimeFormat: TimeFormat | undefined;
+let currentTimeFormat: TimeFormat = '24h';
+let languageRequestId = 0;
 
 let langPack: LangPack | undefined;
 let fallbackLangPack: LangPack | undefined;
@@ -285,15 +286,19 @@ export async function refreshFromCache(langCode: string) {
 }
 
 export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?: boolean): Promise<boolean> {
+  const requestId = ++languageRequestId;
+
   if (shouldCheckCache) { // Can be removed when old lang provider is phased out. Cache is checked in `initLocalization`.
     const cachedData = await loadCachedLangData(langCode);
+    if (requestId !== languageRequestId) return false;
     if (cachedData) {
-      return changeLanguage(cachedData.language);
+      return applyLanguageChange(cachedData.language, requestId);
     }
   }
 
   if (IS_MULTITAB_SUPPORTED) {
     await initialEstablishmentPromise;
+    if (requestId !== languageRequestId) return false;
     if (!isCurrentTabMaster()) return false;
   }
 
@@ -301,6 +306,7 @@ export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?:
     langPack: LANG_PACK,
     langCode,
   });
+  if (requestId !== languageRequestId) return false;
 
   if (!remoteLanguage) {
     if (DEBUG) {
@@ -310,7 +316,7 @@ export async function loadAndChangeLanguage(langCode: string, shouldCheckCache?:
     return false;
   }
 
-  return changeLanguage(remoteLanguage);
+  return applyLanguageChange(remoteLanguage, requestId);
 }
 
 export function requestLangPackDifference(langCode: string) {
@@ -318,10 +324,17 @@ export function requestLangPackDifference(langCode: string) {
   fetchDifference();
 }
 
-export async function changeLanguage(newLanguage: ApiLanguage): Promise<boolean> {
+export function changeLanguage(newLanguage: ApiLanguage): Promise<boolean> {
+  const requestId = ++languageRequestId;
+  return applyLanguageChange(newLanguage, requestId);
+}
+
+async function applyLanguageChange(newLanguage: ApiLanguage, requestId: number): Promise<boolean> {
+  if (requestId !== languageRequestId) return false;
   if (langPack && language?.langCode === newLanguage.langCode) return true;
 
   const cachedData = await loadCachedLangData(newLanguage.langCode);
+  if (requestId !== languageRequestId) return false;
   if (cachedData) {
     updateLangPack(cachedData.langPack);
     updateLanguage(cachedData.language);
@@ -330,12 +343,14 @@ export async function changeLanguage(newLanguage: ApiLanguage): Promise<boolean>
   } else {
     if (IS_MULTITAB_SUPPORTED) {
       await initialEstablishmentPromise;
+      if (requestId !== languageRequestId) return false;
       if (!isCurrentTabMaster()) return false;
     }
     const remoteLangPack = await callApi('fetchLangPack', {
       langPack: LANG_PACK,
       langCode: newLanguage.langCode,
     });
+    if (requestId !== languageRequestId) return false;
     if (!remoteLangPack) {
       // eslint-disable-next-line no-console
       console.warn('Failed to fetch lang pack');
@@ -491,7 +506,10 @@ export function oldTranslate(key: string, value?: any, format?: 'i', pluralValue
 
 export async function oldSetLanguage(langCode: string, callback?: () => void, _withFallback = false) {
   const isSuccess = await loadAndChangeLanguage(langCode, true);
-  if (!isSuccess) return false;
+  if (!isSuccess) {
+    // A newer request may have already applied the same language.
+    return getTranslationFn().code === langCode;
+  }
 
   callback?.();
   return true;

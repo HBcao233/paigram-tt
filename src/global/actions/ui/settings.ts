@@ -5,21 +5,22 @@ import { type LangCode, SettingsScreens } from '../../../types';
 
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
 import { disableDebugConsole, initDebugConsole } from '../../../util/debugConsole';
-import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldSetLanguage, setTimeFormat } from '../../../util/localization';
+import { getCurrentTabId, isCurrentTabMaster } from '../../../util/establishMultitabRole';
+import { getTranslationFn, oldSetLanguage, setTimeFormat } from '../../../util/localization';
 import { applyPerformanceSettings } from '../../../util/perfomanceSettings';
 import switchTheme from '../../../util/switchTheme';
 import { updatePeerColors } from '../../../util/theme';
-import { IS_IOS } from '../../../util/windowEnvironment';
+import { IS_IOS, IS_MULTITAB_SUPPORTED } from '../../../util/windowEnvironment';
 import { callApi, setShouldEnableDebugLog } from '../../../api/gramjs';
 import {
-  addActionHandler, getActions,
+  addActionHandler, getActions, getGlobal,
 } from '../../index';
 import { replaceSettings, replaceThemeSettings } from '../../reducers';
 import { updateTabState } from '../../reducers/tabs';
 import { selectCanAnimateInterface, selectChatFolder } from '../../selectors';
 
 let prevGlobal: GlobalState | undefined;
+let languageChangeRequestId = 0;
 
 addCallback((global: GlobalState) => {
   // eslint-disable-next-line eslint-multitab-tt/no-getactions-in-actions
@@ -56,11 +57,22 @@ addCallback((global: GlobalState) => {
 
   if (settings.language !== prevSettings.language) {
     const prevLanguage = prevSettings.language as LangCode;
-    void oldSetLanguage(settings.language as LangCode).then((isSuccess) => {
-      if (!isSuccess) {
+    const nextLanguage = settings.language as LangCode;
+    const isLanguageOwner = !IS_MULTITAB_SUPPORTED || isCurrentTabMaster();
+
+    // Non-master tabs apply language from cache broadcasts. Skip when the language is already active
+    // (e.g. callers that loaded it before updating settings, or a rollback).
+    if (isLanguageOwner && getTranslationFn().code !== nextLanguage) {
+      const requestId = ++languageChangeRequestId;
+      void oldSetLanguage(nextLanguage).then((isSuccess) => {
+        if (isSuccess) return;
+        if (requestId !== languageChangeRequestId) return;
+
+        if (getGlobal().settings.byKey.language !== nextLanguage) return;
+
         setSettingOption({ language: prevLanguage });
-      }
-    });
+      });
+    }
   }
 
   if (settings.timeFormat !== prevSettings.timeFormat) {
