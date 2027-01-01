@@ -15,7 +15,7 @@ import renderText from '../../common/helpers/renderText';
 import formatGroupCallVolume from './helpers/formatGroupCallVolume';
 
 import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import FullNameTitle from '../../common/FullNameTitle';
@@ -42,7 +42,7 @@ const GroupCallParticipant: FC<OwnProps & StateProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
   const menuRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
 
   const {
     isSelf, isMutedByMe, isMuted, hasVideoStream, hasPresentationStream,
@@ -91,7 +91,7 @@ const GroupCallParticipant: FC<OwnProps & StateProps> = ({
 
     if (hasCustomVolume) {
       return [
-        lang('SpeakingWithVolume', formatGroupCallVolume(participant))
+        lang('SpeakingWithVolume', { volume: formatGroupCallVolume(participant) })
           .replace('%%', '%'),
         styles.subtitleGreen,
       ];

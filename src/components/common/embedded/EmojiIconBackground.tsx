@@ -12,7 +12,7 @@ import useDynamicColorListener from '../../../hooks/stickers/useDynamicColorList
 import { useThrottleForHeavyAnimation } from '../../../hooks/useHeavyAnimation';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useResizeObserver from '../../../hooks/useResizeObserver';
 import useDevicePixelRatio from '../../../hooks/window/useDevicePixelRatio';
 import useCustomEmoji from '../hooks/useCustomEmoji';
@@ -75,7 +75,7 @@ const EmojiIconBackground = ({
 
   const dpr = useDevicePixelRatio();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { customEmoji } = useCustomEmoji(emojiDocumentId);
   const previewMediaHash = customEmoji ? getStickerMediaHash(customEmoji, 'preview') : undefined;

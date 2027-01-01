@@ -9,7 +9,7 @@ import {
 } from '../../../lib/secret-sauce';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { omit } from '../../../util/iteratees';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { EMOJI_DATA, EMOJI_OFFSETS } from '../../../util/phoneCallEmojiConstants';
 import { ARE_CALLS_SUPPORTED } from '../../../util/windowEnvironment';
 import { callApi } from '../../../api/gramjs';
@@ -111,7 +111,7 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
           const user = selectPhoneCallUser(global);
           if ('hangUp' in actions) actions.hangUp({ tabId: getCurrentTabId() });
           actions.showNotification({
-            message: langProvider.oldTranslate('VoipPeerIncompatible', user?.firstName),
+            message: getTranslationFn()('VoipPeerIncompatible', { user: user?.firstName }),
             tabId: getCurrentTabId(),
           });
           return undefined;

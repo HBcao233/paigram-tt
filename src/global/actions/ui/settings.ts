@@ -6,7 +6,7 @@ import { type LangCode, SettingsScreens } from '../../../types';
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
 import { disableDebugConsole, initDebugConsole } from '../../../util/debugConsole';
 import { getCurrentTabId, isCurrentTabMaster } from '../../../util/establishMultitabRole';
-import { getTranslationFn, oldSetLanguage, setTimeFormat } from '../../../util/localization';
+import { getTranslationFn, loadAndChangeLanguage, setTimeFormat } from '../../../util/localization';
 import { applyPerformanceSettings } from '../../../util/perfomanceSettings';
 import switchTheme from '../../../util/switchTheme';
 import { updatePeerColors } from '../../../util/theme';
@@ -64,8 +64,8 @@ addCallback((global: GlobalState) => {
     // (e.g. callers that loaded it before updating settings, or a rollback).
     if (isLanguageOwner && getTranslationFn().code !== nextLanguage) {
       const requestId = ++languageChangeRequestId;
-      void oldSetLanguage(nextLanguage).then((isSuccess) => {
-        if (isSuccess) return;
+      void loadAndChangeLanguage(nextLanguage, true).then((isSuccess) => {
+        if (isSuccess || getTranslationFn().code === nextLanguage) return;
         if (requestId !== languageChangeRequestId) return;
 
         if (getGlobal().settings.byKey.language !== nextLanguage) return;

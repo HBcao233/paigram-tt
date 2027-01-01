@@ -26,7 +26,7 @@ import useAppLayout from '../../../hooks/useAppLayout';
 import useFlag from '../../../hooks/useFlag';
 import { useIntersectionObserver, useIsIntersecting } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import { useFullscreenStatus } from '../../../hooks/window/useFullscreen';
 import useGroupCallVideoLayout from './hooks/useGroupCallVideoLayout';
 
@@ -79,7 +79,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
     createGroupCallInviteLink,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -130,7 +130,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
   const hasVideoParticipants = videoParticipants.length > 0;
 
   const groupCallTitle = title || lang('VoipGroupVoiceChat');
-  const membersString = lang('Participants', participantsCount, 'i');
+  const membersString = lang('Participants', { count: participantsCount }, { pluralValue: participantsCount });
 
   const [isConfirmLeaveModalOpen, openConfirmLeaveModal, closeConfirmLeaveModal] = useFlag();
   const [isEndGroupCallModal, setIsEndGroupCallModal] = useState(false);
@@ -474,7 +474,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
             canRequestToSpeak && styles.canRequestToSpeak,
           )}
           onClick={handleClickVideo}
-          ariaLabel={lang(hasVideo ? 'VoipStopVideo' : 'VoipStartVideo')}
+          ariaLabel={lang(hasVideo ? 'CallStopVideo' : 'CallStartVideo')}
           disabled={isConnecting}
         >
           <Icon name={!hasVideo ? 'video-stop' : 'video'} />
@@ -490,7 +490,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
             canRequestToSpeak && styles.canRequestToSpeak,
           )}
           onClick={handleToggleGroupCallPresentation}
-          ariaLabel={lang(hasPresentation ? 'lng_group_call_screen_share_stop' : 'lng_group_call_tooltip_screen')}
+          ariaLabel={lang(hasPresentation ? 'VoipChatStopScreenCapture' : 'VoipChatStartScreenCapture')}
           disabled={isConnecting || !IS_SCREENSHARE_SUPPORTED}
         >
           <Icon name={!hasPresentation ? 'share-screen-stop' : 'share-screen'} />
@@ -507,7 +507,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
             !hasAudioStream && styles.muted,
             canRequestToSpeak && styles.canRequestToSpeak,
           )}
-          ariaLabel={lang('lng_group_call_settings')}
+          ariaLabel={lang('Settings')}
           disabled
         >
           <Icon name="settings-filled" />
@@ -522,7 +522,7 @@ const GroupCall: FC<OwnProps & StateProps> = ({
             styles.destructive,
           )}
           onClick={handleLeaveGroupCall}
-          ariaLabel={lang('lng_group_call_leave')}
+          ariaLabel={lang('VoipGroupLeave')}
         >
           <Icon name="close" />
         </Button>

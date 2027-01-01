@@ -8,7 +8,7 @@ import buildClassName from '../../../util/buildClassName';
 import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 import renderText from '../../common/helpers/renderText';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import PeerPicker from '../../common/pickers/PeerPicker';
 import Badge from '../../ui/Badge';
@@ -27,7 +27,7 @@ const ChatlistDelete: FC<OwnProps> = ({
 }) => {
   const { closeChatlistModal, leaveChatlist } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [selectedPeerIds, setSelectedPeerIds] = useState<string[]>([]);
 
@@ -53,7 +53,13 @@ const ChatlistDelete: FC<OwnProps> = ({
           <div className={buildClassName(styles.pickerWrapper, 'custom-scroll')}>
             <div className={styles.pickerHeader}>
               <div className={styles.pickerHeaderInfo}>
-                {lang('FolderLinkHeaderChatsQuit', selectedPeerIds.length, 'i')}
+                {
+                  lang(
+                    'FolderLinkHeaderChatsQuit',
+                    { count: selectedPeerIds.length },
+                    { pluralValue: selectedPeerIds.length },
+                  )
+                }
               </div>
               <div
                 className={styles.selectionToggle}

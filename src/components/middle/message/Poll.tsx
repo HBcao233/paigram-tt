@@ -13,7 +13,7 @@ import type {
   ApiMessage, ApiPeer, ApiPoll, ApiPollAnswer,
 } from '../../../api/types';
 import type { ObserveFn } from '../../../hooks/useIntersectionObserver';
-import type { OldLangFn } from '../../../hooks/useOldLang';
+import type { LangFn } from '../../../util/localization';
 
 import { selectPeer } from '../../../global/selectors';
 import { formatMediaDuration } from '../../../util/dates/dateFormat';
@@ -21,8 +21,8 @@ import { getMessageKey } from '../../../util/keys/messageKey';
 import { getServerTime } from '../../../util/serverTime';
 import { renderTextWithEntities } from '../../common/helpers/renderTextWithEntities';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import AvatarList from '../../common/AvatarList';
 import Icon from '../../common/icons/Icon';
@@ -197,7 +197,7 @@ const Poll: FC<OwnProps> = ({
     }
   }, [hasVoted, wasSubmitted, results.results, summary.quiz, poll.results.solution]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   function renderResultOption(answer: ApiPollAnswer) {
     return (
@@ -237,7 +237,7 @@ const Poll: FC<OwnProps> = ({
         })}
       </div>
       <div className="poll-type">
-        {lang(getPollTypeString(summary))}
+        {getPollTypeString(summary) ? lang(getPollTypeString(summary)!) : NBSP}
         {renderRecentVoters()}
         {closePeriod > 0 && canVote && (
           <div ref={countdownRef} className="poll-countdown">
@@ -329,26 +329,28 @@ const Poll: FC<OwnProps> = ({
 function getPollTypeString(summary: ApiPoll['summary']) {
   // When we just created the poll, some properties don't exist.
   if (typeof summary.isPublic === 'undefined') {
-    return NBSP;
+    return undefined;
   }
 
   if (summary.closed) {
-    return 'FinalResults';
+    return 'FinalResults' as const;
   }
 
   if (summary.quiz) {
-    return summary.isPublic ? 'QuizPoll' : 'AnonymousQuizPoll';
+    return summary.isPublic ? 'QuizPoll' as const : 'AnonymousQuizPoll' as const;
   }
 
-  return summary.isPublic ? 'PublicPoll' : 'AnonymousPoll';
+  return summary.isPublic ? 'PublicPoll' as const : 'AnonymousPoll' as const;
 }
 
-function getReadableVotersCount(lang: OldLangFn, isQuiz: true | undefined, count?: number) {
+function getReadableVotersCount(lang: LangFn, isQuiz: true | undefined, count?: number) {
   if (!count) {
-    return lang(isQuiz ? 'Chat.Quiz.TotalVotesEmpty' : 'Chat.Poll.TotalVotesResultEmpty');
+    return lang(isQuiz ? 'ChatQuizTotalVotesEmpty' : 'ChatPollTotalVotesResultEmpty');
   }
 
-  return lang(isQuiz ? 'Answer' : 'Vote', count, 'i');
+  return isQuiz
+    ? lang('Answer', { count }, { pluralValue: count })
+    : lang('Vote');
 }
 
 function stopPropagation(e: React.MouseEvent<HTMLDivElement>) {

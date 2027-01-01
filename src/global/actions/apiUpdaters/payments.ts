@@ -1,13 +1,14 @@
 import type { ActionReturnType } from '../../types';
 
 import { formatCurrencyAsString } from '../../../util/formatCurrency';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { addActionHandler, setGlobal } from '../../index';
 import { updateStarsBalance } from '../../reducers';
 import { updateTabState } from '../../reducers/tabs';
 import { selectTabState } from '../../selectors';
 
 addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
+  const lang = getTranslationFn();
   switch (update['@type']) {
     case 'updatePaymentStateCompleted': {
       const { paymentState, tabId } = update;
@@ -19,8 +20,8 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
       if (inputInvoice?.type === 'stars') {
         actions.closeStarsBalanceModal({ tabId });
         actions.showNotification({
-          message: langProvider.oldTranslate('StarsAcquiredInfo', inputInvoice.stars),
-          title: langProvider.oldTranslate('StarsAcquired'),
+          message: lang('StarsAcquiredInfo', { amount: inputInvoice.stars }),
+          title: lang('StarsAcquired'),
           icon: 'star',
           tabId,
         });
@@ -41,10 +42,10 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
       } else {
         actions.showNotification({
           tabId,
-          message: langProvider.oldTranslate('PaymentInfoHint', [
-            formatCurrencyAsString(totalAmount, currency, langProvider.getTranslationFn().code),
-            form.title,
-          ]),
+          message: lang('PaymentInfoHint', {
+            amount: formatCurrencyAsString(totalAmount, currency, lang.code),
+            title: form.title,
+          }),
         });
       }
 
@@ -61,11 +62,11 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
 
         actions.showNotification({
           tabId,
-          title: langProvider.oldTranslate('StarsSubscriptionCompleted'),
-          message: langProvider.oldTranslate('StarsSubscriptionCompletedText', [
+          title: lang('StarsSubscriptionCompleted'),
+          message: lang('StarsSubscriptionCompletedText', {
             amount,
-            subscriptionInfo.title,
-          ], undefined, amount),
+            title: subscriptionInfo.title,
+          }),
           icon: 'star',
         });
       }
@@ -74,11 +75,11 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
         const amount = form.invoice.totalAmount;
         actions.showNotification({
           tabId,
-          title: langProvider.oldTranslate('StarsSubscriptionCompleted'),
-          message: langProvider.oldTranslate('StarsSubscriptionCompletedText', [
+          title: lang('StarsSubscriptionCompleted'),
+          message: lang('StarsSubscriptionCompletedText', {
             amount,
-            form.title,
-          ], undefined, amount),
+            title: form.title,
+          }),
           icon: 'star',
         });
       }
@@ -91,7 +92,7 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
 
         if (giftModalState && inputInvoice.userIds[0] === giftModalState.forPeerId) {
           actions.showNotification({
-            message: langProvider.oldTranslate('StarsGiftCompleted'),
+            message: lang('StarsGiftCompleted'),
             tabId,
           });
           actions.requestConfetti({ withStars: true, tabId });
@@ -124,7 +125,7 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
 
         if (starGiftModalState && inputInvoice.peerId === starGiftModalState.forPeerId) {
           actions.showNotification({
-            message: langProvider.oldTranslate('StarsGiftCompleted'),
+            message: lang('StarsGiftCompleted'),
             tabId,
           });
           actions.requestConfetti({ withStars: true, tabId });

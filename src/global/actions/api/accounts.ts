@@ -1,5 +1,5 @@
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldTranslate } from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { callApi } from '../../../api/gramjs';
 import { addActionHandler, getGlobal, setGlobal } from '../../index';
 import { selectChat } from '../../selectors';
@@ -28,7 +28,7 @@ addActionHandler('reportPeer', async (global, actions, payload): Promise<void> =
 
   actions.showNotification({
     message: result
-      ? oldTranslate('ReportPeer.AlertSuccess')
+      ? getTranslationFn()('ReportPeerAlertSuccess')
       : 'An error occurred while submitting your report. Please, try again later.',
     tabId,
   });
@@ -60,7 +60,7 @@ addActionHandler('reportProfilePhoto', async (global, actions, payload): Promise
 
   actions.showNotification({
     message: result
-      ? oldTranslate('ReportPeer.AlertSuccess')
+      ? getTranslationFn()('ReportPeerAlertSuccess')
       : 'An error occurred while submitting your report. Please, try again later.',
     tabId,
   });

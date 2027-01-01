@@ -8,8 +8,8 @@ import type {
   ApiAudio, ApiMessage, ApiVideo, ApiVoice,
 } from '../../api/types';
 import type { BufferedRange } from '../../hooks/useBuffering';
-import type { OldLangFn } from '../../hooks/useOldLang';
 import type { ISettings } from '../../types';
+import type { LangFn } from '../../util/localization';
 import { ApiMediaFormat } from '../../api/types';
 import { AudioOrigin } from '../../types';
 
@@ -37,9 +37,9 @@ import useAppLayout from '../../hooks/useAppLayout';
 import useAudioPlayer from '../../hooks/useAudioPlayer';
 import useBuffering from '../../hooks/useBuffering';
 import useLastCallback from '../../hooks/useLastCallback';
+import useLang from '../../hooks/useLang';
 import useMedia from '../../hooks/useMedia';
 import useMediaWithLoadProgress from '../../hooks/useMediaWithLoadProgress';
-import useOldLang from '../../hooks/useOldLang';
 import useShowTransitionDeprecated from '../../hooks/useShowTransitionDeprecated';
 
 import Button from '../ui/Button';
@@ -125,7 +125,7 @@ const Audio: FC<OwnProps> = ({
   const isSeeking = useRef<boolean>(false);
   // eslint-disable-next-line no-null/no-null
   const seekerRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
   const { isRtl } = lang;
 
   const { isMobile } = useAppLayout();
@@ -498,7 +498,7 @@ function getSeeklineSpikeAmounts(isMobile?: boolean, withAvatar?: boolean) {
 }
 
 function renderAudio(
-  lang: OldLangFn,
+  lang: LangFn,
   audio: ApiAudio,
   duration: number,
   isPlaying: boolean,

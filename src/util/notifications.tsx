@@ -32,7 +32,7 @@ import { callApi } from '../api/gramjs';
 import jsxToHtml from './element/jsxToHtml';
 import { buildCollectionByKey } from './iteratees';
 import * as mediaLoader from './mediaLoader';
-import { oldTranslate } from './localization';
+import { getTranslationFn } from './localization';
 import { debounce } from './schedulers';
 import { getServerTime } from './serverTime';
 import { IS_ELECTRON, IS_SERVICE_WORKER_SUPPORTED, IS_TOUCH_ENV } from './windowEnvironment';
@@ -319,13 +319,15 @@ function getNotificationContent(chat: ApiChat, message: ApiMessage, reaction?: A
   ) {
     const isChat = chat && (isChatChannel(chat) || message.senderId === message.chatId);
 
+    const lang = getTranslationFn();
+
     // TODO[forums] Support ApiChat
-    const senderName = getMessageSenderName(oldTranslate, chat.id, isChat ? messageSenderChat : messageSenderUser);
+    const senderName = getMessageSenderName(lang, chat.id, isChat ? messageSenderChat : messageSenderUser);
     let summary = jsxToHtml(<span><MessageSummary message={message} /></span>)[0].textContent || '';
 
     if (hasReaction) {
       const emoji = getReactionEmoji(reaction);
-      summary = oldTranslate('PushReactText', [emoji, summary]);
+      summary = lang('PushReactText', { emoji, summary });
     }
 
     body = senderName ? `${senderName}: ${summary}` : summary;
@@ -333,7 +335,7 @@ function getNotificationContent(chat: ApiChat, message: ApiMessage, reaction?: A
     body = 'New message';
   }
 
-  let title = isScreenLocked ? APP_NAME : getChatTitle(oldTranslate, chat, isSelf);
+  let title = isScreenLocked ? APP_NAME : getChatTitle(getTranslationFn(), chat, isSelf);
 
   if (message.isSilent) {
     title += ' 🔕';
@@ -390,7 +392,7 @@ export async function notifyAboutCall({
     options.vibrate = [200, 100, 200];
   }
 
-  const notification = new Notification(oldTranslate('VoipIncoming'), options);
+  const notification = new Notification(getTranslationFn()('VoipIncoming'), options);
 
   notification.onclick = () => {
     notification.close();

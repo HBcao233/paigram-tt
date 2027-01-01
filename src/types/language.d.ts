@@ -161,6 +161,8 @@ export interface LangPair {
   'AccSwitchToFullscreen': undefined;
   'VoipChatStopScreenCapture': undefined;
   'VoipChatStartScreenCapture': undefined;
+  'VoipGroupPinCamera': undefined;
+  'VoipGroupUnpinCamera': undefined;
   'VoipGroupLeaveAlertEndChat': undefined;
   'VoipSpeaker': undefined;
   'VoipCamera': undefined;
@@ -295,6 +297,7 @@ export interface LangPair {
   'GroupName': undefined;
   'DescriptionOptionalPlaceholder': undefined;
   'DescriptionInfo': undefined;
+  'GroupInfoTitle': undefined;
   'ChannelIntroCreateChannel': undefined;
   'NewMessageTitle': undefined;
   'ChatListSearchNoResults': undefined;
@@ -940,6 +943,7 @@ export interface LangPair {
   'WithinAWeek': undefined;
   'LastSeenOffline': undefined;
   'LastSeenJustNow': undefined;
+  'TimeJustNow': undefined;
   'Online': undefined;
   'Lately': undefined;
   'VoipMutedTapedForSpeak': undefined;
@@ -1008,8 +1012,11 @@ export interface LangPair {
   'WaitingForNetwork': undefined;
   'ScheduleSendWhenOnline': undefined;
   'VoipIncoming': undefined;
+  'ShortNow': undefined;
+  'JustNowAgo': undefined;
   'LiveLocationUpdatedJustNow': undefined;
   'RightNow': undefined;
+  'StoryRepliesLockedButton': undefined;
   'AudioPause': undefined;
   'AudioPlay': undefined;
   'ToggleUserNotifications': undefined;
@@ -1419,10 +1426,78 @@ export interface LangPair {
   'PeerChannel': undefined;
   'WebAppCollapse': undefined;
   'GiftSent': undefined;
-  'TimeJustNow': undefined;
-  'JustNowAgo': undefined;
-  'ShortNow': undefined;
-  'StoryRepliesLockedButton': undefined;
+  'GiftTelegramPremiumOrStarsTitle': undefined;
+  'FolderLinkHeaderAlready': undefined;
+  'DeselectAll': undefined;
+  'SelectAll': undefined;
+  'FolderLinkTitleAddChats': undefined;
+  'FolderLinkTitleAlready': undefined;
+  'FolderLinkTitleAdd': undefined;
+  'FolderLinkTitleRemove': undefined;
+  'FolderLinkPreviewLeft': undefined;
+  'FolderLinkPreviewRight': undefined;
+  'FolderLinkSubtitleRemove': undefined;
+  'FolderLinkButtonRemove': undefined;
+  'FolderLinkButtonRemoveChats': undefined;
+  'ExpiredStory': undefined;
+  'StoryNotFound': undefined;
+  'CreateGroupPeersTitleLastDelimeter': undefined;
+  'SearchEmptyViewTitle': undefined;
+  'UsernameAppNotFound': undefined;
+  'GiftLinkExpired': undefined;
+  'ConversationErrorInaccessibleMessage': undefined;
+  'GroupErrorAccessDenied': undefined;
+  'GroupInviteBadLink': undefined;
+  'BusinessLinkErrorExpired': undefined;
+  'ChannelPostDeleted': undefined;
+  'MessageNotFound': undefined;
+  'StarsAcquired': undefined;
+  'StarsSubscriptionCompleted': undefined;
+  'StarsGiftCompleted': undefined;
+  'CallCameraError': undefined;
+  'RequestAccesErrorHaveNotAccessCall': undefined;
+  'ChatSendAllowedContentTypeText': undefined;
+  'ChatSendAllowedContentTypePhoto': undefined;
+  'ChatSendAllowedContentTypeVideo': undefined;
+  'ChatSendAllowedContentTypeVoiceMessage': undefined;
+  'ChatSendAllowedContentTypeVideoMessage': undefined;
+  'ChatSendAllowedContentTypeFile': undefined;
+  'ChatSendAllowedContentTypeMusic': undefined;
+  'ChatSendAllowedContentTypeSticker': undefined;
+  'ChatSendNotAllowedText': undefined;
+  'AutoDownloadSettingsLastDelimeter': undefined;
+  'UploadSpeedLimited': undefined;
+  'DownloadSpeedLimited': undefined;
+  'StarsTopupLinkEnough': undefined;
+  'StarsTopupLinkTopupAnyway': undefined;
+  'StoryToastViewInChat': undefined;
+  'StoryTooltipGifSent': undefined;
+  'StoryTooltipStickerSent': undefined;
+  'StoryTooltipReactionSent': undefined;
+  'StoryTooltipMessageSent': undefined;
+  'AdReported': undefined;
+  'AdHidden': undefined;
+  'ForumRepliesOnly': undefined;
+  'TopicClosedByAdmin': undefined;
+  'PrivateChat': undefined;
+  'Chat': undefined;
+  'SupportStatus': undefined;
+  'ChatReplyStory': undefined;
+  'ChatEmptyTopicPlaceholderTitle': undefined;
+  'ChatEmptyTopicPlaceholderText': undefined;
+  'ForwardedStory': undefined;
+  'PaymentInvoice': undefined;
+  'BoostingGiveawayChannelStarted': undefined;
+  'Gift2TransactionUpgraded': undefined;
+  'StarMediaPurchase': undefined;
+  'StarSubscriptionPurchase': undefined;
+  'StarsReactionsSent': undefined;
+  'StarsGiveawayPrizeReceived': undefined;
+  'StarsGiftSent': undefined;
+  'StarsGiftReceived': undefined;
+  'Gift2TransactionSent': undefined;
+  'Gift2ConvertedTitle': undefined;
+  'Story': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -1590,9 +1665,6 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'SlowModePlaceholder': {
     'timer': V;
   };
-  'StealthModeComposerPlaceholder': {
-    'timer': V;
-  };
   'ErrorFloodTime': {
     'time': V;
   };
@@ -1681,6 +1753,15 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'LastSeenAtDate': {
     'date': V;
   };
+  'TimeTodayAt': {
+    'time': V;
+  };
+  'TimeYesterdayAt': {
+    'time': V;
+  };
+  'TimeAtDate': {
+    'date': V;
+  };
   'ChannelPermissionDeniedSendMessagesUntil': {
     'date': V;
   };
@@ -1725,8 +1806,8 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'MessageTimerShortDays': {
     'count': V;
   };
-  'MessageTimerShortMinutes': {
-    'count': V;
+  'TimeIn': {
+    'time': V;
   };
   'LiveLocationUpdatedTodayAt': {
     'time': V;
@@ -1737,17 +1818,8 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'LiveLocationUpdatedAtDate': {
     'date': V;
   };
-  'TimeIn': {
-    'time': V;
-  };
-  'TimeTodayAt': {
-    'time': V;
-  };
-  'TimeYesterdayAt': {
-    'time': V;
-  };
-  'TimeAtDate': {
-    'date': V;
+  'StealthModeComposerPlaceholder': {
+    'timer': V;
   };
   'MediaViewDownloading': {
     'count': V;
@@ -2274,6 +2346,84 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'UniqueStatusWearTitle': {
     'gift': V;
   };
+  'ReplyToQuote': {
+    'user': V;
+  };
+  'PushReactText': {
+    'emoji': V;
+    'summary': V;
+  };
+  'ExactTextCopied': {
+    'text': V;
+  };
+  'UserInfoSetCustomPhotoSuccessPhotoText': {
+    'name': V;
+  };
+  'LimitReachedPinnedTopics': {
+    'count': V;
+  };
+  'StarsAcquiredInfo': {
+    'amount': V;
+  };
+  'PaymentInfoHint': {
+    'title': V;
+    'amount': V;
+  };
+  'StarsSubscriptionCompletedText': {
+    'title': V;
+    'amount': V;
+  };
+  'ChatSendAllowedContentText': {
+    'content': V;
+  };
+  'UploadSpeedLimitedMessage': {
+    'speed': V;
+  };
+  'DownloadSpeedLimitedMessage': {
+    'speed': V;
+  };
+  'VoiceMessagesRestrictedByPrivacy': {
+    'user': V;
+  };
+  'ConversationShareLinkTooltipChatOne': {
+    'users': V;
+  };
+  'MessageGiveawayEndedWinners': {
+    'count': V;
+  };
+  'StarTransactionCommission': {
+    'commission': V;
+  };
+  'LimitReachedFolderLinks': {
+    'limit': V;
+    'limit2': V;
+  };
+  'LimitReachedFolderLinksLocked': {
+    'limit': V;
+  };
+  'LimitReachedFolderLinksPremium': {
+    'limit': V;
+  };
+  'LimitReachedSharedFolders': {
+    'limit': V;
+    'limit2': V;
+  };
+  'LimitReachedSharedFoldersLocked': {
+    'limit': V;
+  };
+  'LimitReachedSharedFoldersPremium': {
+    'limit': V;
+  };
+  'LimitReachedPinSavedDialogs': {
+    'limit': V;
+    'limit2': V;
+  };
+  'LimitReachedPinSavedDialogsLocked': {
+    'limit': V;
+  };
+  'LimitReachedPinSavedDialogsPremium': {
+    'limit': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -2394,6 +2544,9 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'LastSeenHoursAgo': {
     'count': V;
   };
+  'TimeMinutesAgo': {
+    'count': V;
+  };
   'StickerPackRemoveStickerCount': {
     'count': V;
   };
@@ -2403,10 +2556,7 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'Years': {
     'count': V;
   };
-  'LiveLocationUpdatedMinutesAgo': {
-    'count': V;
-  };
-  'LiveLocationUpdatedHoursAgo': {
+  'MessageTimerShortMinutes': {
     'count': V;
   };
   'ShortMinutesAgo': {
@@ -2415,7 +2565,10 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'ShortHoursAgo': {
     'count': V;
   };
-  'TimeMinutesAgo': {
+  'LiveLocationUpdatedMinutesAgo': {
+    'count': V;
+  };
+  'LiveLocationUpdatedHoursAgo': {
     'count': V;
   };
   'Seconds': {
@@ -2548,6 +2701,15 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   };
   'ActionBoostApply': {
     'from': V;
+    'count': V;
+  };
+  'FolderLinkHeaderChatsJoin': {
+    'count': V;
+  };
+  'FolderLinkButtonJoinPlural': {
+    'count': V;
+  };
+  'FolderLinkHeaderChatsQuit': {
     'count': V;
   };
 }

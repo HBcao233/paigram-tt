@@ -1,12 +1,13 @@
 import type { ApiStarsAmount, ApiStarsTransaction } from '../../../../api/types';
-import type { OldLangFn } from '../../../../hooks/useOldLang';
+import type { LangKey } from '../../../../types/language';
+import type { LangFn } from '../../../../util/localization';
 
 import { buildStarsTransactionCustomPeer } from '../../../../global/helpers/payments';
 import { formatPercent } from '../../../../util/textFormat';
 
-export function getTransactionTitle(lang: OldLangFn, transaction: ApiStarsTransaction) {
+export function getTransactionTitle(lang: LangFn, transaction: ApiStarsTransaction) {
   if (transaction.starRefCommision) {
-    return lang('StarTransactionCommission', formatPercent(transaction.starRefCommision));
+    return lang('StarTransactionCommission', { commission: formatPercent(transaction.starRefCommision) });
   }
   if (transaction.isGiftUpgrade) return lang('Gift2TransactionUpgraded');
   if (transaction.extendedMedia) return lang('StarMediaPurchase');
@@ -22,7 +23,7 @@ export function getTransactionTitle(lang: OldLangFn, transaction: ApiStarsTransa
   const customPeer = (transaction.peer && transaction.peer.type !== 'peer'
     && buildStarsTransactionCustomPeer(transaction.peer)) || undefined;
 
-  if (customPeer) return customPeer.title || lang(customPeer.titleKey!);
+  if (customPeer) return customPeer.title || lang(customPeer.titleKey! as LangKey);
 
   return transaction.title;
 }

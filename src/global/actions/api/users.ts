@@ -5,7 +5,7 @@ import { ManagementProgress } from '../../../types';
 import { BOT_VERIFICATION_PEERS_LIMIT } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { buildCollectionByKey, unique } from '../../../util/iteratees';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { throttle } from '../../../util/schedulers';
 import { getServerTime } from '../../../util/serverTime';
 import { callApi } from '../../../api/gramjs';
@@ -363,7 +363,7 @@ addActionHandler('importContact', async (global, actions, payload): Promise<void
   const result = await callApi('importContact', { phone, firstName, lastName });
   if (!result) {
     actions.showNotification({
-      message: langProvider.oldTranslate('Contacts.PhoneNumber.NotRegistred'),
+      message: getTranslationFn()('ContactsPhoneNumberNotRegistred'),
       tabId,
     });
 

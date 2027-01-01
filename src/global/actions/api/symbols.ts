@@ -7,8 +7,7 @@ import type { ActionReturnType, GlobalState, TabArgs } from '../../types';
 import { BIRTHDAY_NUMBERS_SET, RESTRICTED_EMOJI_SET } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { buildCollectionByKey } from '../../../util/iteratees';
-import { oldTranslate } from '../../../util/localization';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { pause, throttle } from '../../../util/schedulers';
 import searchWords from '../../../util/searchWords';
 import { callApi } from '../../../api/gramjs';
@@ -380,10 +379,9 @@ addActionHandler('saveGif', async (global, actions, payload): Promise<void> => {
 
   if (!shouldUnsave && length && length >= limit) {
     actions.showNotification({
-      title: langProvider.oldTranslate('LimitReachedFavoriteGifs', limit.toString()),
-      message: isPremium ? langProvider.oldTranslate('LimitReachedFavoriteGifsSubtitlePremium')
-        : langProvider.oldTranslate('LimitReachedFavoriteGifsSubtitle',
-          premiumLimit.toString()),
+      title: getTranslationFn()('LimitReachedFavoriteGifs', { count: limit }),
+      message: isPremium ? getTranslationFn()('LimitReachedFavoriteGifsSubtitlePremium')
+        : getTranslationFn()('LimitReachedFavoriteGifsSubtitle', { count: premiumLimit }),
       ...(!isPremium && {
         action: {
           action: 'openPremiumModal',
@@ -426,10 +424,9 @@ addActionHandler('faveSticker', (global, actions, payload): ActionReturnType => 
 
   if (current >= limit) {
     actions.showNotification({
-      title: langProvider.oldTranslate('LimitReachedFavoriteStickers', limit.toString()),
-      message: isPremium ? langProvider.oldTranslate('LimitReachedFavoriteStickersSubtitlePremium')
-        : langProvider.oldTranslate('LimitReachedFavoriteStickersSubtitle',
-          premiumLimit.toString()),
+      title: getTranslationFn()('LimitReachedFavoriteStickers', { count: limit }),
+      message: isPremium ? getTranslationFn()('LimitReachedFavoriteStickersSubtitlePremium')
+        : getTranslationFn()('LimitReachedFavoriteStickersSubtitle', { count: premiumLimit }),
       ...(!isPremium && {
         action: {
           action: 'openPremiumModal',
@@ -606,7 +603,7 @@ async function loadStickers<T extends GlobalState>(
     if ((error as ApiError).message === 'STICKERSET_INVALID') {
       Object.values(global.byTabId).forEach(({ id: tabId }) => {
         actions.showNotification({
-          message: oldTranslate('StickerPack.ErrorNotFound'),
+          message: getTranslationFn()('StickerPackErrorNotFound'),
           tabId,
         });
 

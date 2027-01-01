@@ -17,7 +17,7 @@ import { ManagementProgress } from '../../../types';
 import { BOT_FATHER_USERNAME, GENERAL_REFETCH_INTERVAL } from '../../../config';
 import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldTranslate } from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import PopupManager from '../../../util/PopupManager';
 import requestActionTimeout from '../../../util/requestActionTimeout';
 import { debounce } from '../../../util/schedulers';
@@ -91,7 +91,10 @@ addActionHandler('clickBotInlineButton', (global, actions, payload): ActionRetur
     }
     case 'copy': {
       copyTextToClipboard(button.copyText);
-      actions.showNotification({ message: oldTranslate('ExactTextCopied', button.copyText), tabId });
+      actions.showNotification({
+        message: getTranslationFn()('ExactTextCopied', { text: button.copyText }),
+        tabId,
+      });
       break;
     }
     case 'callback': {
@@ -792,7 +795,7 @@ addActionHandler('requestAppWebView', async (global, actions, payload): Promise<
   global = getGlobal();
 
   if (!botApp) {
-    actions.showNotification({ message: oldTranslate('lng_username_app_not_found'), tabId });
+    actions.showNotification({ message: getTranslationFn()('UsernameAppNotFound'), tabId });
     return;
   }
 

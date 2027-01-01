@@ -11,7 +11,7 @@ import { selectChatGroupCall } from '../../../global/selectors/calls';
 import buildClassName from '../../../util/buildClassName';
 
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useHeaderPane, { type PaneState } from '../../middle/hooks/useHeaderPane';
 
 import AvatarList from '../../common/AvatarList';
@@ -44,7 +44,7 @@ const GroupCallTopPane: FC<OwnProps & StateProps> = ({
     subscribeToGroupCallUpdates,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleJoinGroupCall = useCallback(() => {
     requestMasterAndJoinGroupCall({
@@ -109,7 +109,9 @@ const GroupCallTopPane: FC<OwnProps & StateProps> = ({
     >
       <div className="info">
         <span className="title">{lang('VoipGroupVoiceChat')}</span>
-        <span className="participants">{lang('Participants', renderingParticipantCount ?? 0, 'i')}</span>
+        <span className="participants">
+          {lang('Participants', { count: renderingParticipantCount ?? 0 }, { pluralValue: renderingParticipantCount ?? 0 })}
+        </span>
       </div>
       {Boolean(renderingFetchedParticipants?.length) && (
         <AvatarList size="small" peers={renderingFetchedParticipants} className="avatars" />

@@ -6,15 +6,15 @@ import type {
   ApiTypeStory,
   StatisticsStoryInteractionCounter,
 } from '../../../api/types';
-import type { OldLangFn } from '../../../hooks/useOldLang';
+import type { LangFn } from '../../../util/localization';
 
 import { getStoryMediaHash } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
 import { formatDateTimeToString } from '../../../util/dates/dateFormat';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Avatar from '../../common/Avatar';
 import StatisticsRecentPostMeta from './StatisticsRecentPostMeta';
@@ -28,7 +28,7 @@ export type OwnProps = {
 };
 
 function StatisticsRecentStory({ chat, story, postStatistic }: OwnProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   const { toggleStoryStatistics } = getActions();
   const isLoaded = story && 'content' in story;
 
@@ -51,7 +51,7 @@ function StatisticsRecentStory({ chat, story, postStatistic }: OwnProps) {
           {renderSummary(lang, chat, imgBlobUrl || mediaThumbnail)}
         </div>
         <div className={styles.meta}>
-          {lang('ChannelStats.ViewsCount', postStatistic.viewsCount, 'i')}
+          {lang('ChannelStatsViewsCount', { count: postStatistic.viewsCount }, { pluralValue: postStatistic.viewsCount })}
         </div>
       </div>
 
@@ -65,7 +65,7 @@ function StatisticsRecentStory({ chat, story, postStatistic }: OwnProps) {
   );
 }
 
-function renderSummary(lang: OldLangFn, chat: ApiChat, blobUrl?: string) {
+function renderSummary(lang: LangFn, chat: ApiChat, blobUrl?: string) {
   return (
     <span>
       {blobUrl ? (

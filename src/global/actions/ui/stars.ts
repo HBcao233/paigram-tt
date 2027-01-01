@@ -2,7 +2,7 @@ import type { ApiInputSavedStarGift, ApiSavedStarGift } from '../../../api/types
 import type { ActionReturnType } from '../../types';
 
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { addTabStateResetterAction } from '../../helpers/meta';
 import { getPrizeStarsTransactionFromGiveaway, getStarsTransactionFromGift } from '../../helpers/payments';
 import { addActionHandler } from '../../index';
@@ -110,8 +110,8 @@ addActionHandler('openStarsBalanceModal', (global, actions, payload): ActionRetu
 
   if (!shouldIgnoreBalance && starBalance && topup && topup.balanceNeeded <= starBalance.amount) {
     actions.showNotification({
-      message: langProvider.oldTranslate('StarsTopupLinkEnough'),
-      actionText: langProvider.oldTranslate('StarsTopupLinkTopupAnyway'),
+      message: getTranslationFn()('StarsTopupLinkEnough'),
+      actionText: getTranslationFn()('StarsTopupLinkTopupAnyway'),
       action: {
         action: 'openStarsBalanceModal',
         payload: { topup, shouldIgnoreBalance: true, tabId },

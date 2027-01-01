@@ -21,7 +21,7 @@ import { renderTextWithEntities } from '../helpers/renderTextWithEntities';
 
 import { useFastClick } from '../../../hooks/useFastClick';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../icons/Icon';
 import PeerColorWrapper from '../PeerColorWrapper';
@@ -49,7 +49,7 @@ const EmbeddedStoryForward: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useEffect(() => {
     if (!story && forwardInfo.fromPeerId && forwardInfo.storyId) {

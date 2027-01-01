@@ -12,7 +12,7 @@ import { LOCAL_TGS_URLS } from '../../common/helpers/animatedAssets';
 
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useRunThrottled from '../../../hooks/useRunThrottled';
 
 import AnimatedIcon from '../../common/AnimatedIcon';
@@ -65,7 +65,7 @@ const GroupCallParticipantMenu: FC<OwnProps & StateProps> = ({
     requestToSpeak,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isDeleteUserModalOpen, openDeleteUserModal, closeDeleteUserModal] = useFlag();
 
   const id = participant?.id;

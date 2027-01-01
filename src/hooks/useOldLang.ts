@@ -2,7 +2,7 @@ import type { LangCode, TimeFormat } from '../types';
 
 import useLang from './useLang';
 
-export interface OldLangFn {
+interface LegacyLangFn {
   (key: string, value?: any, format?: 'i', pluralValue?: number): string;
 
   isRtl?: boolean;
@@ -15,8 +15,8 @@ export interface OldLangFn {
 /**
  * @deprecated Use `useLang` instead.
  */
-const useOldLang = (): OldLangFn => {
-  return useLang() as unknown as OldLangFn;
+const useOldLang = (): LegacyLangFn => {
+  return useLang() as unknown as LegacyLangFn;
 };
 
 export default useOldLang;

@@ -14,7 +14,7 @@ import getIsAppUpdateNeeded from '../../../util/getIsAppUpdateNeeded';
 import getReadableErrorText from '../../../util/getReadableErrorText';
 import { compact, unique } from '../../../util/iteratees';
 import { refreshFromCache } from '../../../util/localization';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import updateIcon from '../../../util/updateIcon';
 import { setPageTitle, setPageTitleInstant } from '../../../util/updatePageTitle';
 import { IS_ELECTRON, IS_WAVE_TRANSFORM_SUPPORTED } from '../../../util/windowEnvironment';
@@ -335,30 +335,31 @@ addActionHandler('showAllowedMessageTypesNotification', (global, actions, payloa
     canSendPlainText, canSendPhotos, canSendVideos, canSendDocuments, canSendAudios,
     canSendStickers, canSendRoundVideos, canSendVoices,
   } = getAllowedAttachmentOptions(chat, chatFullInfo);
+  const lang = getTranslationFn();
   const allowedContent = compact([
-    canSendPlainText ? 'Chat.SendAllowedContentTypeText' : undefined,
-    canSendPhotos ? 'Chat.SendAllowedContentTypePhoto' : undefined,
-    canSendVideos ? 'Chat.SendAllowedContentTypeVideo' : undefined,
-    canSendVoices ? 'Chat.SendAllowedContentTypeVoiceMessage' : undefined,
-    canSendRoundVideos ? 'Chat.SendAllowedContentTypeVideoMessage' : undefined,
-    canSendDocuments ? 'Chat.SendAllowedContentTypeFile' : undefined,
-    canSendAudios ? 'Chat.SendAllowedContentTypeMusic' : undefined,
-    canSendStickers ? 'Chat.SendAllowedContentTypeSticker' : undefined,
-  ]).map((l) => langProvider.oldTranslate(l));
+    canSendPlainText ? lang('ChatSendAllowedContentTypeText') : undefined,
+    canSendPhotos ? lang('ChatSendAllowedContentTypePhoto') : undefined,
+    canSendVideos ? lang('ChatSendAllowedContentTypeVideo') : undefined,
+    canSendVoices ? lang('ChatSendAllowedContentTypeVoiceMessage') : undefined,
+    canSendRoundVideos ? lang('ChatSendAllowedContentTypeVideoMessage') : undefined,
+    canSendDocuments ? lang('ChatSendAllowedContentTypeFile') : undefined,
+    canSendAudios ? lang('ChatSendAllowedContentTypeMusic') : undefined,
+    canSendStickers ? lang('ChatSendAllowedContentTypeSticker') : undefined,
+  ]);
 
   if (!allowedContent.length) {
     actions.showNotification({
-      message: langProvider.oldTranslate('Chat.SendNotAllowedText'),
+      message: lang('ChatSendNotAllowedText'),
       tabId,
     });
     return;
   }
 
-  const lastDelimiter = langProvider.oldTranslate('AutoDownloadSettings.LastDelimeter');
+  const lastDelimiter = lang('AutoDownloadSettingsLastDelimeter');
   const allowedContentString = allowedContent.join(', ').replace(/,([^,]*)$/, `${lastDelimiter}$1`);
 
   actions.showNotification({
-    message: langProvider.oldTranslate('Chat.SendAllowedContentText', allowedContentString),
+    message: lang('ChatSendAllowedContentText', { content: allowedContentString }),
     tabId,
   });
 });
@@ -800,7 +801,7 @@ addActionHandler('updatePageTitle', (global, actions, payload): ActionReturnType
     const { chatId, threadId } = messageList;
     const currentChat = selectChat(global, chatId);
     if (currentChat) {
-      const title = getChatTitle(langProvider.oldTranslate, currentChat, chatId === currentUserId);
+      const title = getChatTitle(getTranslationFn(), currentChat, chatId === currentUserId);
       const topic = selectTopic(global, chatId, threadId);
       if (currentChat.isForum && topic) {
         setPageTitle(`${prefix}${title} › ${topic.title}`);
@@ -856,12 +857,13 @@ addActionHandler('processPremiumFloodWait', (global, actions, payload): ActionRe
 
   const unblurredTabIds = Object.values(global.byTabId).filter((l) => !l.isBlurred).map((l) => l.id);
 
+  const lang = getTranslationFn();
   unblurredTabIds.forEach((tabId) => {
     actions.showNotification({
-      title: langProvider.oldTranslate(isUpload ? 'UploadSpeedLimited' : 'DownloadSpeedLimited'),
-      message: langProvider.oldTranslate(
+      title: lang(isUpload ? 'UploadSpeedLimited' : 'DownloadSpeedLimited'),
+      message: lang(
         isUpload ? 'UploadSpeedLimitedMessage' : 'DownloadSpeedLimitedMessage',
-        isUpload ? bandwidthPremiumUploadSpeedup : bandwidthPremiumDownloadSpeedup,
+        { speed: isUpload ? bandwidthPremiumUploadSpeedup : bandwidthPremiumDownloadSpeedup },
       ),
       duration: FLOOD_PREMIUM_WAIT_NOTIFICATION_DURATION,
       tabId,

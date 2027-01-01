@@ -23,9 +23,10 @@ import { renderTextWithEntities } from '../../../common/helpers/renderTextWithEn
 
 import useCurrentOrPrev from '../../../../hooks/useCurrentOrPrev';
 import useFlag from '../../../../hooks/useFlag';
+import type { LangKey } from '../../../../types/language';
+
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 
 import AnimatedIconFromSticker from '../../../common/AnimatedIconFromSticker';
 import Avatar from '../../../common/Avatar';
@@ -83,7 +84,6 @@ const GiftInfoModal = ({
   const [isConvertConfirmOpen, openConvertConfirm, closeConvertConfirm] = useFlag();
 
   const lang = useLang();
-  const oldLang = useOldLang();
 
   const isOpen = Boolean(modal);
   const renderingModal = useCurrentOrPrev(modal);
@@ -350,7 +350,7 @@ const GiftInfoModal = ({
           !fromId ? (
             <>
               <Avatar size="small" peer={CUSTOM_PEER_HIDDEN} />
-              <span className={styles.unknown}>{oldLang(CUSTOM_PEER_HIDDEN.titleKey!)}</span>
+              <span className={styles.unknown}>{lang(CUSTOM_PEER_HIDDEN.titleKey! as LangKey)}</span>
             </>
           ) : { chatId: fromId },
         ]);
@@ -599,7 +599,7 @@ const GiftInfoModal = ({
     };
   }, [
     typeGift, savedGift, renderingTargetPeer, giftSticker, lang,
-    canManage, hasConvertOption, isSender, oldLang, tonExplorerUrl,
+    canManage, hasConvertOption, isSender, tonExplorerUrl,
     gift, giftAttributes, renderFooterButton, isTargetChat,
     SettingsMenuButton, isOpen, isGiftUnique, renderingModal,
     collectibleEmojiStatuses, currentUserEmojiStatus,

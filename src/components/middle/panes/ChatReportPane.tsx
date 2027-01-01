@@ -14,7 +14,7 @@ import buildClassName from '../../../util/buildClassName';
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useHeaderPane, { type PaneState } from '../hooks/useHeaderPane';
 
 import Icon from '../../common/icons/Icon';
@@ -62,7 +62,7 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
     hideChatReportPane,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isBlockUserModalOpen, openBlockUserModal, closeBlockUserModal] = useFlag();
   const [shouldReportSpam, setShouldReportSpam] = useState<boolean>(true);
   const [shouldDeleteChat, setShouldDeleteChat] = useState<boolean>(true);
@@ -141,7 +141,7 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
           className="ChatReportPane--Button"
           onClick={handleAddContact}
         >
-          {lang('lng_new_contact_add')}
+          {lang('AddContact')}
         </Button>
       )}
       {renderingCanBlockContact && (
@@ -153,7 +153,7 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
           className="ChatReportPane--Button"
           onClick={openBlockUserModal}
         >
-          {lang('lng_new_contact_block')}
+          {lang('BlockContact')}
         </Button>
       )}
       {renderingCanReportSpam && !renderingCanBlockContact && (
@@ -165,7 +165,7 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
           className="ChatReportPane--Button"
           onClick={openBlockUserModal}
         >
-          {lang('lng_report_spam_and_leave')}
+          {lang('ReportSpamAndLeave')}
         </Button>
       )}
       <Button
@@ -181,10 +181,10 @@ const ChatReportPane: FC<OwnProps & StateProps> = ({
       <ConfirmDialog
         isOpen={isBlockUserModalOpen}
         onClose={closeBlockUserModal}
-        title={lang('BlockUserTitle', user ? getUserFirstOrLastName(user) : getChatTitle(lang, chat!))}
+        title={lang('BlockUserTitle', { user: user ? getUserFirstOrLastName(user) : getChatTitle(lang, chat!) })}
         text={user
-          ? lang('UserInfo.BlockConfirmationTitle', getUserFullName(user))
-          : lang('Chat.Confirm.ReportSpam.Channel')}
+          ? lang('UserInfoBlockConfirmationTitle', { user: getUserFullName(user) })
+          : lang('ChatConfirmReportSpamChannel')}
         confirmIsDestructive
         confirmLabel={lang('Block')}
         confirmHandler={user ? handleConfirmBlock : handleChatReportSpam}

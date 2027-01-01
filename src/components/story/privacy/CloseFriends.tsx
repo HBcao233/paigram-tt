@@ -11,7 +11,7 @@ import { unique } from '../../../util/iteratees';
 
 import useEffectWithPrevDeps from '../../../hooks/useEffectWithPrevDeps';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PeerPicker from '../../common/pickers/PeerPicker';
@@ -32,7 +32,7 @@ function CloseFriends({
 }: OwnProps) {
   const { saveCloseFriends } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSubmitShown, setIsSubmitShown] = useState<boolean>(false);
   const [newSelectedContactIds, setNewSelectedContactIds] = useState<string[]>([]);

@@ -2,7 +2,7 @@ import React, { memo } from '../../../lib/teact/teact';
 
 import buildClassName from '../../../util/buildClassName';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Button from '../../ui/Button';
 import Modal, { type OwnProps as ModalProps } from '../../ui/Modal';
@@ -27,7 +27,7 @@ const PickerModal = ({
   withPremiumGradient,
   ...modalProps
 }: OwnProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const hasButton = Boolean(confirmButtonText || onConfirm);
 
   return (

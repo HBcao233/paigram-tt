@@ -30,7 +30,7 @@ import { renderTextWithEntities } from '../helpers/renderTextWithEntities';
 import { useFastClick } from '../../../hooks/useFastClick';
 import { useIsIntersecting } from '../../../hooks/useIntersectionObserver';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useThumbnail from '../../../hooks/useThumbnail';
 import useMessageTranslation from '../../middle/message/hooks/useMessageTranslation';
 
@@ -115,7 +115,7 @@ const EmbeddedMessage: FC<OwnProps> = ({
     chatTranslations, message?.chatId, shouldTranslate ? message?.id : undefined, requestedChatTranslationLanguage,
   );
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const senderTitle = sender ? getPeerTitle(lang, sender)
     : (replyForwardInfo?.hiddenUserName || message?.forwardInfo?.hiddenUserName);
@@ -195,7 +195,7 @@ const EmbeddedMessage: FC<OwnProps> = ({
       <span className="embedded-sender-wrapper">
         {checkShouldRenderSenderTitle() && (
           <span className="embedded-sender">
-            {renderText(isReplyToQuote ? lang('ReplyToQuote', senderTitle) : senderTitle)}
+            {renderText(isReplyToQuote ? lang('ReplyToQuote', { user: senderTitle }) : senderTitle)}
           </span>
         )}
         {icon && <Icon name={icon} className="embedded-chat-icon" />}

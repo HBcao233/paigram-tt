@@ -11,7 +11,6 @@ import type {
   ApiTopic,
   ApiUser,
 } from '../../api/types';
-import type { OldLangFn } from '../../hooks/useOldLang';
 import type {
   CustomPeer, ThreadId,
 } from '../../types';
@@ -83,7 +82,7 @@ export function isAnonymousForwardsChat(chatId: string) {
   return chatId === ANONYMOUS_USER_ID;
 }
 
-export function getChatTypeString(chat: ApiChat) {
+export function getChatTypeString(chat: ApiChat): 'PrivateChat' | 'AccDescrGroup' | 'AccDescrChannel' | 'Chat' {
   switch (chat.type) {
     case 'chatTypePrivate':
       return 'PrivateChat';
@@ -104,7 +103,7 @@ export function getPrivateChatUserId(chat: ApiChat) {
   return chat.id;
 }
 
-export function getChatTitle(lang: OldLangFn | LangFn, chat: ApiChat, isSelf = false) {
+export function getChatTitle(lang: LangFn, chat: ApiChat, isSelf = false) {
   if (isSelf) {
     return lang('SavedMessages');
   }
@@ -250,7 +249,7 @@ export function getAllowedAttachmentOptions(
 }
 
 export function getMessageSendingRestrictionReason(
-  lang: OldLangFn,
+  lang: LangFn,
   currentUserBannedRights?: ApiChatBannedRights,
   defaultBannedRights?: ApiChatBannedRights,
 ) {
@@ -258,24 +257,26 @@ export function getMessageSendingRestrictionReason(
     const { untilDate } = currentUserBannedRights;
     return untilDate && untilDate < FOREVER_BANNED_DATE
       ? lang(
-        'Channel.Persmission.Denied.SendMessages.Until',
-        lang(
-          'formatDateAtTime',
-          [formatDateToString(new Date(untilDate * 1000), lang.code), formatTime(lang, untilDate * 1000)],
-        ),
+        'ChannelPermissionDeniedSendMessagesUntil',
+        {
+          date: lang('FormatDateAtTime', {
+            date: formatDateToString(new Date(untilDate * 1000), lang.code),
+            time: formatTime(lang, untilDate * 1000),
+          }),
+        },
       )
-      : lang('Channel.Persmission.Denied.SendMessages.Forever');
+      : lang('ChannelPersmissionDeniedSendMessagesForever');
   }
 
   if (defaultBannedRights?.sendMessages) {
-    return lang('Channel.Persmission.Denied.SendMessages.DefaultRestrictedText');
+    return lang('ChannelPersmissionDeniedSendMessagesDefaultRestrictedText');
   }
 
   return undefined;
 }
 
 export function getForumComposerPlaceholder(
-  lang: OldLangFn,
+  lang: LangFn,
   chat?: ApiChat,
   threadId: ThreadId = MAIN_THREAD_ID,
   topics?: Record<number, ApiTopic>,
@@ -287,7 +288,7 @@ export function getForumComposerPlaceholder(
 
   if (threadId === MAIN_THREAD_ID) {
     if (isReplying || (topics && !topics[GENERAL_TOPIC_ID]?.isClosed)) return undefined;
-    return lang('lng_forum_replies_only');
+    return lang('ForumRepliesOnly');
   }
 
   const topic = topics?.[Number(threadId)];
@@ -310,7 +311,7 @@ export function getCanDeleteChat(chat: ApiChat) {
   return isChatBasicGroup(chat) || ((isChatSuperGroup(chat) || isChatChannel(chat)) && chat.isCreator);
 }
 
-export function getFolderDescriptionText(lang: OldLangFn, folder: ApiChatFolder, chatsCount?: number) {
+export function getFolderDescriptionText(lang: LangFn, folder: ApiChatFolder, chatsCount?: number) {
   const {
     excludedChatIds, includedChatIds,
     bots, groups, contacts, nonContacts, channels,
@@ -326,7 +327,7 @@ export function getFolderDescriptionText(lang: OldLangFn, folder: ApiChatFolder,
       || (excludedChatIds?.length)
       || (includedChatIds?.length)
     )) {
-    return lang('Chats', chatsCount);
+    return lang('Chats');
   }
 
   // Otherwise, we return a short description of a single filter
@@ -345,7 +346,7 @@ export function getFolderDescriptionText(lang: OldLangFn, folder: ApiChatFolder,
   }
 }
 
-export function getMessageSenderName(lang: OldLangFn, chatId: string, sender?: ApiPeer) {
+export function getMessageSenderName(lang: LangFn, chatId: string, sender?: ApiPeer) {
   if (!sender || isUserId(chatId)) {
     return undefined;
   }
@@ -414,21 +415,21 @@ export function getIsSavedDialog(chatId: string, threadId: ThreadId | undefined,
   return chatId === currentUserId && threadId !== MAIN_THREAD_ID;
 }
 
-export function getGroupStatus(lang: OldLangFn, chat: ApiChat) {
+export function getGroupStatus(lang: LangFn, chat: ApiChat) {
   const chatTypeString = lang(getChatTypeString(chat));
   const { membersCount } = chat;
 
   if (chat.isRestricted) {
-    return chatTypeString === 'Channel' ? 'channel is inaccessible' : 'group is inaccessible';
+    return lang(isChatChannel(chat) ? 'ChannelInaccessible' : 'GroupInaccessible');
   }
 
   if (!membersCount) {
     return chatTypeString;
   }
 
-  return chatTypeString === 'Channel'
-    ? lang('Subscribers', membersCount, 'i')
-    : lang('Members', membersCount, 'i');
+  return isChatChannel(chat)
+    ? lang('Subscribers', { count: membersCount }, { pluralValue: membersCount })
+    : lang('NMembers', { count: membersCount }, { pluralValue: membersCount });
 }
 
 export function getCustomPeerFromInvite(invite: ApiChatInviteInfo): CustomPeer {

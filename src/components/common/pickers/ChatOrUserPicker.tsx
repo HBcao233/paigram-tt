@@ -23,7 +23,7 @@ import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import useInputFocusOnOpen from '../../../hooks/useInputFocusOnOpen';
 import useKeyboardListNavigation from '../../../hooks/useKeyboardListNavigation';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Button from '../../ui/Button';
 import InfiniteScroll from '../../ui/InfiniteScroll';
@@ -74,7 +74,7 @@ const ChatOrUserPicker: FC<OwnProps> = ({
 }) => {
   const { loadTopics } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
@@ -309,7 +309,7 @@ const ChatOrUserPicker: FC<OwnProps> = ({
             {viewportIds.map(renderChatItem)}
           </InfiniteScroll>
         ) : viewportIds && !viewportIds.length ? (
-          <p className="no-results">{lang('lng_blocked_list_not_found')}</p>
+          <p className="no-results">{lang('BlockedListNotFound')}</p>
         ) : (
           <Loading />
         )}

@@ -3,7 +3,7 @@ import React, { memo, useCallback } from '../../../lib/teact/teact';
 import { getActions } from '../../../global';
 
 import type { ApiMessage, StatisticsMessageInteractionCounter } from '../../../api/types';
-import type { OldLangFn } from '../../../hooks/useOldLang';
+import type { LangFn } from '../../../util/localization';
 
 import {
   getMessageMediaHash,
@@ -15,8 +15,8 @@ import buildClassName from '../../../util/buildClassName';
 import { formatDateTimeToString } from '../../../util/dates/dateFormat';
 import { renderMessageSummary } from '../../common/helpers/renderMessageText';
 
+import useLang from '../../../hooks/useLang';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 import StatisticsRecentPostMeta from './StatisticsRecentPostMeta';
@@ -29,7 +29,7 @@ export type OwnProps = {
 };
 
 const StatisticsRecentMessage: FC<OwnProps> = ({ postStatistic, message }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { toggleMessageStatistics } = getActions();
 
   const mediaThumbnail = getMessageMediaThumbDataUri(message);
@@ -53,7 +53,7 @@ const StatisticsRecentMessage: FC<OwnProps> = ({ postStatistic, message }) => {
           {renderSummary(lang, message, mediaBlobUrl || mediaThumbnail, isRoundVideo)}
         </div>
         <div className={styles.meta}>
-          {lang('ChannelStats.ViewsCount', postStatistic.viewsCount, 'i')}
+          {lang('ChannelStatsViewsCount', { count: postStatistic.viewsCount }, { pluralValue: postStatistic.viewsCount })}
         </div>
       </div>
 
@@ -67,7 +67,7 @@ const StatisticsRecentMessage: FC<OwnProps> = ({ postStatistic, message }) => {
   );
 };
 
-function renderSummary(lang: OldLangFn, message: ApiMessage, blobUrl?: string, isRoundVideo?: boolean) {
+function renderSummary(lang: LangFn, message: ApiMessage, blobUrl?: string, isRoundVideo?: boolean) {
   if (!blobUrl) {
     return renderMessageSummary(lang, message);
   }

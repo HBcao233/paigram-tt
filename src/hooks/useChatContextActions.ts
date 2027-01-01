@@ -11,7 +11,7 @@ import {
 } from '../global/helpers';
 import { compact } from '../util/iteratees';
 import { IS_ELECTRON, IS_OPEN_IN_NEW_TAB_SUPPORTED } from '../util/windowEnvironment';
-import useOldLang from './useOldLang';
+import useLang from './useLang';
 
 const useChatContextActions = ({
   chat,
@@ -44,7 +44,7 @@ const useChatContextActions = ({
   handleChatFolderChange: NoneToVoidFunction;
   handleReport?: NoneToVoidFunction;
 }, isInSearch = false) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { isSelf } = user || {};
   const isServiceNotifications = user?.id === SERVICE_NOTIFICATIONS_USER_ID;
@@ -61,14 +61,14 @@ const useChatContextActions = ({
     }
 
     if (getCanDeleteChat(chat)) {
-      return lang('DeleteChat');
+      return lang('DeleteThisChat');
     }
 
     if (isChatChannel(chat)) {
       return lang('LeaveChannel');
     }
 
-    return lang('Group.LeaveGroup');
+    return lang('GroupLeaveGroup');
   }, [chat, isSavedDialog, lang]);
 
   return useMemo(() => {
@@ -130,19 +130,19 @@ const useChatContextActions = ({
     }
 
     const actionAddToFolder = canChangeFolder ? {
-      title: lang('ChatList.Filter.AddToFolder'),
+      title: lang('ChatListFilterAddToFolder'),
       icon: 'folder',
       handler: handleChatFolderChange,
     } : undefined;
 
     const actionMute = isMuted
       ? {
-        title: lang('ChatList.Unmute'),
+        title: lang('ChatsUnmute'),
         icon: 'unmute',
         handler: () => updateChatMutedState({ chatId: chat.id, isMuted: false }),
       }
       : {
-        title: `${lang('ChatList.Mute')}...`,
+        title: `${lang('ChatsMute')}...`,
         icon: 'mute',
         handler: handleMute,
       };
@@ -165,7 +165,7 @@ const useChatContextActions = ({
 
     const canReport = handleReport && !user && (isChatChannel(chat) || isChatGroup(chat));
     const actionReport = canReport
-      ? { title: lang('ReportPeer.Report'), icon: 'flag', handler: handleReport }
+      ? { title: lang('ReportPeerReport'), icon: 'flag', handler: handleReport }
       : undefined;
 
     const isInFolder = folderId !== undefined;

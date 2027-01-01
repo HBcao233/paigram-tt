@@ -14,7 +14,7 @@ import { SESSION_USER_KEY } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { getShippingError, shouldClosePaymentModal } from '../../../util/getReadableErrorText';
 import { unique } from '../../../util/iteratees';
-import { oldSetLanguage } from '../../../util/localization';
+import { getTranslationFn, loadAndChangeLanguage } from '../../../util/localization';
 import { clearWebTokenAuth } from '../../../util/routing';
 import { setServerTimeOffset } from '../../../util/serverTime';
 import { forceWebsync } from '../../../util/websync';
@@ -99,8 +99,8 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
 
 function onUpdateApiReady<T extends GlobalState>(global: T) {
   const language = global.settings.byKey.language as LangCode;
-  void oldSetLanguage(language).then((isSuccess) => {
-    if (!isSuccess) {
+  void loadAndChangeLanguage(language, true).then((isSuccess) => {
+    if (!isSuccess && getTranslationFn().code !== language) {
       // eslint-disable-next-line no-console
       console.warn('[Localization] Failed to apply language after API ready:', language);
     }

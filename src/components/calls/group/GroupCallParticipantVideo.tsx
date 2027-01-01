@@ -21,8 +21,8 @@ import formatGroupCallVolume from './helpers/formatGroupCallVolume';
 
 import useInterval from '../../../hooks/schedulers/useInterval';
 import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import FullNameTitle from '../../common/FullNameTitle';
 import Icon from '../../common/icons/Icon';
@@ -61,7 +61,7 @@ const GroupCallParticipantVideo: FC<OwnProps & StateProps> = ({
   user,
   chat,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const thumbnailRef = useRef<HTMLCanvasElement>(null);
@@ -100,7 +100,7 @@ const GroupCallParticipantVideo: FC<OwnProps & StateProps> = ({
     }
 
     if (participant.volume && participant.volume !== GROUP_CALL_DEFAULT_VOLUME) {
-      return lang('SpeakingWithVolume', formatGroupCallVolume(participant))
+      return lang('SpeakingWithVolume', { volume: formatGroupCallVolume(participant) })
         .replace('%%', '%');
     }
 
@@ -290,7 +290,7 @@ const GroupCallParticipantVideo: FC<OwnProps & StateProps> = ({
             ripple
             color="translucent"
             className={styles.pinButton}
-            ariaLabel={lang(isPinned ? 'lng_group_call_context_unpin_camera' : 'lng_group_call_context_pin_camera')}
+            ariaLabel={lang(isPinned ? 'VoipGroupUnpinCamera' : 'VoipGroupPinCamera')}
             onClick={handleClickPin}
           >
             <Icon name={isPinned ? 'unpin' : 'pin'} />

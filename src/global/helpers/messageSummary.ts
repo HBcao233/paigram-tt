@@ -3,7 +3,7 @@ import type { TeactNode } from '../../lib/teact/teact';
 import type {
   ApiMediaExtendedPreview, ApiMessage, MediaContent, StatefulMediaContent,
 } from '../../api/types';
-import type { OldLangFn } from '../../hooks/useOldLang';
+import type { LangFn } from '../../util/localization';
 import { ApiMessageEntityTypes } from '../../api/types';
 
 import { CONTENT_NOT_SUPPORTED } from '../../config';
@@ -17,7 +17,7 @@ const SPOILER_CHARS = ['⠺', '⠵', '⠞', '⠟'];
 export const TRUNCATED_SUMMARY_LENGTH = 80;
 
 export function getMessageSummaryText(
-  lang: OldLangFn,
+  lang: LangFn,
   message: ApiMessage,
   statefulContent: StatefulMediaContent | undefined,
   noEmoji = false,
@@ -106,12 +106,12 @@ export function getMessageSummaryEmoji(message: ApiMessage) {
 }
 
 export function getMediaContentTypeDescription(
-  lang: OldLangFn, content: MediaContent, statefulContent: StatefulMediaContent | undefined,
+  lang: LangFn, content: MediaContent, statefulContent: StatefulMediaContent | undefined,
 ) {
   return getSummaryDescription(lang, content, statefulContent);
 }
 export function getMessageSummaryDescription(
-  lang: OldLangFn,
+  lang: LangFn,
   message: ApiMessage,
   statefulContent: StatefulMediaContent | undefined,
   truncatedText?: string | TeactNode,
@@ -120,7 +120,7 @@ export function getMessageSummaryDescription(
   return getSummaryDescription(lang, message.content, statefulContent, message, truncatedText, isExtended);
 }
 function getSummaryDescription(
-  lang: OldLangFn,
+  lang: LangFn,
   mediaContent: MediaContent,
   statefulContent: StatefulMediaContent | undefined,
   message?: ApiMessage,
@@ -160,7 +160,7 @@ function getSummaryDescription(
 
   if (message?.groupedId || isPaidMediaAlbum) {
     hasUsedTruncatedText = true;
-    summary = truncatedText || lang('lng_in_dlg_album');
+    summary = truncatedText || lang('InDlgAlbum');
   }
 
   if (photo || isPaidMediaSinglePhoto) {
@@ -216,11 +216,11 @@ function getSummaryDescription(
   }
 
   if (location?.mediaType === 'geo' || location?.mediaType === 'venue') {
-    summary = lang('Message.Location');
+    summary = lang('MessageLocation');
   }
 
   if (location?.mediaType === 'geoLive') {
-    summary = lang('Message.LiveLocation');
+    summary = lang('MessageLiveLocation');
   }
 
   if (game) {
@@ -232,11 +232,11 @@ function getSummaryDescription(
   }
 
   if (giveawayResults) {
-    summary = lang('Message.GiveawayEndedWinners', giveawayResults.winnersCount);
+    summary = lang('MessageGiveawayEndedWinners', { count: giveawayResults.winnersCount });
   }
 
   if (storyData) {
-    summary = truncatedText || (message ? lang('ForwardedStory') : lang('Chat.ReplyStory'));
+    summary = truncatedText || (message ? lang('ForwardedStory') : lang('ChatReplyStory'));
   }
 
   return summary || CONTENT_NOT_SUPPORTED;

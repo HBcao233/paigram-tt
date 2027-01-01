@@ -14,8 +14,7 @@ import { cancelScrollBlockingAnimation, isAnimatingScroll } from '../../../util/
 import { copyHtmlToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { compact, findLast } from '../../../util/iteratees';
-import * as langProvider from '../../../util/localization';
-import { oldTranslate } from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 import {
   getIsSavedDialog,
@@ -406,7 +405,7 @@ addActionHandler('focusMessage', (global, actions, payload): ActionReturnType =>
 
   const chat = selectChat(global, chatId);
   if (!chat) {
-    actions.showNotification({ message: oldTranslate('Conversation.ErrorInaccessibleMessage'), tabId });
+    actions.showNotification({ message: getTranslationFn()('ConversationErrorInaccessibleMessage'), tabId });
     return undefined;
   }
 
@@ -969,7 +968,7 @@ addActionHandler('closePaidReactionModal', (global, actions, payload): ActionRet
 
 function copyTextForMessages(global: GlobalState, chatId: string, messageIds: number[]) {
   const { type: messageListType, threadId } = selectCurrentMessageList(global) || {};
-  const lang = langProvider.oldTranslate;
+  const lang = getTranslationFn();
 
   const chat = selectChat(global, chatId);
 

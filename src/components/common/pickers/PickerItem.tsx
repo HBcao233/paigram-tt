@@ -4,7 +4,7 @@ import buildClassName from '../../../util/buildClassName';
 import { IS_IOS } from '../../../util/windowEnvironment';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import RippleEffect from '../../ui/RippleEffect';
 
@@ -43,7 +43,7 @@ const PickerItem = ({
   onClick,
   onDisabledClick,
 }: OwnProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isClickable = !inactive && !disabled;
   const handleClick = useLastCallback(() => {

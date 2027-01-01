@@ -6,7 +6,7 @@ import type { ActionReturnType, GlobalState } from '../../types';
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { subscribe, unsubscribe } from '../../../util/notifications';
-import { oldSetLanguage, setTimeFormat } from '../../../util/localization';
+import { getTranslationFn, loadAndChangeLanguage, setTimeFormat } from '../../../util/localization';
 import { decryptSessionByCurrentHash } from '../../../util/passcode';
 import { applyPerformanceSettings } from '../../../util/perfomanceSettings';
 import { hasStoredSession, storeSession } from '../../../util/sessions';
@@ -140,8 +140,8 @@ addCallback((global: GlobalState) => {
 
   setTimeFormat(timeFormat);
 
-  void oldSetLanguage(language as LangCode, undefined, true).then((isSuccess) => {
-    if (!isSuccess) {
+  void loadAndChangeLanguage(language as LangCode, true).then((isSuccess) => {
+    if (!isSuccess && getTranslationFn().code !== language) {
       // eslint-disable-next-line no-console
       console.warn('[Localization] Failed to apply language on initialization:', language);
     }

@@ -3,8 +3,9 @@ import React, { memo, useCallback, useEffect } from '../../../../lib/teact/teact
 import { getActions, withGlobal } from '../../../../global';
 
 import type { ApiLimitTypeWithModal } from '../../../../api/types';
-import type { OldLangFn } from '../../../../hooks/useOldLang';
 import type { IconName } from '../../../../types/icons';
+import type { RegularLangKey, RegularLangKeyWithVariables } from '../../../../types/language';
+import type { LangFn } from '../../../../util/localization';
 
 import { MAX_UPLOAD_FILEPART_SIZE } from '../../../../config';
 import { selectIsCurrentUserPremium, selectIsPremiumPurchaseBlocked } from '../../../../global/selectors';
@@ -13,7 +14,7 @@ import { formatFileSize } from '../../../../util/textFormat';
 import renderText from '../../../common/helpers/renderText';
 
 import useFlag from '../../../../hooks/useFlag';
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import Icon from '../../../common/icons/Icon';
 import Button from '../../../ui/Button';
@@ -22,7 +23,7 @@ import PremiumLimitsCompare from './PremiumLimitsCompare';
 
 import styles from './PremiumLimitReachedModal.module.scss';
 
-const LIMIT_DESCRIPTION: Record<ApiLimitTypeWithModal, string> = {
+const LIMIT_DESCRIPTION: Record<ApiLimitTypeWithModal, RegularLangKey> = {
   dialogFiltersChats: 'LimitReachedChatInFolders',
   uploadMaxFileparts: 'LimitReachedFileSize',
   dialogFilters: 'LimitReachedFolders',
@@ -34,7 +35,7 @@ const LIMIT_DESCRIPTION: Record<ApiLimitTypeWithModal, string> = {
   savedDialogsPinned: 'LimitReachedPinSavedDialogs',
 };
 
-const LIMIT_DESCRIPTION_BLOCKED: Record<ApiLimitTypeWithModal, string> = {
+const LIMIT_DESCRIPTION_BLOCKED: Record<ApiLimitTypeWithModal, RegularLangKey> = {
   dialogFiltersChats: 'LimitReachedChatInFoldersLocked',
   uploadMaxFileparts: 'LimitReachedFileSizeLocked',
   dialogFilters: 'LimitReachedFoldersLocked',
@@ -46,7 +47,7 @@ const LIMIT_DESCRIPTION_BLOCKED: Record<ApiLimitTypeWithModal, string> = {
   savedDialogsPinned: 'LimitReachedPinSavedDialogsLocked',
 };
 
-const LIMIT_DESCRIPTION_PREMIUM: Record<ApiLimitTypeWithModal, string> = {
+const LIMIT_DESCRIPTION_PREMIUM: Record<ApiLimitTypeWithModal, RegularLangKey> = {
   dialogFiltersChats: 'LimitReachedChatInFoldersPremium',
   uploadMaxFileparts: 'LimitReachedFileSizePremium',
   dialogFilters: 'LimitReachedFoldersPremium',
@@ -70,11 +71,11 @@ const LIMIT_ICON: Record<ApiLimitTypeWithModal, IconName> = {
   savedDialogsPinned: 'pin-badge',
 };
 
-const LIMIT_VALUE_FORMATTER: Partial<Record<ApiLimitTypeWithModal, (...args: any[]) => string>> = {
-  uploadMaxFileparts: (lang: OldLangFn, value: number) => {
+const LIMIT_VALUE_FORMATTER: Partial<Record<ApiLimitTypeWithModal, (lang: LangFn, value: number) => string>> = {
+  uploadMaxFileparts: (lang: LangFn, value: number) => {
     // The real size is not exactly 4gb, so we need to round it
-    if (value === 8000) return lang('FileSize.GB', '4');
-    if (value === 4000) return lang('FileSize.GB', '2');
+    if (value === 8000) return lang('FileSizeGB', { count: '4' });
+    if (value === 4000) return lang('FileSizeGB', { count: '2' });
     return formatFileSize(lang, value * MAX_UPLOAD_FILEPART_SIZE);
   },
 };
@@ -88,13 +89,13 @@ function getLimiterDescription({
   premiumValue,
   valueFormatter,
 }: {
-  lang: OldLangFn;
+  lang: LangFn;
   limitType?: ApiLimitTypeWithModal;
   isPremium?: boolean;
   canBuyPremium?: boolean;
   defaultValue?: number;
   premiumValue?: number;
-  valueFormatter?: (...args: any[]) => string;
+  valueFormatter?: (lang: LangFn, value: number) => string;
 }) {
   if (!limitType) {
     return undefined;
@@ -104,13 +105,20 @@ function getLimiterDescription({
   const premiumValueFormatted = valueFormatter ? valueFormatter(lang, premiumValue) : premiumValue;
 
   if (isPremium) {
-    return lang(LIMIT_DESCRIPTION_PREMIUM[limitType], premiumValueFormatted);
+    return lang(LIMIT_DESCRIPTION_PREMIUM[limitType] as RegularLangKeyWithVariables, {
+      limit: premiumValueFormatted,
+      limit2: premiumValueFormatted,
+    });
   }
 
   return canBuyPremium
-    ? lang(LIMIT_DESCRIPTION[limitType],
-      limitType === 'channelsPublic' ? premiumValueFormatted : [defaultValueFormatted, premiumValueFormatted])
-    : lang(LIMIT_DESCRIPTION_BLOCKED[limitType], defaultValueFormatted);
+    ? lang(LIMIT_DESCRIPTION[limitType] as RegularLangKeyWithVariables, {
+      limit: defaultValueFormatted,
+      limit2: premiumValueFormatted,
+    })
+    : lang(LIMIT_DESCRIPTION_BLOCKED[limitType] as RegularLangKeyWithVariables, {
+      limit: defaultValueFormatted,
+    });
 }
 
 export type OwnProps = {
@@ -132,7 +140,7 @@ const PremiumLimitReachedModal: FC<OwnProps & StateProps> = ({
   canBuyPremium,
 }) => {
   const { closeLimitReachedModal, openPremiumModal } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [isClosing, startClosing, stopClosing] = useFlag();
 

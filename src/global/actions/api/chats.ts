@@ -42,7 +42,7 @@ import {
   buildCollectionByKey, omit, pick, unique,
 } from '../../../util/iteratees';
 import { isLocalMessageId } from '../../../util/keys/messageKey';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { debounce, pause, throttle } from '../../../util/schedulers';
 import { extractCurrentThemeParams } from '../../../util/themeStyle';
 import { callApi } from '../../../api/gramjs';
@@ -385,7 +385,7 @@ addActionHandler('openThread', async (global, actions, payload): Promise<void> =
     setGlobal(global);
 
     actions.showNotification({
-      message: langProvider.oldTranslate(isComments ? 'ChannelPostDeleted' : 'lng_message_not_found'),
+      message: getTranslationFn()(isComments ? 'ChannelPostDeleted' : 'MessageNotFound'),
       tabId,
     });
 
@@ -444,7 +444,7 @@ addActionHandler('openThread', async (global, actions, payload): Promise<void> =
       setGlobal(global);
 
       actions.showNotification({
-        message: langProvider.oldTranslate('Group.ErrorAccessDenied'),
+        message: getTranslationFn()('GroupErrorAccessDenied'),
         tabId,
       });
     },
@@ -1313,7 +1313,7 @@ addActionHandler('openChatByPhoneNumber', async (global, actions, payload): Prom
   if (!chat) {
     actions.openPreviousChat({ tabId });
     actions.showNotification({
-      message: langProvider.oldTranslate('lng_username_by_phone_not_found').replace('{phone}', phoneNumber),
+      message: getTranslationFn()('UsernameByPhoneNotFound', { phone: phoneNumber }),
       tabId,
     });
     return;
@@ -2303,7 +2303,7 @@ addActionHandler('toggleForum', async (global, actions, payload): Promise<void> 
     result = await callApi('toggleForum', { chat, isEnabled });
   } catch (error) {
     if ((error as ApiError).message === 'FLOOD') {
-      actions.showNotification({ message: langProvider.oldTranslate('FloodWait'), tabId });
+      actions.showNotification({ message: getTranslationFn()('FloodWait'), tabId });
     } else {
       actions.showDialog({ data: { ...(error as ApiError), hasErrorKey: true }, tabId });
     }
@@ -2424,7 +2424,7 @@ addActionHandler('toggleTopicPinned', (global, actions, payload): ActionReturnTy
 
   if (isPinned && Object.values(topics).filter((topic) => topic.isPinned).length >= topicsPinnedLimit) {
     actions.showNotification({
-      message: langProvider.oldTranslate('LimitReachedPinnedTopics', topicsPinnedLimit, 'i'),
+      message: getTranslationFn()('LimitReachedPinnedTopics', { count: topicsPinnedLimit }),
       tabId,
     });
     return;
@@ -2439,7 +2439,7 @@ addActionHandler('checkChatlistInvite', async (global, actions, payload): Promis
   const result = await callApi('checkChatlistInvite', { slug });
   if (!result) {
     actions.showNotification({
-      message: langProvider.oldTranslate('lng_group_invite_bad_link'),
+      message: getTranslationFn()('GroupInviteBadLink'),
       tabId,
     });
     return;
@@ -2866,7 +2866,7 @@ addActionHandler('resolveBusinessChatLink', async (global, actions, payload): Pr
   const result = await callApi('resolveBusinessChatLink', { slug });
   if (!result) {
     actions.showNotification({
-      message: langProvider.oldTranslate('BusinessLink.ErrorExpired'),
+      message: getTranslationFn()('BusinessLinkErrorExpired'),
       tabId,
     });
     return;
@@ -3181,7 +3181,7 @@ async function getAttachBotOrNotify<T extends GlobalState>(
   global = getGlobal();
   if (!result) {
     actions.showNotification({
-      message: langProvider.oldTranslate('WebApp.AddToAttachmentUnavailableError'),
+      message: getTranslationFn()('WebAppAddToAttachmentUnavailableError'),
       tabId,
     });
 

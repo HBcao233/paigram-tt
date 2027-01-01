@@ -1,8 +1,8 @@
 import { getGlobal } from '../../../global';
 
 import type { ApiMessage, ApiSponsoredMessage } from '../../../api/types';
-import type { OldLangFn } from '../../../hooks/useOldLang';
 import type { TextPart, ThreadId } from '../../../types';
+import type { LangFn } from '../../../util/localization';
 import { ApiMessageEntityTypes } from '../../../api/types';
 
 import {
@@ -73,7 +73,7 @@ export function renderMessageText({
 
 // TODO Use Message Summary component instead
 export function renderMessageSummary(
-  lang: OldLangFn,
+  lang: LangFn,
   message: ApiMessage,
   noEmoji = false,
   highlight?: string,

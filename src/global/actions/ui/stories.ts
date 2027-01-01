@@ -3,7 +3,7 @@ import type { ActionReturnType } from '../../types';
 import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { omit } from '../../../util/iteratees';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { callApi } from '../../../api/gramjs';
 import { addActionHandler, getGlobal, setGlobal } from '../../index';
 import { addStoriesForPeer } from '../../reducers';
@@ -284,7 +284,7 @@ addActionHandler('copyStoryLink', async (global, actions, payload): Promise<void
 
   copyTextToClipboard(link);
   actions.showNotification({
-    message: langProvider.oldTranslate('LinkCopied'),
+    message: getTranslationFn()('LinkCopied'),
     tabId,
   });
 });
@@ -300,20 +300,20 @@ addActionHandler('sendMessage', (global, actions, payload): ActionReturnType => 
 
   const { gif, sticker, isReaction } = payload;
 
-  let message: string;
+  let message: 'StoryTooltipGifSent' | 'StoryTooltipStickerSent' | 'StoryTooltipReactionSent' | 'StoryTooltipMessageSent';
   if (gif) {
-    message = 'Story.Tooltip.GifSent';
+    message = 'StoryTooltipGifSent';
   } else if (sticker) {
-    message = 'Story.Tooltip.StickerSent';
+    message = 'StoryTooltipStickerSent';
   } else if (isReaction) {
-    message = 'Story.Tooltip.ReactionSent';
+    message = 'StoryTooltipReactionSent';
   } else {
-    message = 'Story.Tooltip.MessageSent';
+    message = 'StoryTooltipMessageSent';
   }
 
   actions.showNotification({
-    message: langProvider.oldTranslate(message),
-    actionText: langProvider.oldTranslate('Story.ToastViewInChat'),
+    message: getTranslationFn()(message),
+    actionText: getTranslationFn()('StoryToastViewInChat'),
     action: [{
       action: 'closeStoryViewer',
       payload: undefined,

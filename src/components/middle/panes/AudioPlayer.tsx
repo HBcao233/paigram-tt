@@ -28,7 +28,7 @@ import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMessageMediaMetadata from '../../../hooks/useMessageMediaMetadata';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransition from '../../../hooks/useShowTransition';
 import useHeaderPane, { type PaneState } from '../hooks/useHeaderPane';
 
@@ -94,7 +94,7 @@ const AudioPlayer: FC<OwnProps & StateProps> = ({
     closeAudioPlayer,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { isMobile } = useAppLayout();
   const renderingMessage = useCurrentOrPrev(message);

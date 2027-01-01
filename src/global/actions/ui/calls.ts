@@ -10,7 +10,7 @@ import { copyTextToClipboard } from '../../../util/clipboard';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
 import { formatInviteLink } from '../../../util/inviteLinks';
 import { omit } from '../../../util/iteratees';
-import * as langProvider from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import safePlay from '../../../util/safePlay';
 import { ARE_CALLS_SUPPORTED } from '../../../util/windowEnvironment';
 import { callApi } from '../../../api/gramjs';
@@ -214,7 +214,7 @@ addActionHandler('joinVoiceChatByLink', async (global, actions, payload): Promis
   const chat = await fetchChatByUsername(global, username);
 
   if (!chat) {
-    actions.showNotification({ message: langProvider.oldTranslate('NoUsernameFound'), tabId });
+    actions.showNotification({ message: getTranslationFn()('NoUsernameFound'), tabId });
     return;
   }
 
@@ -455,7 +455,7 @@ export function checkNavigatorUserMediaPermissions<T extends GlobalState>(
       .then((stream) => {
         if (stream.getVideoTracks().length === 0) {
           actions.showNotification({
-            message: langProvider.oldTranslate('Call.Camera.Error'),
+            message: getTranslationFn()('CallCameraError'),
             tabId,
           });
         } else {
@@ -465,7 +465,7 @@ export function checkNavigatorUserMediaPermissions<T extends GlobalState>(
       })
       .catch(() => {
         actions.showNotification({
-          message: langProvider.oldTranslate('Call.Camera.Error'),
+          message: getTranslationFn()('CallCameraError'),
           tabId,
         });
       });
@@ -481,7 +481,7 @@ function checkMicrophonePermission<T extends GlobalState>(
     .then((stream) => {
       if (stream.getAudioTracks().length === 0) {
         actions.showNotification({
-          message: langProvider.oldTranslate('RequestAcces.Error.HaveNotAccess.Call'),
+          message: getTranslationFn()('RequestAccesErrorHaveNotAccessCall'),
           tabId,
         });
       } else {
@@ -490,7 +490,7 @@ function checkMicrophonePermission<T extends GlobalState>(
     })
     .catch(() => {
       actions.showNotification({
-        message: langProvider.oldTranslate('RequestAcces.Error.HaveNotAccess.Call'),
+        message: getTranslationFn()('RequestAccesErrorHaveNotAccessCall'),
         tabId,
       });
     });

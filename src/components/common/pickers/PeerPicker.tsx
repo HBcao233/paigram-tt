@@ -16,7 +16,7 @@ import { MEMO_EMPTY_ARRAY } from '../../../util/memo';
 
 import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Checkbox from '../../ui/Checkbox';
 import InfiniteScroll from '../../ui/InfiniteScroll';
@@ -114,7 +114,7 @@ const PeerPicker = <CategoryType extends string = CustomPeerType>({
   onLoadMore,
   ...optionalProps
 }: OwnProps<CategoryType>) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const allowMultiple = optionalProps.allowMultiple;
   const lockedSelectedIds = allowMultiple ? optionalProps.lockedSelectedIds : undefined;

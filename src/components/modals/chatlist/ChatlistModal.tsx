@@ -8,7 +8,7 @@ import type { TabState } from '../../../global/types';
 import { selectChatFolder } from '../../../global/selectors';
 import { renderTextWithEntities } from '../../common/helpers/renderTextWithEntities';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 
 import Modal from '../../ui/Modal';
@@ -33,7 +33,7 @@ const ChatlistInviteModal: FC<OwnProps & StateProps> = ({
 }) => {
   const { closeChatlistModal } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isOpen = Boolean(modal);
   const renderingInfo = usePreviousDeprecated(modal) || modal;

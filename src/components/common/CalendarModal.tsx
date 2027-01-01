@@ -3,14 +3,14 @@ import React, {
   memo, useCallback, useEffect, useMemo, useState,
 } from '../../lib/teact/teact';
 
-import type { OldLangFn } from '../../hooks/useOldLang';
+import type { LangFn } from '../../util/localization';
 
 import { MAX_INT_32 } from '../../config';
 import buildClassName from '../../util/buildClassName';
 import { formatDateToString, formatTime, getDayStart } from '../../util/dates/dateFormat';
 
 import useFlag from '../../hooks/useFlag';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import Button from '../ui/Button';
@@ -38,14 +38,29 @@ export type OwnProps = {
 };
 
 const WEEKDAY_LETTERS = [
-  'lng_weekday1',
-  'lng_weekday2',
-  'lng_weekday3',
-  'lng_weekday4',
-  'lng_weekday5',
-  'lng_weekday6',
-  'lng_weekday7',
-];
+  'Weekday1',
+  'Weekday2',
+  'Weekday3',
+  'Weekday4',
+  'Weekday5',
+  'Weekday6',
+  'Weekday7',
+] as const;
+
+const MONTHS = [
+  'Month1',
+  'Month2',
+  'Month3',
+  'Month4',
+  'Month5',
+  'Month6',
+  'Month7',
+  'Month8',
+  'Month9',
+  'Month10',
+  'Month11',
+  'Month12',
+] as const;
 
 const CalendarModal: FC<OwnProps> = ({
   selectedAt,
@@ -61,7 +76,7 @@ const CalendarModal: FC<OwnProps> = ({
   onSubmit,
   onSecondButtonClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const now = new Date();
 
   const minDate = useMemo(() => {
@@ -263,7 +278,7 @@ const CalendarModal: FC<OwnProps> = ({
           </Button>
 
           <h4>
-            {lang(`lng_month${currentMonth + 1}`)}
+            {lang(MONTHS[currentMonth])}
             {' '}
             {currentYear}
           </h4>
@@ -402,15 +417,15 @@ function formatDay(year: number, month: number, day: number) {
   return `${year}-${month + 1}-${day}`;
 }
 
-function formatSubmitLabel(lang: OldLangFn, date: Date) {
+function formatSubmitLabel(lang: LangFn, date: Date) {
   const day = formatDateToString(date, lang.code);
   const today = formatDateToString(new Date(), lang.code);
 
   if (day === today) {
-    return lang('Conversation.ScheduleMessage.SendToday', formatTime(lang, date));
+    return lang('ConversationScheduleMessageSendToday', { time: formatTime(lang, date) });
   }
 
-  return lang('Conversation.ScheduleMessage.SendOn', [day, formatTime(lang, date)]);
+  return lang('ConversationScheduleMessageSendOn', { date: day, time: formatTime(lang, date) });
 }
 
 export default memo(CalendarModal);

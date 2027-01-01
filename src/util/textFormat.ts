@@ -1,4 +1,3 @@
-import type { OldLangFn } from '../hooks/useOldLang';
 import type { LangFn } from './localization';
 
 import EMOJI_REGEX from '../lib/twemojiRegex';
@@ -53,15 +52,14 @@ export const getFirstLetters = withCache((phrase: string, count = 2) => {
 });
 
 const FILE_SIZE_KEYS = ['FileSizeB', 'FileSizeKB', 'FileSizeMB', 'FileSizeGB'] as const;
-export function formatFileSize(lang: OldLangFn, bytes: number, decimals = 1): string {
-  const t = lang as unknown as LangFn;
+export function formatFileSize(lang: LangFn, bytes: number, decimals = 1): string {
   if (bytes === 0) {
-    return t('FileSizeB', { count: 0 });
+    return lang('FileSizeB', { count: 0 });
   }
 
   const k = 1024;
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   const value = (bytes / (k ** i)).toFixed(Math.max(decimals, 0));
 
-  return t(FILE_SIZE_KEYS[i], { count: value });
+  return lang(FILE_SIZE_KEYS[i], { count: value });
 }

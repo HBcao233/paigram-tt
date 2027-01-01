@@ -6,7 +6,7 @@ import type {
   ApiChat, ApiMessage, ApiMessageOutgoingStatus,
   ApiUser,
 } from '../../../api/types';
-import type { OldLangFn } from '../../../hooks/useOldLang';
+import type { LangFn } from '../../../util/localization';
 
 import {
   getMessageIsSpoiler,
@@ -23,9 +23,9 @@ import { formatPastTimeShort } from '../../../util/dates/dateFormat';
 import { renderMessageSummary } from '../../common/helpers/renderMessageText';
 
 import useAppLayout from '../../../hooks/useAppLayout';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMedia from '../../../hooks/useMedia';
-import useOldLang from '../../../hooks/useOldLang';
 import useSelectWithEnter from '../../../hooks/useSelectWithEnter';
 
 import Avatar from '../../common/Avatar';
@@ -66,7 +66,7 @@ const ChatMessage: FC<OwnProps & StateProps> = ({
     focusMessage({ chatId, messageId: message.id, shouldReplaceHistory: true });
   });
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const buttonRef = useSelectWithEnter(handleClick);
 
@@ -112,7 +112,7 @@ const ChatMessage: FC<OwnProps & StateProps> = ({
 };
 
 function renderSummary(
-  lang: OldLangFn, message: ApiMessage, blobUrl?: string, searchQuery?: string, isRoundVideo?: boolean,
+  lang: LangFn, message: ApiMessage, blobUrl?: string, searchQuery?: string, isRoundVideo?: boolean,
 ) {
   if (!blobUrl) {
     return renderMessageSummary(lang, message, undefined, searchQuery);

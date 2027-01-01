@@ -3,8 +3,8 @@ import { getActions } from '../../../../global';
 import type {
   ApiMessage, ApiPeer, ApiStory, ApiTopic, ApiUser,
 } from '../../../../api/types';
-import type { OldLangFn } from '../../../../hooks/useOldLang';
 import type { IAlbum, ThreadId } from '../../../../types';
+import type { LangFn } from '../../../../util/localization';
 import { MAIN_THREAD_ID } from '../../../../api/types';
 import { MediaViewerOrigin } from '../../../../types';
 
@@ -34,7 +34,7 @@ export default function useInnerHandlers({
   isSavedMessages,
   lastPlaybackTimestamp,
 }: {
-  lang: OldLangFn;
+  lang: LangFn;
   selectMessage: (e: React.MouseEvent<HTMLDivElement, MouseEvent>, groupedId?: string) => void;
   message: ApiMessage;
   chatId: string;

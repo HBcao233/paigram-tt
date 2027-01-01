@@ -23,7 +23,6 @@ import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import { useIntersectionObserver } from '../../../hooks/useIntersectionObserver';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Avatar from '../../common/Avatar';
 import SafeLink from '../../common/SafeLink';
@@ -95,7 +94,6 @@ const PremiumGiftModal: FC<OwnProps & StateProps> = ({
 
   const [selectedCategory, setSelectedCategory] = useState<StarGiftCategory>('all');
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const filteredGifts = useMemo(() => {
@@ -297,7 +295,7 @@ const PremiumGiftModal: FC<OwnProps & StateProps> = ({
         color="translucent"
         size="smaller"
         onClick={handleCloseButtonClick}
-        ariaLabel={isBackButton ? oldLang('Common.Back') : oldLang('Common.Close')}
+        ariaLabel={isBackButton ? lang('CommonBack') : lang('CommonClose')}
       >
         <div className={buttonClassName} />
       </Button>

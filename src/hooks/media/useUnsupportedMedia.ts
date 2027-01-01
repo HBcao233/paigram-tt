@@ -2,8 +2,8 @@ import { useEffect, useState } from '../../lib/teact/teact';
 import { getActions } from '../../global';
 
 import { IS_MOBILE } from '../../util/windowEnvironment';
+import useLang from '../useLang';
 import useLastCallback from '../useLastCallback';
-import useOldLang from '../useOldLang';
 
 const NOTIFICATION_DURATION = 8000;
 
@@ -11,7 +11,7 @@ export default function useUnsupportedMedia(
   ref: React.RefObject<HTMLVideoElement>, shouldDisableNotification?: boolean, isDisabled?: boolean,
 ) {
   const { showNotification } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const [isUnsupported, setIsUnsupported] = useState(false);
 
   const handleUnsupported = useLastCallback(() => {
@@ -19,7 +19,7 @@ export default function useUnsupportedMedia(
     if (shouldDisableNotification) return;
 
     showNotification({
-      message: IS_MOBILE ? lang('Video.Unsupported.Mobile') : lang('Video.Unsupported.Desktop'),
+      message: IS_MOBILE ? lang('VideoUnsupportedMobile') : lang('VideoUnsupportedDesktop'),
       duration: NOTIFICATION_DURATION,
     });
   });

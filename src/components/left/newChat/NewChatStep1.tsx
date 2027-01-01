@@ -9,7 +9,7 @@ import { unique } from '../../../util/iteratees';
 import sortChatIds from '../../common/helpers/sortChatIds';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PeerPicker from '../../common/pickers/PeerPicker';
@@ -50,7 +50,7 @@ const NewChatStep1: FC<OwnProps & StateProps> = ({
     setGlobalSearchQuery,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,

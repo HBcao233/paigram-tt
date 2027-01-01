@@ -11,7 +11,9 @@ import { getUserFirstOrLastName } from '../../../global/helpers';
 import { selectTabState } from '../../../global/selectors';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import useOldLang from '../../../hooks/useOldLang';
+import type { LangKey } from '../../../types/language';
+
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import PrivateChatInfo from '../../common/PrivateChatInfo';
@@ -51,7 +53,7 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
     createChannel,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -83,7 +85,7 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
       .map((userId) => getUserFirstOrLastName(usersById[userId]))
       .filter(Boolean);
     const generatedChatName = memberFirstNames.slice(0, -1).join(', ')
-      + lang('CreateGroup.PeersTitleLastDelimeter')
+      + lang('CreateGroupPeersTitleLastDelimeter')
       + memberFirstNames[memberFirstNames.length - 1];
     setTitle(generatedChatName);
   }, [isChannel, memberIds, lang]);
@@ -141,7 +143,7 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
     }
   }, [creationProgress, onReset]);
 
-  const renderedError = (creationError && lang(creationError)) || (
+  const renderedError = (creationError && lang(creationError as LangKey)) || (
     error !== chatTitleEmptyError && error !== channelTitleEmptyError
       ? error
       : undefined
@@ -190,7 +192,9 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
 
         {memberIds.length > 0 && (
           <>
-            <h3 className="chat-members-heading">{lang('GroupInfo.ParticipantCount', memberIds.length, 'i')}</h3>
+            <h3 className="chat-members-heading">
+              {lang('GroupInfoParticipantCount', { count: memberIds.length }, { pluralValue: memberIds.length })}
+            </h3>
 
             <div className="chat-members-list custom-scroll">
               {memberIds.map((id) => (

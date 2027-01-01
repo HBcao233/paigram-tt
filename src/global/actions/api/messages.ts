@@ -51,7 +51,7 @@ import {
   unique,
 } from '../../../util/iteratees';
 import { getMessageKey, isLocalMessageId } from '../../../util/keys/messageKey';
-import { oldTranslate } from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { debounce, onTickEnd, rafPromise } from '../../../util/schedulers';
 import { IS_IOS } from '../../../util/windowEnvironment';
 import { callApi, cancelApiProgress } from '../../../api/gramjs';
@@ -473,7 +473,7 @@ addActionHandler('sendInviteMessages', async (global, actions, payload): Promise
     });
   }));
   return actions.showNotification({
-    message: oldTranslate('Conversation.ShareLinkTooltip.Chat.One', userFullNames.join(', ')),
+    message: getTranslationFn()('ConversationShareLinkTooltipChatOne', { users: userFullNames.join(', ') }),
     tabId,
   });
 });
@@ -859,7 +859,7 @@ addActionHandler('reportMessages', async (global, actions, payload): Promise<voi
 
   if (error === MESSAGE_ID_REQUIRED_ERROR) {
     actions.showNotification({
-      message: oldTranslate('lng_report_please_select_messages'),
+      message: getTranslationFn()('ReportSelectMessages'),
       tabId,
     });
     actions.closeReportModal({ tabId });
@@ -871,7 +871,7 @@ addActionHandler('reportMessages', async (global, actions, payload): Promise<voi
   if (result.type === 'reported') {
     actions.showNotification({
       message: result
-        ? oldTranslate('ReportPeer.AlertSuccess')
+        ? getTranslationFn()('ReportPeerAlertSuccess')
         : 'An error occurred while submitting your report. Please, try again later.',
       tabId,
     });
@@ -1742,7 +1742,7 @@ addActionHandler('reportSponsoredMessage', async (global, actions, payload): Pro
 
   if (result.type === 'reported' || result.type === 'hidden') {
     actions.showNotification({
-      message: oldTranslate(result.type === 'reported' ? 'AdReported' : 'AdHidden'),
+      message: getTranslationFn()(result.type === 'reported' ? 'AdReported' : 'AdHidden'),
       tabId,
     });
     actions.closeReportAdModal({ tabId });
@@ -1789,7 +1789,7 @@ addActionHandler('hideSponsoredMessages', async (global, actions, payload): Prom
   });
   setGlobal(global);
   actions.showNotification({
-    message: oldTranslate('AdHidden'),
+    message: getTranslationFn()('AdHidden'),
     tabId,
   });
 });
@@ -1977,7 +1977,7 @@ addActionHandler('openChatOrTopicWithReplyInDraft', (global, actions, payload): 
   if (!currentReplyInfo) return;
 
   if (!selectReplyCanBeSentToChat(global, toChatId, currentChatId, currentReplyInfo)) {
-    actions.showNotification({ message: oldTranslate('Chat.SendNotAllowedText'), tabId });
+    actions.showNotification({ message: getTranslationFn()('ChatSendNotAllowedText'), tabId });
     return;
   }
 
@@ -2008,7 +2008,7 @@ addActionHandler('setForwardChatOrTopic', async (global, actions, payload): Prom
   if (isSelectForwardsContainVoiceMessages && user && !await checkIfVoiceMessagesAllowed(global, user, chatId)) {
     actions.showDialog({
       data: {
-        message: oldTranslate('VoiceMessagesRestrictedByPrivacy', getUserFullName(user)),
+        message: getTranslationFn()('VoiceMessagesRestrictedByPrivacy', { user: getUserFullName(user) }),
       },
       tabId,
     });
@@ -2298,13 +2298,13 @@ addActionHandler('copyMessageLink', async (global, actions, payload): Promise<vo
   const chat = selectChat(global, chatId);
   if (!chat) {
     actions.showNotification({
-      message: oldTranslate('ErrorOccurred'),
+      message: getTranslationFn()('GeneralError'),
       tabId,
     });
     return;
   }
   const showErrorOccurredNotification = () => actions.showNotification({
-    message: oldTranslate('ErrorOccurred'),
+    message: getTranslationFn()('GeneralError'),
     tabId,
   });
 
@@ -2313,7 +2313,7 @@ addActionHandler('copyMessageLink', async (global, actions, payload): Promise<vo
     return;
   }
   const showLinkCopiedNotification = () => actions.showNotification({
-    message: oldTranslate('LinkCopied'),
+    message: getTranslationFn()('LinkCopied'),
     tabId,
   });
   const callApiExportMessageLinkPromise = callApi('exportMessageLink', {

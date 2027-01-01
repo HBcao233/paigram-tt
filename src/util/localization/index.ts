@@ -444,10 +444,6 @@ function getString(langKey: string, count: number) {
   return string;
 }
 
-export function getLangStringForLegacy(langKey: string, count = 0) {
-  return getString(langKey, count);
-}
-
 function isLegacyLangCall(variables: unknown, options: unknown, pluralValue?: number) {
   if (pluralValue !== undefined) return true;
   if (typeof options === 'string') return true;
@@ -498,21 +494,6 @@ function processLegacyTranslation(
   }
   if (value === undefined) return template;
   return processLegacyTemplate(template, value, format);
-}
-
-export function oldTranslate(key: string, value?: any, format?: 'i', pluralValue?: number) {
-  return (getTranslationFn() as unknown as (...a: any[]) => string)(key, value, format, pluralValue);
-}
-
-export async function oldSetLanguage(langCode: string, callback?: () => void, _withFallback = false) {
-  const isSuccess = await loadAndChangeLanguage(langCode, true);
-  if (!isSuccess) {
-    // A newer request may have already applied the same language.
-    return getTranslationFn().code === langCode;
-  }
-
-  callback?.();
-  return true;
 }
 
 export function setTimeFormat(timeFormat: TimeFormat) {

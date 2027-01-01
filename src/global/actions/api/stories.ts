@@ -2,7 +2,7 @@ import type { ActionReturnType } from '../../types';
 
 import { DEBUG, MESSAGE_ID_REQUIRED_ERROR } from '../../../config';
 import { getCurrentTabId } from '../../../util/establishMultitabRole';
-import { oldTranslate } from '../../../util/localization';
+import { getTranslationFn } from '../../../util/localization';
 import { getServerTime } from '../../../util/serverTime';
 import { callApi } from '../../../api/gramjs';
 import { buildApiInputPrivacyRules } from '../../helpers';
@@ -443,7 +443,7 @@ addActionHandler('reportStory', async (global, actions, payload): Promise<void> 
 
   if (error === MESSAGE_ID_REQUIRED_ERROR) {
     actions.showNotification({
-      message: oldTranslate('lng_report_please_select_messages'),
+      message: getTranslationFn()('ReportSelectMessages'),
       tabId,
     });
     actions.closeReportModal({ tabId });
@@ -455,7 +455,7 @@ addActionHandler('reportStory', async (global, actions, payload): Promise<void> 
   if (result.type === 'reported') {
     actions.showNotification({
       message: result
-        ? oldTranslate('ReportPeer.AlertSuccess')
+        ? getTranslationFn()('ReportPeerAlertSuccess')
         : 'An error occurred while submitting your report. Please, try again later.',
       tabId,
     });

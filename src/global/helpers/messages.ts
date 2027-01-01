@@ -9,7 +9,6 @@ import type {
 import type {
   ApiPoll, MediaContainer, StatefulMediaContent,
 } from '../../api/types/messages';
-import type { OldLangFn } from '../../hooks/useOldLang';
 import type { CustomPeer, ThreadId } from '../../types';
 import type { LangFn } from '../../util/localization';
 import type { GlobalState } from '../types';
@@ -210,7 +209,7 @@ export function isAnonymousOwnMessage(message: ApiMessage) {
   return Boolean(message.senderId) && !isUserId(message.senderId) && isOwnMessage(message);
 }
 
-export function getPeerTitle(lang: OldLangFn | LangFn, peer: ApiPeer | CustomPeer) {
+export function getPeerTitle(lang: LangFn, peer: ApiPeer | CustomPeer) {
   if (!peer) return undefined;
   if ('isCustomPeer' in peer) {
     // TODO: Remove any after full migration to new lang
@@ -219,7 +218,7 @@ export function getPeerTitle(lang: OldLangFn | LangFn, peer: ApiPeer | CustomPee
   return isPeerUser(peer) ? getUserFirstOrLastName(peer) : getChatTitle(lang, peer);
 }
 
-export function getPeerFullTitle(lang: OldLangFn | LangFn, peer: ApiPeer | CustomPeer) {
+export function getPeerFullTitle(lang: LangFn, peer: ApiPeer | CustomPeer) {
   if (!peer) return undefined;
   if ('isCustomPeer' in peer) {
     // TODO: Remove any after full migration to new lang
