@@ -12,8 +12,8 @@ import { ANIMATION_DURATION } from '../story/helpers/ribbonAnimation';
 
 import useForumPanelRender from '../../hooks/useForumPanelRender';
 import useHistoryBack from '../../hooks/useHistoryBack';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import useShowTransitionDeprecated from '../../hooks/useShowTransitionDeprecated';
 import useLeftHeaderButtonRtlForumTransition from './main/hooks/useLeftHeaderButtonRtlForumTransition';
 
@@ -52,7 +52,7 @@ const ArchivedChats: FC<OwnProps> = ({
   foldersDispatch,
 }) => {
   const { updateArchiveSettings } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,
@@ -117,7 +117,7 @@ const ArchivedChats: FC<OwnProps> = ({
             onTransitionEnd={lang.isRtl ? handleDropdownMenuTransitionEnd : undefined}
           >
             <MenuItem icon="archive-from-main" onClick={handleDisplayArchiveInChats}>
-              {lang('lng_context_archive_to_list')}
+              {lang('ContextArchiveToList')}
             </MenuItem>
           </DropdownMenu>
         )}

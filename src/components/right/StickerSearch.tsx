@@ -9,7 +9,7 @@ import { throttle } from '../../util/schedulers';
 
 import useHistoryBack from '../../hooks/useHistoryBack';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Loading from '../ui/Loading';
 import StickerSetResult from './StickerSetResult';
@@ -45,7 +45,7 @@ const StickerSearch: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const {
     observe: observeIntersection,

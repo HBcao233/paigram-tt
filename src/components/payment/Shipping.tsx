@@ -10,7 +10,6 @@ import type { ShippingOption } from '../../types';
 import { formatCurrency } from '../../util/formatCurrency';
 
 import useLang from '../../hooks/useLang';
-import useOldLang from '../../hooks/useOldLang';
 
 import RadioGroup from '../ui/RadioGroup';
 
@@ -29,7 +28,6 @@ const Shipping: FC<OwnProps> = ({
   currency,
   dispatch,
 }) => {
-  const oldLang = useOldLang();
   const lang = useLang();
 
   useEffect(() => {
@@ -52,7 +50,7 @@ const Shipping: FC<OwnProps> = ({
   return (
     <div className="Shipping">
       <form>
-        <p>{oldLang('PaymentShippingMethod')}</p>
+        <p>{lang('PaymentShippingMethod')}</p>
         <RadioGroup
           name="shipping-options"
           options={options}

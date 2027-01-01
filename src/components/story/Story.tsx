@@ -42,10 +42,10 @@ import useCanvasBlur from '../../hooks/useCanvasBlur';
 import useCurrentOrPrev from '../../hooks/useCurrentOrPrev';
 import useEffectWithPrevDeps from '../../hooks/useEffectWithPrevDeps';
 import useFlag from '../../hooks/useFlag';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
 import useLongPress from '../../hooks/useLongPress';
 import useMediaTransitionDeprecated from '../../hooks/useMediaTransitionDeprecated';
-import useOldLang from '../../hooks/useOldLang';
 import useShowTransitionDeprecated from '../../hooks/useShowTransitionDeprecated';
 import { useStreaming } from '../../hooks/useStreaming';
 import useBackgroundMode from '../../hooks/window/useBackgroundMode';
@@ -150,7 +150,7 @@ function Story({
   } = getActions();
   const serverTime = getServerTime();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
   const [isComposerHasFocus, markComposerHasFocus, unmarkComposerHasFocus] = useFlag(false);
   const [isStoryPlaybackRequested, playStory, pauseStory] = useFlag(false);
@@ -494,13 +494,13 @@ function Story({
     const myName = getPeerTitle(lang, peer);
     switch (visibility) {
       case 'nobody':
-        message = lang('StorySelectedContactsHint', myName);
+        message = lang('StorySelectedContactsHint', { user: myName });
         break;
       case 'contacts':
-        message = lang('StoryContactsHint', myName);
+        message = lang('StoryContactsHint', { user: myName });
         break;
       case 'closeFriends':
-        message = lang('StoryCloseFriendsHint', myName);
+        message = lang('StoryCloseFriendsHint', { user: myName });
         break;
       default:
         return;
@@ -511,7 +511,7 @@ function Story({
   const handleVolumeMuted = useLastCallback(() => {
     if (noSound) {
       showNotification({
-        message: lang('Story.TooltipVideoHasNoSound'),
+        message: lang('StoryTooltipVideoHasNoSound'),
       });
       return;
     }
@@ -524,8 +524,8 @@ function Story({
     if (stealthMode.activeUntil && getServerTime() < stealthMode.activeUntil) {
       const diff = stealthMode.activeUntil - getServerTime();
       showNotification({
-        title: lang('StealthModeOn'),
-        message: lang('Story.ToastStealthModeActiveText', formatMediaDuration(diff)),
+        title: lang('StealthModeOnTitle'),
+        message: lang('StoryToastStealthModeActiveText', { time: formatMediaDuration(diff) }),
         duration: STEALTH_MODE_NOTIFICATION_DURATION,
       });
       return;
@@ -675,7 +675,7 @@ function Story({
               <span className={styles.storyMeta}>{formatRelativeTime(lang, serverTime, story.date)}</span>
             )}
             {isLoadedStory && story.isEdited && (
-              <span className={styles.storyMeta}>{lang('Story.HeaderEdited')}</span>
+              <span className={styles.storyMeta}>{lang('StoryHeaderEdited')}</span>
             )}
           </div>
         </div>
@@ -701,7 +701,7 @@ function Story({
               color="translucent-white"
               disabled={!hasFullData}
               onClick={handleVolumeMuted}
-              ariaLabel={lang('Volume')}
+              ariaLabel={lang('AudioVolume')}
             >
               <Icon name={(isMuted || noSound) ? 'speaker-muted-story' : 'speaker-story'} />
             </Button>
@@ -726,15 +726,15 @@ function Story({
             )}
             {canDownload && (
               <MenuItem icon="download" disabled={!downloadMediaData} onClick={handleDownload}>
-                {lang('lng_media_download')}
+                {lang('MediaDownload')}
               </MenuItem>
             )}
             {!isOut && isUserStory && (
               <MenuItem icon="eye-crossed-outline" onClick={handleOpenStealthModal}>
-                {lang('StealthMode')}
+                {lang('StealthModeTitle')}
               </MenuItem>
             )}
-            {!isOut && <MenuItem icon="flag" onClick={handleReportStoryClick}>{lang('lng_report_story')}</MenuItem>}
+            {!isOut && <MenuItem icon="flag" onClick={handleReportStoryClick}>{lang('ReportStory')}</MenuItem>}
             {isOut && <MenuItem icon="delete" destructive onClick={handleDeleteStoryClick}>{lang('Delete')}</MenuItem>}
           </DropdownMenu>
           <Button
@@ -820,7 +820,7 @@ function Story({
               type="button"
               className={buildClassName(styles.navigate, styles.prev)}
               onClick={handleOpenPrevStory}
-              aria-label={lang('Previous')}
+              aria-label={lang('AccDescrPrevious')}
             />
             <button
               type="button"

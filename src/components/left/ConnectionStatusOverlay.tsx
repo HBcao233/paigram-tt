@@ -3,7 +3,7 @@ import React, { memo } from '../../lib/teact/teact';
 
 import type { ConnectionStatus } from '../../hooks/useConnectionStatus';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from '../common/icons/Icon';
 import Button from '../ui/Button';
@@ -23,7 +23,7 @@ const ConnectionStatusOverlay: FC<OwnProps> = ({
   connectionStatusText,
   onClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <div id="ConnectionStatusOverlay" dir={lang.isRtl ? 'rtl' : undefined} onClick={onClick}>

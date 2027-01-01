@@ -10,7 +10,7 @@ import type { ObserveFn } from '../../hooks/useIntersectionObserver';
 import { STICKER_SIZE_SEARCH } from '../../config';
 import { selectIsCurrentUserPremium, selectShouldLoopStickers, selectStickerSet } from '../../global/selectors';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import StickerButton from '../common/StickerButton';
 import Button from '../ui/Button';
@@ -40,7 +40,7 @@ const StickerSetResult: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const sharedCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
   const isAdded = set && !set.isArchived && Boolean(set.installedDate);
   const areStickersLoaded = Boolean(set?.stickers);
 
@@ -87,7 +87,9 @@ const StickerSetResult: FC<OwnProps & StateProps> = ({
       <div className="sticker-set-header">
         <div className="title-wrapper">
           <h3 className="title" dir="auto">{set.title}</h3>
-          <p className="count" dir="auto">{lang('Stickers', set.count, 'i')}</p>
+          <p className="count" dir="auto">
+            {lang('StickerPackStickerCount', { count: set.count }, { pluralValue: set.count })}
+          </p>
         </div>
         <Button
           className={isAdded ? 'is-added' : undefined}
@@ -97,7 +99,7 @@ const StickerSetResult: FC<OwnProps & StateProps> = ({
           fluid
           onClick={handleAddClick}
         >
-          {lang(isAdded ? 'Stickers.Installed' : 'Stickers.Install')}
+          {lang(isAdded ? 'StickersInstalled' : 'StickersInstall')}
         </Button>
       </div>
       <div className="sticker-set-main shared-canvas-container">

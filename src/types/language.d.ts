@@ -2064,6 +2064,92 @@ export interface LangPair {
   'BoostingNoRecipient': undefined;
   'BoostingGiftLink': undefined;
   'StarsReactionAnonymous': undefined;
+  'PasswordFormPlaceholder': undefined;
+  'CheckoutNewCardSaveInfoHelp': undefined;
+  'Checkout2FAText': undefined;
+  'CheckoutPasswordEntryTitle': undefined;
+  'PaymentCheckoutMethodNewCard': undefined;
+  'ConversationSuggestedPhotoTitle': undefined;
+  'ProfilePhotoSetMainPhoto': undefined;
+  'MediaviewProfilePhotoByYou': undefined;
+  'MediaviewProfilePublicPhoto': undefined;
+  'MediaviewChannelPhoto': undefined;
+  'MediaviewGroupPhoto': undefined;
+  'StoryToastSavedToProfileText': undefined;
+  'StoryToastRemovedFromProfileText': undefined;
+  'StoryListSaveToProfile': undefined;
+  'StoryContextRemoveFromProfile': undefined;
+  'StoryListItemActionPin': undefined;
+  'StoryListItemActionUnpin': undefined;
+  'StealthModeOnTitle': undefined;
+  'StealthModeOnHintEnabled': undefined;
+  'StealthModeDescription': undefined;
+  'StealthModeDescriptionPremium': undefined;
+  'StealthModeHideRecentTitle': undefined;
+  'StealthModeHideRecentDescription': undefined;
+  'StealthModeHideFutureTitle': undefined;
+  'StealthModeHideFutureDescription': undefined;
+  'StealthModeButtonPremium': undefined;
+  'StealthModeButton': undefined;
+  'StoryTooltipVideoHasNoSound': undefined;
+  'StoryHeaderEdited': undefined;
+  'AudioVolume': undefined;
+  'StorySave': undefined;
+  'SaveToPosts': undefined;
+  'ArchiveStory': undefined;
+  'RemoveFromPosts': undefined;
+  'ReplyToGroupStory': undefined;
+  'ReplyPrivately': undefined;
+  'ShowMore': undefined;
+  'DeleteStoryTitle': undefined;
+  'DeleteStorySubtitle': undefined;
+  'NobodyViewed': undefined;
+  'StoryRibbonMyStory': undefined;
+  'StoryMenuSavedStories': undefined;
+  'StoryMenuArchivedStories': undefined;
+  'StoryMenuSendMessage': undefined;
+  'StoryMenuViewChannel': undefined;
+  'StoryMenuViewProfile': undefined;
+  'StoryMenuUnarchivePeer': undefined;
+  'StoryMenuArchivePeer': undefined;
+  'StoryPrivacyOptionEveryone': undefined;
+  'StoryPrivacyOptionContacts': undefined;
+  'StoryPrivacyOptionCloseFriends': undefined;
+  'StoryPrivacyOptionSelectedContacts': undefined;
+  'StoryPrivacyOptionCloseFriendsDetail': undefined;
+  'StoryPrivacyOptionContactsDetail': undefined;
+  'StoryPrivacyOptionSelectedContactsDetail': undefined;
+  'StoryPrivacyAlertEditTitle': undefined;
+  'StoryPrivacyAlertSelectContactsTitle': undefined;
+  'StoryPrivacyAlertExcludedContactsTitle': undefined;
+  'StoryPrivacyAlertSubtitleProfile': undefined;
+  'StoryKeep': undefined;
+  'StoryPrivacyButtonSave': undefined;
+  'Edited': undefined;
+  'SortBy': undefined;
+  'AllViewers': undefined;
+  'SortByReactions': undefined;
+  'SortByTime': undefined;
+  'ServerErrorViewers': undefined;
+  'ExpiredViewsStub': undefined;
+  'StoryViewListEmptyTextSearch': undefined;
+  'StoryViewListNotFullyRecorded': undefined;
+  'AriaStoryTogglerOpen': undefined;
+  'ContextArchiveToList': undefined;
+  'MuteForForever': undefined;
+  'CreateTopicTitle': undefined;
+  'ForumTopicTitle': undefined;
+  'CreateGeneralTopicTitle': undefined;
+  'StoryListSavedEmptyStateTitle': undefined;
+  'StoryListArchivedEmptyStateTitle': undefined;
+  'UnlockSimilar': undefined;
+  'AccDescrTopic': undefined;
+  'ChannelTitleInfo': undefined;
+  'InfoUserTitle': undefined;
+  'StatsStoryTitle': undefined;
+  'PeerInfoPaneStories': undefined;
+  'NewTopic': undefined;
+  'EditTopic': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -3333,6 +3419,37 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'ChannelBoostMoreBoosts': {
     'count': V;
   };
+  'PaymentConfirmationMessage': {
+    'cardName': V;
+  };
+  'MediaCounter': {
+    'current': V;
+    'total': V;
+  };
+  'StorySelectedContactsHint': {
+    'user': V;
+  };
+  'StoryContactsHint': {
+    'user': V;
+  };
+  'StoryCloseFriendsHint': {
+    'user': V;
+  };
+  'StoryToastStealthModeActiveText': {
+    'time': V;
+  };
+  'StoryPrivacyOptionExcludePerson': {
+    'user': V;
+  };
+  'StoryHideFrom': {
+    'user': V;
+  };
+  'StoryShowBackTo': {
+    'user': V;
+  };
+  'MoreSimilarText': {
+    'limit': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3804,6 +3921,24 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'Replies': {
+    'count': V;
+  };
+  'Views': {
+    'count': V;
+  };
+  'StoryPrivacyOptionExcludePeople': {
+    'count': V;
+  };
+  'StoryPrivacyOptionPeople': {
+    'count': V;
+  };
+  'StoryKeepInfo': {
+    'count': V;
+  };
+  'MuteForHours': {
+    'count': V;
+  };
+  'MuteForDays': {
     'count': V;
   };
 }

@@ -10,7 +10,7 @@ import { ALL_FOLDER_ID } from '../../config';
 import buildClassName from '../../util/buildClassName';
 import { renderTextWithEntities } from '../common/helpers/renderTextWithEntities';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import CheckboxGroup from '../ui/CheckboxGroup';
@@ -40,7 +40,7 @@ const ChatFolderModal: FC<OwnProps & StateProps> = ({
 }) => {
   const { editChatFolders } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const initialSelectedFolderIds = useMemo(() => {
     if (!foldersById) {

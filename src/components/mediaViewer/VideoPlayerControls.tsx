@@ -18,8 +18,8 @@ import useAppLayout from '../../hooks/useAppLayout';
 import useCurrentTimeSignal from '../../hooks/useCurrentTimeSignal';
 import useDerivedState from '../../hooks/useDerivedState';
 import useFlag from '../../hooks/useFlag';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import useControlsSignal from './hooks/useControlsSignal';
 
 import Icon from '../common/icons/Icon';
@@ -138,7 +138,7 @@ const VideoPlayerControls: FC<OwnProps> = ({
     }
   }, [closePlaybackMenu, isVisible]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleSeek = useLastCallback((position: number) => {
     setIsSeeking(false);

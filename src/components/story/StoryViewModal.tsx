@@ -22,8 +22,8 @@ import renderText from '../common/helpers/renderText';
 
 import useDebouncedCallback from '../../hooks/useDebouncedCallback';
 import useFlag from '../../hooks/useFlag';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import useScrolledState from '../../hooks/useScrolledState';
 
 import Icon from '../common/icons/Icon';
@@ -66,7 +66,7 @@ function StoryViewModal({
   const [areReactionsFirst, markReactionsFirst, unmarkReactionsFirst] = useFlag(true);
   const [query, setQuery] = useState('');
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isOpen = Boolean(story);
   const isExpired = Boolean(story?.date) && (story!.date + viewersExpirePeriod) < getServerTime();
@@ -207,7 +207,7 @@ function StoryViewModal({
         )}
         {!isLoading && Boolean(query.length) && !sortedViews?.length && (
           <div className={styles.info}>
-            {lang('Story.ViewList.EmptyTextSearch')}
+            {lang('StoryViewListEmptyTextSearch')}
           </div>
         )}
         <InfiniteScroll
@@ -233,7 +233,7 @@ function StoryViewModal({
           ))}
           {notAllAvailable && (
             <div key="not-all-available" className={buildClassName(styles.info, styles.bottomInfo)}>
-              {lang('Story.ViewList.NotFullyRecorded')}
+              {lang('StoryViewListNotFullyRecorded')}
             </div>
           )}
         </InfiniteScroll>

@@ -21,7 +21,6 @@ import renderText from '../common/helpers/renderText';
 import useLang from '../../hooks/useLang';
 import useMedia from '../../hooks/useMedia';
 import useMediaTransition from '../../hooks/useMediaTransition';
-import useOldLang from '../../hooks/useOldLang';
 
 import SafeLink from '../common/SafeLink';
 import Checkbox from '../ui/Checkbox';
@@ -76,7 +75,6 @@ const Checkout: FC<OwnProps> = ({
 }) => {
   const { setPaymentStep } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const isInteractive = Boolean(dispatch);
 
@@ -139,7 +137,7 @@ const Checkout: FC<OwnProps> = ({
   }
 
   function renderTosLink(url: string, isRtl?: boolean) {
-    const langString = oldLang('PaymentCheckoutAcceptRecurrent', botName);
+    const langString = lang('PaymentCheckoutAcceptRecurrent', { bot: botName });
     const langStringSplit = langString.split('*');
     return (
       <>
@@ -157,7 +155,7 @@ const Checkout: FC<OwnProps> = ({
   function renderTos(url: string) {
     return (
       <Checkbox
-        label={renderTosLink(url, oldLang.isRtl)}
+        label={renderTosLink(url, lang.isRtl)}
         name="checkout_tos"
         checked={Boolean(isTosAccepted)}
         className={styles.tosCheckbox}
@@ -207,40 +205,40 @@ const Checkout: FC<OwnProps> = ({
         ))}
         {suggestedTipAmounts && suggestedTipAmounts.length > 0 && renderTips()}
         {totalPrice !== undefined && (
-          renderPaymentItem(lang, oldLang('Checkout.TotalAmount'), totalPrice, invoice.currency, true)
+          renderPaymentItem(lang, lang('CheckoutTotalAmount'), totalPrice, invoice.currency, true)
         )}
       </div>
       <div className={styles.invoiceInfo}>
         {!isPaymentFormUrl && renderCheckoutItem({
           title: paymentMethod || savedCredentials?.[0].title,
-          label: oldLang('PaymentCheckoutMethod'),
+          label: lang('PaymentCheckoutMethod'),
           icon: 'card',
           onClick: isInteractive ? handlePaymentMethodClick : undefined,
         })}
         {paymentProvider && renderCheckoutItem({
           title: paymentProvider,
-          label: oldLang('PaymentCheckoutProvider'),
+          label: lang('PaymentCheckoutProvider'),
           customIcon: buildClassName(styles.provider, styles[paymentProvider.toLowerCase()]),
         })}
         {(needAddress || (!isInteractive && shippingAddress)) && renderCheckoutItem({
           title: shippingAddress,
-          label: oldLang('PaymentShippingAddress'),
+          label: lang('PaymentShippingAddress'),
           icon: 'location',
           onClick: isInteractive ? handleShippingAddressClick : undefined,
         })}
         {name && renderCheckoutItem({
           title: name,
-          label: oldLang('PaymentCheckoutName'),
+          label: lang('PaymentCheckoutName'),
           icon: 'user',
         })}
         {phone && renderCheckoutItem({
           title: phone,
-          label: oldLang('PaymentCheckoutPhoneNumber'),
+          label: lang('PaymentCheckoutPhoneNumber'),
           icon: 'phone',
         })}
         {(hasShippingOptions || (!isInteractive && shippingMethod)) && renderCheckoutItem({
           title: shippingMethod,
-          label: oldLang('PaymentCheckoutShippingMethod'),
+          label: lang('PaymentCheckoutShippingMethod'),
           icon: 'truck',
           onClick: isInteractive ? handleShippingMethodClick : undefined,
         })}

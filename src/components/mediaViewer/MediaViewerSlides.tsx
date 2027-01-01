@@ -23,8 +23,8 @@ import useTimeout from '../../hooks/schedulers/useTimeout';
 import useDebouncedCallback from '../../hooks/useDebouncedCallback';
 import useDerivedState from '../../hooks/useDerivedState';
 import useHistoryBack from '../../hooks/useHistoryBack';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import { useSignalRef } from '../../hooks/useSignalRef';
 import { useFullscreenStatus } from '../../hooks/window/useFullscreen';
 import useWindowSize from '../../hooks/window/useWindowSize';
@@ -128,7 +128,7 @@ const MediaViewerSlides: FC<OwnProps> = ({
   const { height: windowHeight, width: windowWidth, isResizing } = useWindowSize();
   const [getControlsVisible, setControlsVisible, lockControls] = useControlsSignal();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive: isOpen,

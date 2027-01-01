@@ -5,7 +5,7 @@ import React, {
 
 import buildClassName from '../../util/buildClassName';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from '../common/icons/Icon';
 import Button from '../ui/Button';
@@ -35,7 +35,7 @@ const NewChatButton: FC<OwnProps> = ({
     }
   }, [isShown]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const fabClassName = buildClassName(
     'NewChatButton',

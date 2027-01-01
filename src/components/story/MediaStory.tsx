@@ -13,9 +13,9 @@ import stopEvent from '../../util/stopEvent';
 import { preventMessageInputBlurWithBubbling } from '../middle/helpers/preventMessageInputBlur';
 
 import useContextMenuHandlers from '../../hooks/useContextMenuHandlers';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
 import useMedia from '../../hooks/useMedia';
-import useOldLang from '../../hooks/useOldLang';
 
 import Icon from '../common/icons/Icon';
 import Menu from '../ui/Menu';
@@ -46,7 +46,7 @@ function MediaStory({
     showNotification,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -97,7 +97,7 @@ function MediaStory({
 
     toggleStoryInProfile({ peerId, storyId: story.id, isInProfile: true });
     showNotification({
-      message: lang('Story.ToastSavedToProfileText'),
+      message: lang('StoryToastSavedToProfileText'),
     });
     handleContextMenuClose();
   });
@@ -107,7 +107,7 @@ function MediaStory({
 
     toggleStoryInProfile({ peerId, storyId: story.id, isInProfile: false });
     showNotification({
-      message: lang('Story.ToastRemovedFromProfileText'),
+      message: lang('StoryToastRemovedFromProfileText'),
     });
     handleContextMenuClose();
   });
@@ -162,22 +162,22 @@ function MediaStory({
         >
           {isArchive && (
             <MenuItem icon="archive" onClick={handleUnarchiveClick}>
-              {lang('StoryList.SaveToProfile')}
+              {lang('StoryListSaveToProfile')}
             </MenuItem>
           )}
           {!isArchive && (
             <MenuItem icon="archive" onClick={handleArchiveClick}>
-              {lang('Story.Context.RemoveFromProfile')}
+              {lang('StoryContextRemoveFromProfile')}
             </MenuItem>
           )}
           {!isArchive && !isPinned && canPin && (
             <MenuItem icon="pin" onClick={handleTogglePinned}>
-              {lang('StoryList.ItemAction.Pin')}
+              {lang('StoryListItemActionPin')}
             </MenuItem>
           )}
           {!isArchive && isPinned && (
             <MenuItem icon="unpin" onClick={handleTogglePinned}>
-              {lang('StoryList.ItemAction.Unpin')}
+              {lang('StoryListItemActionUnpin')}
             </MenuItem>
           )}
         </Menu>

@@ -15,8 +15,8 @@ import { formatMediaDateTime } from '../../util/dates/dateFormat';
 import renderText from '../common/helpers/renderText';
 
 import useAppLayout from '../../hooks/useAppLayout';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import Avatar from '../common/Avatar';
 
@@ -62,7 +62,7 @@ const SenderInfo: FC<OwnProps & StateProps> = ({
     }
   });
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const subtitle = useMemo(() => {
     if (!item || item.type === 'standalone') return undefined;
@@ -79,7 +79,7 @@ const SenderInfo: FC<OwnProps & StateProps> = ({
     const count = profilePhotos?.count
       && (profilePhotos.count + (profilePhotos?.fallbackPhoto ? 1 : 0));
     const currentIndex = item.mediaIndex! + 1 + (profilePhotos?.personalPhoto ? -1 : 0);
-    const countText = count && lang('Of', [currentIndex, count]);
+    const countText = count && lang('MediaCounter', { current: currentIndex, total: count });
 
     const parts: string[] = [];
     if (avatar) {
@@ -87,10 +87,10 @@ const SenderInfo: FC<OwnProps & StateProps> = ({
       const isChannel = chat && isChatChannel(chat);
       const isGroup = chat && isChatGroup(chat);
       parts.push(lang(
-        isPersonalAvatar ? 'lng_mediaview_profile_photo_by_you'
-          : isFallbackAvatar ? 'lng_mediaview_profile_public_photo'
-            : isChannel ? 'lng_mediaview_channel_photo'
-              : isGroup ? 'lng_mediaview_group_photo' : 'lng_mediaview_profile_photo',
+        isPersonalAvatar ? 'MediaviewProfilePhotoByYou'
+          : isFallbackAvatar ? 'MediaviewProfilePublicPhoto'
+            : isChannel ? 'MediaviewChannelPhoto'
+              : isGroup ? 'MediaviewGroupPhoto' : 'MediaviewProfilePhoto',
       ));
     }
 

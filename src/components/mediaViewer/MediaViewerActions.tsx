@@ -28,8 +28,8 @@ import getViewableMedia from './helpers/getViewableMedia';
 import useAppLayout from '../../hooks/useAppLayout';
 import useFlag from '../../hooks/useFlag';
 import useLastCallback from '../../hooks/useLastCallback';
+import useLang from '../../hooks/useLang';
 import useMediaWithLoadProgress from '../../hooks/useMediaWithLoadProgress';
-import useOldLang from '../../hooks/useOldLang';
 import useZoomChange from './hooks/useZoomChangeSignal';
 
 import DeleteProfilePhotoModal from '../common/DeleteProfilePhotoModal';
@@ -151,7 +151,7 @@ const MediaViewerActions: FC<OwnProps & StateProps> = ({
     });
   });
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const MenuButton: FC<{ onTrigger: () => void; isOpen?: boolean }> = useMemo(() => {
     return ({ onTrigger, isOpen }) => (
@@ -256,7 +256,7 @@ const MediaViewerActions: FC<OwnProps & StateProps> = ({
       menuItems.push({
         icon: 'flag',
         onClick: onReport,
-        children: lang('ReportPeer.Report'),
+        children: lang('ReportPeerReport'),
       });
     }
 
@@ -264,7 +264,7 @@ const MediaViewerActions: FC<OwnProps & StateProps> = ({
       menuItems.push({
         icon: 'copy-media',
         onClick: handleUpdate,
-        children: lang('ProfilePhoto.SetMainPhoto'),
+        children: lang('ProfilePhotoSetMainPhoto'),
       });
     }
 
@@ -345,7 +345,7 @@ const MediaViewerActions: FC<OwnProps & StateProps> = ({
           round
           size="smaller"
           color="translucent-white"
-          ariaLabel={lang(isVideo ? 'PeerInfo.ReportProfileVideo' : 'PeerInfo.ReportProfilePhoto')}
+          ariaLabel={lang(isVideo ? 'PeerInfoReportProfileVideo' : 'PeerInfoReportProfilePhoto')}
           onClick={onReport}
         >
           <Icon name="flag" />
@@ -356,7 +356,7 @@ const MediaViewerActions: FC<OwnProps & StateProps> = ({
           round
           size="smaller"
           color="translucent-white"
-          ariaLabel={lang('ProfilePhoto.SetMainPhoto')}
+          ariaLabel={lang('ProfilePhotoSetMainPhoto')}
           onClick={handleUpdate}
         >
           <Icon name="copy-media" />

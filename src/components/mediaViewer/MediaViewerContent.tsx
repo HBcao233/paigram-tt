@@ -20,8 +20,8 @@ import getViewableMedia from './helpers/getViewableMedia';
 
 import useAppLayout from '../../hooks/useAppLayout';
 import useCurrentTimeSignal from '../../hooks/useCurrentTimeSignal';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import { useSignalEffect } from '../../hooks/useSignalEffect';
 import useThrottledCallback from '../../hooks/useThrottledCallback';
 import useControlsSignal from './hooks/useControlsSignal';
@@ -81,7 +81,7 @@ const MediaViewerContent = ({
 }: OwnProps & StateProps) => {
   const { updateLastPlaybackTimestamp } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isAvatar = item.type === 'avatar';
   const isSponsoredMessage = item.type === 'sponsoredMessage';
@@ -171,7 +171,7 @@ const MediaViewerContent = ({
   }
 
   const textParts = textMessage && (textMessage.content.action?.type === 'suggestProfilePhoto'
-    ? lang('Conversation.SuggestedPhotoTitle')
+    ? lang('ConversationSuggestedPhotoTitle')
     : renderMessageText({
       message: textMessage, maxTimestamp, threadId, forcePlayback: true, isForMediaViewer: true,
     }));

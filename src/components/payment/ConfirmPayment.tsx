@@ -4,7 +4,7 @@ import { getActions } from '../../global';
 
 import { TME_LINK_PREFIX } from '../../config';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import './ConfirmPayment.scss';
 
@@ -40,7 +40,7 @@ const ConfirmPayment: FC<OwnProps> = ({
 }) => {
   const { openTelegramLink } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleMessage = useCallback((event: MessageEvent<string>) => {
     try {
@@ -77,7 +77,7 @@ const ConfirmPayment: FC<OwnProps> = ({
     <div className="ConfirmPayment">
       <iframe
         src={url}
-        title={lang('Checkout.WebConfirmation.Title')}
+        title={lang('CheckoutWebConfirmationTitle')}
         allow="payment"
         sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-top-navigation"
         className="ConfirmPayment__content"

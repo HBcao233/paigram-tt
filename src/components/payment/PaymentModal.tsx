@@ -24,7 +24,6 @@ import usePaymentReducer from '../../hooks/reducers/usePaymentReducer';
 import useFlag from '../../hooks/useFlag';
 import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import Icon from '../common/icons/Icon';
@@ -116,7 +115,6 @@ const PaymentModal: FC<OwnProps & StateProps> = ({
     setSmartGlocalCardInfo,
   } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const [isModalOpen, openModal, closeModal] = useFlag();
@@ -256,7 +254,7 @@ const PaymentModal: FC<OwnProps & StateProps> = ({
             isText
             onClick={handleClearPaymentError}
           >
-            {oldLang('OK')}
+            {lang('OK')}
           </Button>
         </div>
       </Modal>
@@ -487,26 +485,26 @@ const PaymentModal: FC<OwnProps & StateProps> = ({
   const modalHeader = useMemo(() => {
     switch (step) {
       case PaymentStep.Checkout:
-        return oldLang('PaymentCheckout');
+        return lang('PaymentCheckout');
       case PaymentStep.ShippingInfo:
-        return oldLang('PaymentShippingInfo');
+        return lang('PaymentShippingInfo');
       case PaymentStep.Shipping:
-        return oldLang('PaymentShippingMethod');
+        return lang('PaymentShippingMethod');
       case PaymentStep.SavedPayments:
-        return oldLang('PaymentCheckoutMethod');
+        return lang('PaymentCheckoutMethod');
       case PaymentStep.ConfirmPassword:
-        return oldLang('Checkout.PasswordEntry.Title');
+        return lang('CheckoutPasswordEntryTitle');
       case PaymentStep.PaymentInfo:
-        return oldLang('PaymentCardInfo');
+        return lang('PaymentCardInfo');
       case PaymentStep.ConfirmPayment:
-        return oldLang('Checkout.WebConfirmation.Title');
+        return lang('CheckoutWebConfirmationTitle');
       default:
         return '';
     }
-  }, [step, oldLang]);
+  }, [step, lang]);
 
   const buttonText = step === PaymentStep.Checkout
-    ? oldLang('Checkout.PayPrice', formatCurrencyAsString(totalPrice, invoice!.currency, oldLang.code))
+    ? lang('CheckoutPayPrice', { amount: formatCurrencyAsString(totalPrice, invoice!.currency, lang.code) })
     : lang('PaymentInfoDone');
 
   function getIsSubmitDisabled() {
@@ -548,7 +546,7 @@ const PaymentModal: FC<OwnProps & StateProps> = ({
             isText
             onClick={closeModal}
           >
-            {oldLang('OK')}
+            {lang('OK')}
           </Button>
         </div>
       </Modal>
@@ -564,7 +562,7 @@ const PaymentModal: FC<OwnProps & StateProps> = ({
       onClose={closeModal}
       onCloseAnimationEnd={handleModalClose}
     >
-      <div className="header" dir={oldLang.isRtl ? 'rtl' : undefined}>
+      <div className="header" dir={lang.isRtl ? 'rtl' : undefined}>
         <Button
           className="close-button"
           color="translucent"

@@ -9,7 +9,6 @@ import type { RegularLangFnParameters } from '../../util/localization';
 import { selectTabState } from '../../global/selectors';
 
 import useLang from '../../hooks/useLang';
-import useOldLang from '../../hooks/useOldLang';
 
 import PasswordForm from '../common/PasswordForm';
 import PasswordMonkey from '../common/PasswordMonkey';
@@ -37,7 +36,6 @@ const PasswordConfirm: FC<OwnProps & StateProps> = ({
 }) => {
   const { clearPaymentError } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const [shouldShowPassword, setShouldShowPassword] = useState(false);
@@ -54,8 +52,8 @@ const PasswordConfirm: FC<OwnProps & StateProps> = ({
       <PasswordForm
         error={errorKey && lang.withRegular(errorKey)}
         hint={passwordHint}
-        description={oldLang('PaymentConfirmationMessage', cardName)}
-        placeholder={oldLang('Password')}
+        description={lang('PaymentConfirmationMessage', { cardName })}
+        placeholder={lang('PasswordFormPlaceholder')}
         clearError={clearPaymentError}
         shouldShowSubmit={false}
         shouldResetValue={isActive}

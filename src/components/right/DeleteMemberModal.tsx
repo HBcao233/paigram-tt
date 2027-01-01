@@ -8,7 +8,7 @@ import { getUserFirstOrLastName } from '../../global/helpers';
 import { selectCurrentChat, selectUser } from '../../global/selectors';
 import renderText from '../common/helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import ConfirmDialog from '../ui/ConfirmDialog';
 
@@ -32,7 +32,7 @@ const DeleteMemberModal: FC<OwnProps & StateProps> = ({
 }) => {
   const { deleteChatMember } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleDeleteChatMember = useCallback(() => {
     deleteChatMember({ chatId: chat!.id, userId: userId! });
@@ -47,9 +47,9 @@ const DeleteMemberModal: FC<OwnProps & StateProps> = ({
     <ConfirmDialog
       isOpen={isOpen}
       onClose={onClose}
-      title={lang('GroupRemoved.Remove')}
-      textParts={renderText(lang('PeerInfo.Confirm.RemovePeer', contactName))}
-      confirmLabel={lang('lng_box_remove')}
+      title={lang('GroupRemovedRemove')}
+      textParts={renderText(lang('PeerInfoConfirmRemovePeer', { user: contactName }))}
+      confirmLabel={lang('BoxRemove')}
       confirmHandler={handleDeleteChatMember}
       confirmIsDestructive
     />

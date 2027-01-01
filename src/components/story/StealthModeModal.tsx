@@ -7,8 +7,8 @@ import { selectIsCurrentUserPremium, selectTabState } from '../../global/selecto
 import buildClassName from '../../util/buildClassName';
 import { getServerTime } from '../../util/serverTime';
 
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import Icon from '../common/icons/Icon';
 import Button from '../ui/Button';
@@ -41,7 +41,7 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
     }
   }, [stealthMode, isOpen]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleTimerEnds = useLastCallback(() => {
     setIsOnCooldown(false);
@@ -59,8 +59,8 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
 
     activateStealthMode();
     showNotification({
-      title: lang('StealthModeOn'),
-      message: lang('StealthModeOnHint'),
+      title: lang('StealthModeOnTitle'),
+      message: lang('StealthModeOnHintEnabled'),
     });
     toggleStealthModal({ isOpen: false });
   });
@@ -86,9 +86,9 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
       <div className={styles.stealthIcon}>
         <Icon name="eye-crossed-outline" />
       </div>
-      <div className={styles.title}>{lang('StealthMode')}</div>
+      <div className={styles.title}>{lang('StealthModeTitle')}</div>
       <div className={styles.description}>
-        {lang(isCurrentUserPremium ? 'StealthModeHint' : 'StealthModePremiumHint')}
+        {lang(isCurrentUserPremium ? 'StealthModeDescription' : 'StealthModeDescriptionPremium')}
       </div>
       <ListItem
         className={buildClassName(styles.listItem, 'smaller-icon')}
@@ -96,8 +96,8 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
         inactive
         leftElement={<Icon name="stealth-past" className={styles.icon} />}
       >
-        <span className="title">{lang('HideRecentViews')}</span>
-        <span className={buildClassName('subtitle', styles.subtitle)}>{lang('HideRecentViewsDescription')}</span>
+        <span className="title">{lang('StealthModeHideRecentTitle')}</span>
+        <span className={buildClassName('subtitle', styles.subtitle)}>{lang('StealthModeHideRecentDescription')}</span>
       </ListItem>
       <ListItem
         className={buildClassName(styles.listItem, 'smaller-icon')}
@@ -105,8 +105,8 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
         inactive
         leftElement={<Icon name="stealth-future" className={styles.icon} aria-hidden />}
       >
-        <span className="title">{lang('HideNextViews')}</span>
-        <span className={buildClassName('subtitle', styles.subtitle)}>{lang('HideNextViewsDescription')}</span>
+        <span className="title">{lang('StealthModeHideFutureTitle')}</span>
+        <span className={buildClassName('subtitle', styles.subtitle)}>{lang('StealthModeHideFutureDescription')}</span>
       </ListItem>
       <Button
         className={styles.button}
@@ -116,10 +116,10 @@ const StealthModeModal = ({ isOpen, stealthMode, isCurrentUserPremium } : StateP
         withPremiumGradient={!isCurrentUserPremium}
         onClick={handleActivate}
       >
-        {!isCurrentUserPremium ? lang('UnlockStealthMode')
+        {!isCurrentUserPremium ? lang('StealthModeButtonPremium')
           : isOnCooldown
             ? (<TextTimer endsAt={stealthMode!.cooldownUntil!} onEnd={handleTimerEnds} />)
-            : lang('EnableStealthMode')}
+            : lang('StealthModeButton')}
       </Button>
     </Modal>
   );

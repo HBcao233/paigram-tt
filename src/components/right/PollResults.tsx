@@ -11,7 +11,7 @@ import { buildCollectionByKey } from '../../util/iteratees';
 import { renderTextWithEntities } from '../common/helpers/renderTextWithEntities';
 
 import useHistoryBack from '../../hooks/useHistoryBack';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Loading from '../ui/Loading';
 import PollAnswerResults from './PollAnswerResults';
@@ -36,7 +36,7 @@ const PollResults: FC<OwnProps & StateProps> = ({
   poll,
   onClose,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   useHistoryBack({
     isActive,

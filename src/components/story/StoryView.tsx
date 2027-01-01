@@ -12,8 +12,8 @@ import buildClassName from '../../util/buildClassName';
 import { formatDateAtTime } from '../../util/dates/dateFormat';
 import { REM } from '../common/helpers/mediaDimensions';
 
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 
 import GroupChatInfo from '../common/GroupChatInfo';
 import PrivateChatInfo from '../common/PrivateChatInfo';
@@ -52,7 +52,7 @@ const StoryView = ({
     closeStoryViewModal,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleClick = useLastCallback(() => {
     const { type } = storyView;
@@ -93,7 +93,7 @@ const StoryView = ({
             blockUser({ userId: peerId, isOnlyStories: true });
             updateStoryView({ userId: peerId, areStoriesBlocked: true });
           },
-          title: lang('StoryHideFrom', fullName),
+          title: lang('StoryHideFrom', { user: fullName }),
           icon: 'hand-stop',
         });
       } else {
@@ -102,7 +102,7 @@ const StoryView = ({
             unblockUser({ userId: peerId, isOnlyStories: true });
             updateStoryView({ userId: peerId, areStoriesBlocked: false });
           },
-          title: lang('StoryShowBackTo', fullName),
+          title: lang('StoryShowBackTo', { user: fullName }),
           icon: 'play-story',
         });
       }
@@ -145,7 +145,7 @@ const StoryView = ({
     const isModified = storyView.type === 'repost' && storyView.story.forwardInfo?.isModified;
     const parts = [formatDateAtTime(lang, storyView.date * 1000)];
     if (isModified) {
-      parts.push(lang('lng_edited'));
+      parts.push(lang('Edited'));
     }
 
     return parts.join(` ${BULLET} `);

@@ -18,7 +18,7 @@ import { unique } from '../../util/iteratees';
 import sortChatIds from '../common/helpers/sortChatIds';
 
 import useHistoryBack from '../../hooks/useHistoryBack';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import Icon from '../common/icons/Icon';
@@ -63,7 +63,7 @@ const AddChatMembers: FC<OwnProps & StateProps> = ({
 }) => {
   const { setUserSearchQuery } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);
   const prevSelectedMemberIds = usePreviousDeprecated(selectedMemberIds);
   const noPickerScrollRestore = prevSelectedMemberIds === selectedMemberIds;
@@ -126,7 +126,7 @@ const AddChatMembers: FC<OwnProps & StateProps> = ({
           itemIds={displayedIds}
           selectedIds={selectedMemberIds}
           filterValue={searchQuery}
-          filterPlaceholder={lang('lng_channel_add_users')}
+          filterPlaceholder={lang('ChannelAddUsers')}
           searchInputId="new-members-picker-search"
           isLoading={isSearching}
           onSelectedIdsChange={setSelectedMemberIds}
@@ -142,7 +142,7 @@ const AddChatMembers: FC<OwnProps & StateProps> = ({
         <FloatingActionButton
           isShown={Boolean(selectedMemberIds.length)}
           disabled={isLoading}
-          ariaLabel={lang('lng_channel_add_users')}
+          ariaLabel={lang('ChannelAddUsers')}
           onClick={handleNextStep}
         >
           {isLoading ? (

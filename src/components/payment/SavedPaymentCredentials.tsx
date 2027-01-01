@@ -6,7 +6,7 @@ import type { FormEditDispatch, FormState } from '../../hooks/reducers/usePaymen
 
 import { MEMO_EMPTY_ARRAY } from '../../util/memo';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import RadioGroup from '../ui/RadioGroup';
@@ -24,7 +24,7 @@ const SavedPaymentCredentials: FC<OwnProps> = ({
   dispatch,
   onNewCardClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const options = useMemo(() => {
     return savedCredentials?.length

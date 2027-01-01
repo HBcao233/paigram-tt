@@ -9,8 +9,8 @@ import buildClassName from '../../util/buildClassName';
 import { preventMessageInputBlurWithBubbling } from '../middle/helpers/preventMessageInputBlur';
 
 import useContextMenuHandlers from '../../hooks/useContextMenuHandlers';
+import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import useStoryPreloader from './hooks/useStoryPreloader';
 
 import Avatar from '../common/Avatar';
@@ -32,7 +32,7 @@ function StoryRibbonButton({ peer, isArchived }: OwnProps) {
     toggleStoriesHidden,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
 
@@ -101,7 +101,7 @@ function StoryRibbonButton({ peer, isArchived }: OwnProps) {
         storyViewerMode="full"
       />
       <div className={buildClassName(styles.name, peer.hasUnreadStories && styles.name_hasUnreadStory)}>
-        {isSelf ? lang('MyStory') : getPeerTitle(lang, peer)}
+        {isSelf ? lang('StoryRibbonMyStory') : getPeerTitle(lang, peer)}
       </div>
       {contextMenuAnchor !== undefined && (
         <Menu
@@ -120,33 +120,33 @@ function StoryRibbonButton({ peer, isArchived }: OwnProps) {
           {isSelf ? (
             <>
               <MenuItem onClick={handleSavedStories} icon="play-story">
-                {lang('StoryList.Context.SavedStories')}
+                {lang('StoryMenuSavedStories')}
               </MenuItem>
               <MenuItem onClick={handleArchivedStories} icon="archive">
-                {lang('StoryList.Context.ArchivedStories')}
+                {lang('StoryMenuArchivedStories')}
               </MenuItem>
             </>
           ) : (
             <>
               {!isChannel && (
                 <MenuItem onClick={handleOpenChat} icon="message">
-                  {lang('SendMessageTitle')}
+                  {lang('StoryMenuSendMessage')}
                 </MenuItem>
               )}
               {isChannel ? (
                 <MenuItem onClick={handleOpenProfile} icon="channel">
-                  {lang('ChatList.ContextOpenChannel')}
+                  {lang('StoryMenuViewChannel')}
                 </MenuItem>
               ) : (
                 <MenuItem onClick={handleOpenProfile} icon="user">
-                  {lang('StoryList.Context.ViewProfile')}
+                  {lang('StoryMenuViewProfile')}
                 </MenuItem>
               )}
               <MenuItem
                 onClick={handleArchivePeer}
                 icon={isArchived ? 'unarchive' : 'archive'}
               >
-                {lang(isArchived ? 'StoryList.Context.Unarchive' : 'StoryList.Context.Archive')}
+                {lang(isArchived ? 'StoryMenuUnarchivePeer' : 'StoryMenuArchivePeer')}
               </MenuItem>
             </>
           )}

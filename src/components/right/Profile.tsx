@@ -75,7 +75,6 @@ import useFlag from '../../hooks/useFlag';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import useAsyncRendering from './hooks/useAsyncRendering';
 import useProfileState from './hooks/useProfileState';
 import useProfileViewportIds from './hooks/useProfileViewportIds';
@@ -249,7 +248,6 @@ const Profile: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const transitionRef = useRef<HTMLDivElement>(null);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const [deletingUserId, setDeletingUserId] = useState<string | undefined>();
@@ -547,7 +545,7 @@ const Profile: FC<OwnProps & StateProps> = ({
 
   function getMemberContextAction(memberId: string): MenuItemContextAction[] | undefined {
     return memberId === currentUserId || !canDeleteMembers ? undefined : [{
-      title: oldLang('lng_context_remove_from_group'),
+      title: lang('ContextRemoveFromGroup'),
       icon: 'stop',
       handler: () => {
         setDeletingUserId(memberId);
@@ -612,28 +610,28 @@ const Profile: FC<OwnProps & StateProps> = ({
           text = areMembersHidden ? 'You have no access to group members list.' : 'No members found';
           break;
         case 'commonChats':
-          text = oldLang('NoGroupsInCommon');
+          text = lang('NoGroupsInCommon');
           break;
         case 'documents':
-          text = oldLang('lng_media_file_empty');
+          text = lang('MediaFileEmpty');
           break;
         case 'links':
-          text = oldLang('lng_media_link_empty');
+          text = lang('MediaLinkEmpty');
           break;
         case 'audio':
-          text = oldLang('lng_media_song_empty');
+          text = lang('MediaSongEmpty');
           break;
         case 'voice':
-          text = oldLang('lng_media_audio_empty');
+          text = lang('MediaAudioEmpty');
           break;
         case 'stories':
-          text = oldLang('StoryList.SavedEmptyState.Title');
+          text = lang('StoryListSavedEmptyStateTitle');
           break;
         case 'storiesArchive':
-          text = oldLang('StoryList.ArchivedEmptyState.Title');
+          text = lang('StoryListArchivedEmptyStateTitle');
           break;
         default:
-          text = oldLang('SharedMedia.EmptyTitle');
+          text = lang('SharedMediaEmptyTitle');
       }
 
       return (
@@ -646,7 +644,7 @@ const Profile: FC<OwnProps & StateProps> = ({
     return (
       <div
         className={`content ${resultType}-list`}
-        dir={oldLang.isRtl && resultType === 'media' ? 'rtl' : undefined}
+        dir={lang.isRtl && resultType === 'media' ? 'rtl' : undefined}
         teactFastList
       >
         {resultType === 'media' ? (
@@ -718,7 +716,7 @@ const Profile: FC<OwnProps & StateProps> = ({
                 key={id}
                 theme={theme}
                 message={messagesById[id]}
-                senderTitle={getSenderName(oldLang, messagesById[id], chatsById, usersById)}
+                senderTitle={getSenderName(lang, messagesById[id], chatsById, usersById)}
                 origin={AudioOrigin.SharedMedia}
                 date={messagesById[id].date}
                 className="scroll-item"
@@ -785,11 +783,11 @@ const Profile: FC<OwnProps & StateProps> = ({
               <>
                 {/* eslint-disable-next-line react/jsx-no-bind */}
                 <Button className="show-more-channels" size="smaller" onClick={() => openPremiumModal()}>
-                  {oldLang('UnlockSimilar')}
+                  {lang('UnlockSimilar')}
                   <Icon name="unlock-badge" />
                 </Button>
                 <div className="more-similar">
-                  {renderText(oldLang('MoreSimilarText', limitSimilarPeers), ['simple_markdown'])}
+                  {renderText(lang('MoreSimilarText', { limit: limitSimilarPeers }), ['simple_markdown'])}
                 </div>
               </>
             )}
@@ -881,7 +879,7 @@ const Profile: FC<OwnProps & StateProps> = ({
         >
           <Transition
             ref={transitionRef}
-            name={oldLang.isRtl ? 'slideOptimizedRtl' : 'slideOptimized'}
+            name={lang.isRtl ? 'slideOptimizedRtl' : 'slideOptimized'}
             activeKey={activeKey}
             renderCount={tabs.length}
             shouldRestoreHeight
@@ -900,7 +898,7 @@ const Profile: FC<OwnProps & StateProps> = ({
           className={buildClassName(!isActive && 'hidden')}
           isShown={canRenderContent}
           onClick={handleNewMemberDialogOpen}
-          ariaLabel={oldLang('lng_channel_add_users')}
+          ariaLabel={lang('ChannelAddUsers')}
         >
           <Icon name="add-user-filled" />
         </FloatingActionButton>
