@@ -19,6 +19,7 @@ import styles from './LinkField.module.scss';
 
 type OwnProps = {
   title?: string;
+  titleKey?: RegularLangKey;
   link: string;
   isDisabled?: boolean;
   className?: string;
@@ -28,6 +29,7 @@ type OwnProps = {
 
 const InviteLink: FC<OwnProps> = ({
   title,
+  titleKey,
   link,
   isDisabled,
   className,
@@ -78,7 +80,7 @@ const InviteLink: FC<OwnProps> = ({
   return (
     <div className={className}>
       <p className={styles.title}>
-        {lang((title || 'InviteLink') as RegularLangKey)}
+        {title || lang(titleKey || 'InviteLink')}
       </p>
       <div className={styles.primaryLink}>
         <input

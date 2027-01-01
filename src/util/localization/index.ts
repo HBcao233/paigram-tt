@@ -88,7 +88,7 @@ function getNormalizedStrings(strings: LangPack['strings']) {
 function findLangString(langKey: string) {
   const exactValue = langPack?.strings[langKey]
     || fallbackLangPack?.strings[langKey]
-    || initialStrings[langKey as LangKey];
+    || initialStrings[langKey];
   if (exactValue) return exactValue;
 
   const normalizedKey = normalizeLangKey(langKey);

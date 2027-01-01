@@ -7,7 +7,6 @@ import type {
 } from '../../api/types';
 import type { ObserveFn } from '../../hooks/useIntersectionObserver';
 import type { CustomPeer } from '../../types';
-import type { RegularLangKey } from '../../types/language';
 
 import { EMOJI_STATUS_LOOP_LIMIT } from '../../config';
 import {
@@ -90,7 +89,7 @@ const FullNameTitle: FC<OwnProps> = ({
 
   const specialTitle = useMemo(() => {
     if (customPeer) {
-      return customPeer.title || lang(customPeer.titleKey! as RegularLangKey);
+      return customPeer.title || (customPeer.titleKey ? lang(customPeer.titleKey) : undefined);
     }
 
     if (isSavedMessages) {

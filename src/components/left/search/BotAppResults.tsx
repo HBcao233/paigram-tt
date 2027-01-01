@@ -91,7 +91,7 @@ const BotAppResults: FC<OwnProps & StateProps> = ({
         {canRenderContents && !filteredFoundIds?.length && (
           <NothingFound
             text={lang('ChatListSearchNoResults')}
-            description={lang('ChatListSearchNoResultsDescription')}
+            description="ChatListSearchNoResultsDescription"
           />
         )}
         {canRenderContents && !searchQuery && Boolean(recentBotIds?.length) && (

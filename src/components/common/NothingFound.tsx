@@ -12,7 +12,7 @@ import './NothingFound.scss';
 
 interface OwnProps {
   text?: string;
-  description?: string;
+  description?: RegularLangKey;
 }
 
 const DEFAULT_TEXT = 'Nothing found.';
@@ -24,7 +24,7 @@ const NothingFound: FC<OwnProps> = ({ text = DEFAULT_TEXT, description }) => {
   return (
     <div className={buildClassName('NothingFound', transitionClassNames, description && 'with-description')}>
       {text}
-      {description && <p className="description">{renderText(lang(description as RegularLangKey), ['br'])}</p>}
+      {description && <p className="description">{renderText(lang(description), ['br'])}</p>}
     </div>
   );
 };

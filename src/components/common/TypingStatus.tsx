@@ -3,7 +3,6 @@ import React, { memo } from '../../lib/teact/teact';
 import { withGlobal } from '../../global';
 
 import type { ApiTypingStatus, ApiUser } from '../../api/types';
-import type { RegularLangKey } from '../../types/language';
 
 import { getUserFirstOrLastName } from '../../global/helpers';
 import { selectUser } from '../../global/selectors';
@@ -26,10 +25,24 @@ type StateProps = {
 const TypingStatus: FC<OwnProps & StateProps> = ({ typingStatus, typingUser }) => {
   const lang = useLang();
   const typingUserName = typingUser && !typingUser.isSelf && getUserFirstOrLastName(typingUser);
-  const content = lang(typingStatus.action as RegularLangKey)
-    // Fix for translation "{user} is typing"
-    .replace('{user}', '')
-    .replace('{emoji}', typingStatus.emoji || '').trim();
+
+  let content: string;
+  switch (typingStatus.action) {
+    case 'UserTyping':
+      content = lang('UserTyping', { user: '' });
+      break;
+    case 'UserActionWatchingAnimations':
+      content = lang('UserActionWatchingAnimations', { emoji: typingStatus.emoji || '' });
+      break;
+    case 'selecting a location to share':
+    case 'selecting a contact to share':
+    case '':
+      content = typingStatus.action;
+      break;
+    default:
+      content = lang(typingStatus.action);
+  }
+  content = content.trim();
 
   return (
     <p className="typing-status" dir={lang.isRtl ? 'rtl' : 'auto'}>

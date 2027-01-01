@@ -212,8 +212,7 @@ export function isAnonymousOwnMessage(message: ApiMessage) {
 export function getPeerTitle(lang: LangFn, peer: ApiPeer | CustomPeer) {
   if (!peer) return undefined;
   if ('isCustomPeer' in peer) {
-    // TODO: Remove any after full migration to new lang
-    return peer.titleKey ? lang(peer.titleKey as any) : peer.title;
+    return peer.titleKey ? lang(peer.titleKey) : peer.title;
   }
   return isPeerUser(peer) ? getUserFirstOrLastName(peer) : getChatTitle(lang, peer);
 }
@@ -221,8 +220,7 @@ export function getPeerTitle(lang: LangFn, peer: ApiPeer | CustomPeer) {
 export function getPeerFullTitle(lang: LangFn, peer: ApiPeer | CustomPeer) {
   if (!peer) return undefined;
   if ('isCustomPeer' in peer) {
-    // TODO: Remove any after full migration to new lang
-    return peer.titleKey ? lang(peer.titleKey as any) : peer.title;
+    return peer.titleKey ? lang(peer.titleKey) : peer.title;
   }
   return isPeerUser(peer) ? getUserFullName(peer) : getChatTitle(lang, peer);
 }

@@ -21,6 +21,7 @@ import type {
   ApiSponsoredMessageReportResult,
   ApiStarsSubscriptionPricing,
   ApiTopic,
+  ApiTypingStatusAction,
 } from '../../types';
 
 import { pick, pickTruthy } from '../../../util/iteratees';
@@ -364,7 +365,7 @@ export function buildChatMembers(
 export function buildChatTypingStatus(
   update: GramJs.UpdateUserTyping | GramJs.UpdateChatUserTyping | GramJs.UpdateChannelUserTyping,
 ) {
-  let action: string = '';
+  let action: ApiTypingStatusAction = '';
   let emoticon: string | undefined;
   if (update.action instanceof GramJs.SendMessageCancelAction) {
     return undefined;

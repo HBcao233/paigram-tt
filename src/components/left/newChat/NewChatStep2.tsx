@@ -11,7 +11,7 @@ import { getUserFirstOrLastName } from '../../../global/helpers';
 import { selectTabState } from '../../../global/selectors';
 
 import useHistoryBack from '../../../hooks/useHistoryBack';
-import type { LangKey } from '../../../types/language';
+import type { RegularLangKey } from '../../../types/language';
 
 import useLang from '../../../hooks/useLang';
 
@@ -33,7 +33,7 @@ export type OwnProps = {
 
 type StateProps = {
   creationProgress?: ChatCreationProgress;
-  creationError?: string;
+  creationError?: RegularLangKey;
   maxGroupSize?: number;
 };
 
@@ -143,7 +143,7 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
     }
   }, [creationProgress, onReset]);
 
-  const renderedError = (creationError && lang(creationError as LangKey)) || (
+  const renderedError = (creationError && lang(creationError)) || (
     error !== chatTitleEmptyError && error !== channelTitleEmptyError
       ? error
       : undefined
@@ -211,7 +211,7 @@ const NewChatStep2: FC<OwnProps & StateProps > = ({
         isShown={title.length !== 0}
         onClick={isChannel ? handleCreateChannel : handleCreateGroup}
         disabled={isLoading}
-        ariaLabel={isChannel ? lang('ChannelIntro.CreateChannel') : 'Create Group'}
+        ariaLabel={lang(isChannel ? 'ChannelIntroCreateChannel' : 'AriaCreateGroup')}
       >
         {isLoading ? (
           <Spinner color="white" />

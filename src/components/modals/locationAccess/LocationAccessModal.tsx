@@ -14,7 +14,6 @@ import { getGeolocationStatus } from '../../../util/windowEnvironment';
 
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';

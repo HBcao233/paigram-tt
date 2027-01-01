@@ -133,7 +133,7 @@ const ChatMessageResults: FC<OwnProps & StateProps> = ({
         {nothingFound && (
           <NothingFound
             text={lang('ChatListSearchNoResults')}
-            description={lang('ChatListSearchNoResultsDescription')}
+            description="ChatListSearchNoResultsDescription"
           />
         )}
         {Boolean(foundTopicIds?.length) && (

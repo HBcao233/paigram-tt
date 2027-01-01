@@ -19,7 +19,7 @@ import styles from './ScrollDownButton.module.scss';
 
 type OwnProps = {
   icon: IconName;
-  ariaLabelLang: string;
+  ariaLabelLang: RegularLangKey;
   unreadCount?: number;
   onClick: VoidFunction;
   onReadAll?: VoidFunction;
@@ -53,7 +53,7 @@ const ScrollDownButton: FC<OwnProps> = ({
         className={styles.button}
         onClick={onClick}
         onContextMenu={handleContextMenu}
-        ariaLabel={lang(ariaLabelLang as RegularLangKey)}
+        ariaLabel={lang(ariaLabelLang)}
       >
         <Icon name={icon} className={styles.icon} />
       </Button>

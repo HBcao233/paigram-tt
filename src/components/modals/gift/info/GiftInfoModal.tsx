@@ -23,7 +23,6 @@ import { renderTextWithEntities } from '../../../common/helpers/renderTextWithEn
 
 import useCurrentOrPrev from '../../../../hooks/useCurrentOrPrev';
 import useFlag from '../../../../hooks/useFlag';
-import type { LangKey } from '../../../../types/language';
 
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
@@ -350,7 +349,7 @@ const GiftInfoModal = ({
           !fromId ? (
             <>
               <Avatar size="small" peer={CUSTOM_PEER_HIDDEN} />
-              <span className={styles.unknown}>{lang(CUSTOM_PEER_HIDDEN.titleKey! as LangKey)}</span>
+              <span className={styles.unknown}>{getPeerTitle(lang, CUSTOM_PEER_HIDDEN)}</span>
             </>
           ) : { chatId: fromId },
         ]);

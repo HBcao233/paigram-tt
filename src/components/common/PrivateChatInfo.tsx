@@ -6,7 +6,6 @@ import type {
   ApiChatMember, ApiTypingStatus, ApiUser, ApiUserStatus,
 } from '../../api/types';
 import type { CustomPeer, StoryViewerOrigin } from '../../types';
-import type { RegularLangKey } from '../../types/language';
 import type { IconName } from '../../types/icons';
 import { MediaViewerOrigin } from '../../types';
 
@@ -163,7 +162,7 @@ const PrivateChatInfo: FC<OwnProps & StateProps> = ({
     if (customPeer?.subtitleKey) {
       return (
         <span className="status" dir="auto">
-          <span className="user-status" dir="auto">{lang(customPeer.subtitleKey as RegularLangKey)}</span>
+          <span className="user-status" dir="auto">{lang(customPeer.subtitleKey)}</span>
         </span>
       );
     }

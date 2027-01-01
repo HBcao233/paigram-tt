@@ -58,7 +58,7 @@ import Portal from '../ui/Portal';
 
 import './HeaderMenuContainer.scss';
 
-const BOT_BUTTONS: Record<string, { icon: IconName; label: string }> = {
+const BOT_BUTTONS: Record<string, { icon: IconName; label: RegularLangKey }> = {
   settings: {
     icon: 'bots',
     label: 'BotSettings',
@@ -411,7 +411,7 @@ const HeaderMenuContainer: FC<OwnProps & StateProps> = ({
           // eslint-disable-next-line react/jsx-no-bind
           onClick={handleClick}
         >
-          {lang(cmd.label as RegularLangKey)}
+          {lang(cmd.label)}
         </MenuItem>
       );
     });

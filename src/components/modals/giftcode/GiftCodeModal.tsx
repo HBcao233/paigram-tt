@@ -71,7 +71,7 @@ const GiftCodeModal = ({
       <>
         <img src={PremiumLogo} alt="" className={styles.logo} />
         <p className={styles.centered}>{renderText(lang('GiftLinkAbout'), ['simple_markdown'])}</p>
-        <LinkField title="BoostingGiftLink" link={`${TME_LINK_PREFIX}/${GIFTCODE_PATH}/${slug}`} />
+        <LinkField titleKey="BoostingGiftLink" link={`${TME_LINK_PREFIX}/${GIFTCODE_PATH}/${slug}`} />
       </>
     );
 

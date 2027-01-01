@@ -2062,6 +2062,8 @@ export interface LangPair {
   'InviteBlockedTitle': undefined;
   'InvitePremiumBlockedUser': undefined;
   'BoostingNoRecipient': undefined;
+  'BoostingGiftLink': undefined;
+  'StarsReactionAnonymous': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {

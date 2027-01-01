@@ -7,7 +7,6 @@ import type {
 } from '../../../../api/types';
 import type { GlobalState } from '../../../../global/types';
 import type { CustomPeer } from '../../../../types';
-import type { RegularLangKey } from '../../../../types/language';
 
 import { getPeerTitle } from '../../../../global/helpers';
 import { buildStarsTransactionCustomPeer, formatStarsTransactionAmount } from '../../../../global/helpers/payments';
@@ -73,8 +72,8 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
       avatarPeer = peer || CUSTOM_PEER_PREMIUM;
     } else {
       const customPeer = buildStarsTransactionCustomPeer(transaction.peer);
-      title = customPeer.title || lang(customPeer.titleKey! as RegularLangKey);
-      description = lang(customPeer.subtitleKey! as RegularLangKey);
+      title = customPeer.title || (customPeer.titleKey ? lang(customPeer.titleKey) : '');
+      description = customPeer.subtitleKey ? lang(customPeer.subtitleKey) : undefined;
       avatarPeer = customPeer;
     }
 

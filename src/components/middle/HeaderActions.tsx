@@ -5,7 +5,6 @@ import React, {
 import { getActions, withGlobal } from '../../global';
 
 import type { IAnchorPosition, MessageListType, ThreadId } from '../../types';
-import type { RegularLangKey } from '../../types/language';
 import { MAIN_THREAD_ID } from '../../api/types';
 import { ManagementScreens } from '../../types';
 
@@ -237,8 +236,8 @@ const HeaderActions: FC<OwnProps & StateProps> = ({
     langCode: string,
   ) => {
     const simplified = langCode.split('-')[0];
-    const translationKey = `TranslateLanguage${simplified.toUpperCase()}`;
-    const name = lang(translationKey as RegularLangKey);
+    const translationKey: `TranslateLanguage${string}` = `TranslateLanguage${simplified.toUpperCase()}`;
+    const name = lang(translationKey);
     let languageName = name;
     if (name === translationKey) {
       const translatedNames = new Intl.DisplayNames([language], { type: 'language' });

@@ -122,7 +122,10 @@ export type AdvancedLangFnParameters =
 
 export type LangFnParameters = RegularLangFnParameters | AdvancedLangFnParameters;
 
+type TranslateLanguageKey = `TranslateLanguage${string}`;
+
 export type LangFn = {
+  (key: TranslateLanguageKey, variables?: undefined, options?: LangFnOptions): string;
   <K extends RegularLangKey = RegularLangKey>(
     key: K, variables?: undefined, options?: LangFnOptions,
   ): string;

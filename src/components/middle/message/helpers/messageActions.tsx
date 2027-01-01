@@ -38,7 +38,7 @@ export function translateWithYou<K extends LangKey>(
   options?: { pluralValue?: number; asText?: boolean; isMarkdown?: boolean },
 ): TeactNode {
   const { pluralValue, asText, isMarkdown } = options || {};
-  const translationKey = isYou ? (`${key}You` as LangKey) : key;
+  const translationKey = isYou ? `${key}You` : key;
 
   return lang(
     // @ts-ignore -- I have no idea if this even possible to type correctly

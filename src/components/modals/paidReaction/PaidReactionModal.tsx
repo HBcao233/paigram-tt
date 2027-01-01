@@ -12,7 +12,6 @@ import type {
 } from '../../../api/types';
 import type { TabState } from '../../../global/types';
 import type { CustomPeer } from '../../../types';
-import type { RegularLangKey } from '../../../types/language';
 
 import { STARS_ICON_PLACEHOLDER } from '../../../config';
 import { getPeerTitle } from '../../../global/helpers';
@@ -326,8 +325,7 @@ const PaidReactionModal = ({
             const countText = formatInteger(reactor.amount + reactor.localAmount);
             const peer = (reactor.isAnonymous || !reactor.user || (reactor.isMy && shouldSendAsAnonymous))
               ? ANONYMOUS_PEER : reactor.user;
-            const text = 'isCustomPeer' in peer ? lang(peer.titleKey as RegularLangKey)
-              : peer && getPeerTitle(lang, peer);
+            const text = getPeerTitle(lang, peer);
             return (
               <PeerBadge
                 className={styles.topPeer}

@@ -85,6 +85,7 @@ import type {
 } from '../../types';
 import type { WebApp, WebAppModalStateType } from '../../types/webapp';
 import type { SearchResultKey } from '../../util/keys/searchResultKey';
+import type { RegularLangKey } from '../../types/language';
 import type { RegularLangFnParameters } from '../../util/localization';
 import type { CallbackAction } from './actions';
 
@@ -412,7 +413,7 @@ export type TabState = {
 
   chatCreation?: {
     progress: ChatCreationProgress;
-    error?: string;
+    error?: RegularLangKey;
   };
 
   profileEdit?: {

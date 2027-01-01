@@ -2736,3 +2736,5 @@
 "InviteBlockedTitle" = "Invite Users";
 "InvitePremiumBlockedUser" = "Premium required";
 "BoostingNoRecipient" = "No recipient";
+"BoostingGiftLink" = "Gift Link";
+"StarsReactionAnonymous" = "Anonymous";

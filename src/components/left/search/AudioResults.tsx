@@ -135,7 +135,7 @@ const AudioResults: FC<OwnProps & StateProps> = ({
         {canRenderContents && (!foundIds || foundIds.length === 0) && (
           <NothingFound
             text={lang('ChatListSearchNoResults')}
-            description={lang('ChatListSearchNoResultsDescription')}
+            description="ChatListSearchNoResultsDescription"
           />
         )}
         {canRenderContents && foundIds && foundIds.length > 0 && renderList()}

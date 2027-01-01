@@ -8,7 +8,6 @@ import type {
 } from '../../api/types';
 import type { ObserveFn } from '../../hooks/useIntersectionObserver';
 import type { CustomPeer, StoryViewerOrigin } from '../../types';
-import type { RegularLangKey } from '../../types/language';
 import { ApiMediaFormat } from '../../api/types';
 
 import { IS_TEST } from '../../config';
@@ -236,7 +235,7 @@ const Avatar: FC<OwnProps> = ({
     const title = getChatTitle(lang, chat);
     content = title && getFirstLetters(title, isUserId(chat.id) ? 2 : 1);
   } else if (isCustomPeer) {
-    const title = peer.title || lang(peer.titleKey! as RegularLangKey);
+    const title = peer.title || (peer.titleKey ? lang(peer.titleKey) : undefined);
     content = title && getFirstLetters(title, 1);
   } else if (text) {
     content = getFirstLetters(text, 2);

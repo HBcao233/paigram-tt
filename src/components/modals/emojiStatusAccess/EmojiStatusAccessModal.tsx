@@ -15,7 +15,6 @@ import buildClassName from '../../../util/buildClassName';
 import useInterval from '../../../hooks/schedulers/useInterval';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useLang from '../../../hooks/useLang';
 
 import PeerChip from '../../common/PeerChip';
 import Button from '../../ui/Button';

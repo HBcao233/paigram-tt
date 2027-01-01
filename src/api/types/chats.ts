@@ -93,9 +93,26 @@ export interface ApiChat {
   detectedLanguage?: string;
 }
 
+export type ApiTypingStatusAction =
+  | ''
+  | 'UserTyping'
+  | 'SendActionRecordVideo'
+  | 'SendActionUploadVideo'
+  | 'SendActionRecordAudio'
+  | 'SendActionUploadAudio'
+  | 'SendActionUploadPhoto'
+  | 'SendActionUploadFile'
+  | 'selecting a location to share'
+  | 'selecting a contact to share'
+  | 'PlayingGame'
+  | 'SendActionRecordRound'
+  | 'SendActionUploadRound'
+  | 'SendActionChooseSticker'
+  | 'UserActionWatchingAnimations';
+
 export interface ApiTypingStatus {
   userId?: string;
-  action: string;
+  action: ApiTypingStatusAction;
   timestamp: number;
   emoji?: string;
 }
