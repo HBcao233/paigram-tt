@@ -8,6 +8,7 @@ import type {
   ApiPostStatistics,
   StatisticsGraph,
 } from '../../../api/types';
+import type { RegularLangKey } from '../../../types/language';
 import { LoadMoreDirection } from '../../../types';
 
 import { STATISTICS_PUBLIC_FORWARDS_LIMIT } from '../../../config';
@@ -16,8 +17,8 @@ import buildClassName from '../../../util/buildClassName';
 import { callApi } from '../../../api/gramjs';
 
 import useForceUpdate from '../../../hooks/useForceUpdate';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import InfiniteScroll from '../../ui/InfiniteScroll';
 import Loading from '../../ui/Loading';
@@ -39,8 +40,8 @@ async function ensureLovelyChart() {
   return lovelyChartPromise;
 }
 
-const GRAPH_TITLES = {
-  viewsGraph: 'Stats.MessageInteractionsTitle',
+const GRAPH_TITLES: Record<string, RegularLangKey> = {
+  viewsGraph: 'StatsMessageInteractionsTitle',
   reactionsGraph: 'ReactionsByEmotionChartTitle',
 };
 const GRAPHS = Object.keys(GRAPH_TITLES) as (keyof ApiPostStatistics)[];
@@ -63,7 +64,7 @@ function Statistics({
   dcId,
   messageId,
 }: OwnProps & StateProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
@@ -133,10 +134,10 @@ function Statistics({
         LovelyChart.create(
           containerRef.current!.children[index],
           {
-            title: lang((GRAPH_TITLES as Record<string, string>)[name]),
+            title: lang(GRAPH_TITLES[name]),
             ...zoomToken ? {
               onZoom: (x: number) => callApi('fetchStatisticsAsyncGraph', { token: zoomToken, x, dcId }),
-              zoomOutLabel: lang('Graph.ZoomOut'),
+              zoomOutLabel: lang('GraphZoomOut'),
             } : {},
             ...graph as StatisticsGraph,
           },
@@ -175,7 +176,7 @@ function Statistics({
 
       {Boolean(statistics.publicForwards) && (
         <div className={styles.publicForwards}>
-          <h2 className={styles.publicForwardsTitle}>{lang('Stats.Message.PublicShares')}</h2>
+          <h2 className={styles.publicForwardsTitle}>{lang('StatsMessagePublicShares')}</h2>
 
           <InfiniteScroll
             items={statistics.publicForwardsData}

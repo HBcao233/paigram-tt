@@ -4,7 +4,7 @@ import type { StatisticsMessageInteractionCounter, StatisticsStoryInteractionCou
 
 import { formatIntegerCompact } from '../../../util/textFormat';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 
@@ -15,7 +15,7 @@ interface OwnProps {
 }
 
 function StatisticsRecentPostMeta({ postStatistic }: OwnProps) {
-  const lang = useOldLang();
+  const lang = useLang();
   return (
     <div className={styles.meta}>
       {postStatistic.reactionsCount > 0 && (
@@ -33,7 +33,7 @@ function StatisticsRecentPostMeta({ postStatistic }: OwnProps) {
       )}
 
       {!postStatistic.forwardsCount && !postStatistic.reactionsCount
-        && lang('ChannelStats.SharesCount_ZeroValueHolder')}
+        && lang('StatsNoShares')}
     </div>
   );
 }

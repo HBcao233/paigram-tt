@@ -21,8 +21,8 @@ import { formatDateAtTime } from '../../../util/dates/dateFormat';
 import { formatInteger } from '../../../util/textFormat';
 import { getBoostProgressInfo } from '../../common/helpers/boostInfo';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 import LinkField from '../../common/LinkField';
@@ -79,7 +79,7 @@ const BoostStatistics = ({
   const {
     openChat, loadMoreBoosters, closeBoostStatistics, openGiveawayModal, showNotification,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const transitionRef = useRef<HTMLDivElement>(null);
 
@@ -128,11 +128,15 @@ const BoostStatistics = ({
       return [
         {
           type: 'boostList',
-          title: lang('BoostingBoostsCount', boostStatistics?.boosts?.count, 'i'),
+          title: lang('BoostingBoostsCount', {
+            count: boostStatistics?.boosts?.count || 0,
+          }, { pluralValue: boostStatistics?.boosts?.count || 0 }),
         },
         {
           type: 'giftedBoostList',
-          title: lang('BoostingGiftsCount', boostStatistics?.giftedBoosts?.count, 'i'),
+          title: lang('BoostingGiftsCount', {
+            count: boostStatistics?.giftedBoosts?.count || 0,
+          }, { pluralValue: boostStatistics?.giftedBoosts?.count || 0 }),
         },
       ];
     }
@@ -216,7 +220,7 @@ const BoostStatistics = ({
     if (hasStars) {
       customPeer = {
         ...CUSTOM_PEER_STAR_TEMPLATE,
-        title: lang('Stars', boost.stars),
+        title: lang('StarsAmountText', { amount: boost.stars }, { pluralValue: boost.stars! }),
       };
     }
 
@@ -234,7 +238,7 @@ const BoostStatistics = ({
           className={styles.user}
           userId={boost.userId}
           customPeer={customPeer}
-          status={lang('BoostExpireOn', formatDateAtTime(lang, boost.expires * 1000))}
+          status={lang('BoostExpireOn', { date: formatDateAtTime(lang, boost.expires * 1000) })}
           noEmojiStatus
           forceShowSelf
           noFake
@@ -285,8 +289,8 @@ const BoostStatistics = ({
         <>
           <div className={styles.section}>
             <PremiumProgress
-              leftText={lang('BoostsLevel', currentLevel!)}
-              rightText={hasNextLevel ? lang('BoostsLevel', currentLevel! + 1) : undefined}
+              leftText={lang('BoostsLevel', { level: currentLevel! })}
+              rightText={hasNextLevel ? lang('BoostsLevel', { level: currentLevel! + 1 }) : undefined}
               progress={levelProgress}
               floatingBadgeText={formatInteger(boosts)}
               floatingBadgeIcon="boost"
@@ -328,12 +332,18 @@ const BoostStatistics = ({
                       <div className={styles.info}>
                         <h3>
                           {isStarsGiveaway
-                            ? lang('Giveaway.Stars.Prepaid.Title', prepaidGiveaway.stars)
-                            : lang('BoostingTelegramPremiumCountPlural', prepaidGiveaway.quantity)}
+                            ? lang('GiveawayStarsPrepaidTitle', { count: prepaidGiveaway.stars })
+                            : lang('BoostingTelegramPremiumCountPlural', {
+                              count: prepaidGiveaway.quantity,
+                            }, { pluralValue: prepaidGiveaway.quantity })}
                         </h3>
                         <p className={styles.month}>{
-                          isStarsGiveaway ? lang('Giveaway.Stars.Prepaid.Desc', prepaidGiveaway.quantity)
-                            : lang('PrepaidGiveawayMonths', prepaidGiveaway.months)
+                          isStarsGiveaway ? lang('GiveawayStarsPrepaidDesc', {
+                            count: prepaidGiveaway.quantity,
+                          }, { pluralValue: prepaidGiveaway.quantity })
+                            : lang('PrepaidGiveawayMonths', {
+                              count: prepaidGiveaway.months,
+                            }, { pluralValue: prepaidGiveaway.months })
                         }
                         </p>
                       </div>
@@ -375,7 +385,9 @@ const BoostStatistics = ({
             ) : (
               <>
                 <h4 className={styles.sectionHeader} dir={lang.isRtl ? 'rtl' : undefined}>
-                  {lang('BoostingBoostsCount', boostStatistics?.boosts?.count)}
+                  {lang('BoostingBoostsCount', {
+                    count: boostStatistics?.boosts?.count || 0,
+                  }, { pluralValue: boostStatistics?.boosts?.count || 0 })}
                 </h4>
                 {!boostStatistics?.boosts?.list?.length && (
                   <div className={styles.noResults}>{lang(isChannel ? 'NoBoostersHint' : 'NoBoostersGroupHint')}
@@ -396,7 +408,9 @@ const BoostStatistics = ({
                 ) : (
                   <Icon name="down" className={styles.down} />
                 )}
-                {lang('ShowVotes', boostersToLoadCount, 'i')}
+                {lang('ShowVotes', {
+                  count: boostersToLoadCount!,
+                }, { pluralValue: boostersToLoadCount! })}
               </ListItem>
             )}
           </div>

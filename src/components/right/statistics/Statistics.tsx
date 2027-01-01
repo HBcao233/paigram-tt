@@ -13,6 +13,7 @@ import type {
   ApiTypeStory,
   StatisticsGraph,
 } from '../../../api/types';
+import type { RegularLangKey } from '../../../types/language';
 
 import {
   selectChat,
@@ -25,7 +26,7 @@ import buildClassName from '../../../util/buildClassName';
 import { callApi } from '../../../api/gramjs';
 
 import useForceUpdate from '../../../hooks/useForceUpdate';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Loading from '../../ui/Loading';
 import StatisticsOverview from './StatisticsOverview';
@@ -47,28 +48,28 @@ async function ensureLovelyChart() {
   return lovelyChartPromise;
 }
 
-const CHANNEL_GRAPHS_TITLES = {
-  growthGraph: 'ChannelStats.Graph.Growth',
-  followersGraph: 'ChannelStats.Graph.Followers',
-  muteGraph: 'ChannelStats.Graph.Notifications',
-  topHoursGraph: 'ChannelStats.Graph.ViewsByHours',
-  viewsBySourceGraph: 'ChannelStats.Graph.ViewsBySource',
-  newFollowersBySourceGraph: 'ChannelStats.Graph.NewFollowersBySource',
-  languagesGraph: 'ChannelStats.Graph.Language',
-  interactionsGraph: 'ChannelStats.Graph.Interactions',
-  reactionsByEmotionGraph: 'ChannelStats.Graph.Reactions',
-  storyInteractionsGraph: 'ChannelStats.Graph.Stories',
-  storyReactionsByEmotionGraph: 'ChannelStats.Graph.StoriesReactions',
+const CHANNEL_GRAPHS_TITLES: Record<string, RegularLangKey> = {
+  growthGraph: 'ChannelStatsGraphGrowth',
+  followersGraph: 'ChannelStatsGraphFollowers',
+  muteGraph: 'ChannelStatsGraphNotifications',
+  topHoursGraph: 'ChannelStatsGraphViewsByHours',
+  viewsBySourceGraph: 'ChannelStatsGraphViewsBySource',
+  newFollowersBySourceGraph: 'ChannelStatsGraphNewFollowersBySource',
+  languagesGraph: 'ChannelStatsGraphLanguage',
+  interactionsGraph: 'ChannelStatsGraphInteractions',
+  reactionsByEmotionGraph: 'ChannelStatsGraphReactions',
+  storyInteractionsGraph: 'ChannelStatsGraphStories',
+  storyReactionsByEmotionGraph: 'ChannelStatsGraphStoriesReactions',
 };
 const CHANNEL_GRAPHS = Object.keys(CHANNEL_GRAPHS_TITLES) as (keyof ApiChannelStatistics)[];
 
-const GROUP_GRAPHS_TITLES = {
-  growthGraph: 'Stats.GroupGrowthTitle',
-  membersGraph: 'Stats.GroupMembersTitle',
-  languagesGraph: 'Stats.GroupLanguagesTitle',
-  messagesGraph: 'Stats.GroupMessagesTitle',
-  actionsGraph: 'Stats.GroupActionsTitle',
-  topHoursGraph: 'Stats.GroupTopHoursTitle',
+const GROUP_GRAPHS_TITLES: Record<string, RegularLangKey> = {
+  growthGraph: 'StatsGroupGrowthTitle',
+  membersGraph: 'StatsGroupMembersTitle',
+  languagesGraph: 'StatsGroupLanguagesTitle',
+  messagesGraph: 'StatsGroupMessagesTitle',
+  actionsGraph: 'StatsGroupActionsTitle',
+  topHoursGraph: 'StatsGroupTopHoursTitle',
 };
 const GROUP_GRAPHS = Object.keys(GROUP_GRAPHS_TITLES) as (keyof ApiGroupStatistics)[];
 
@@ -94,7 +95,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
   messagesById,
   storiesById,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
@@ -169,10 +170,10 @@ const Statistics: FC<OwnProps & StateProps> = ({
         LovelyChart.create(
           containerRef.current!.children[index],
           {
-            title: lang((graphTitles as Record<string, string>)[name]),
+            title: lang(graphTitles[name]),
             ...zoomToken ? {
               onZoom: (x: number) => callApi('fetchStatisticsAsyncGraph', { token: zoomToken, x, dcId }),
-              zoomOutLabel: lang('Graph.ZoomOut'),
+              zoomOutLabel: lang('GraphZoomOut'),
             } : {},
             ...graph as StatisticsGraph,
           },
@@ -209,7 +210,7 @@ const Statistics: FC<OwnProps & StateProps> = ({
 
       {Boolean((statistics as ApiChannelStatistics)?.recentPosts?.length) && (
         <div className={styles.messages}>
-          <h2 className={styles.messagesTitle}>{lang('ChannelStats.Recent.Header')}</h2>
+          <h2 className={styles.messagesTitle}>{lang('ChannelStatsRecentHeader')}</h2>
 
           {(statistics as ApiChannelStatistics).recentPosts.map((postStatistic) => {
             if ('msgId' in postStatistic) {

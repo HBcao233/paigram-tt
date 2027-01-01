@@ -1682,6 +1682,44 @@ export interface LangPair {
   'SettingsMyStories': undefined;
   'AppearanceAnimations': undefined;
   'BotChatMiniAppOpen': undefined;
+  'ChannelStatsGraphReactions': undefined;
+  'ChannelStatsGraphStories': undefined;
+  'ChannelStatsGraphStoriesReactions': undefined;
+  'StatsStoryInteractionsTitle': undefined;
+  'ChannelStatsOverviewViews': undefined;
+  'ChannelStatsOverviewViewsPerStory': undefined;
+  'ChannelStatsOverviewSharesPerStory': undefined;
+  'ChannelStatsOverviewReactionsPerPost': undefined;
+  'ChannelStatsOverviewReactionsPerStory': undefined;
+  'StatsBoostsLevel': undefined;
+  'StatsBoostsPremiumSubscribers': undefined;
+  'StatsBoostsExistingBoosts': undefined;
+  'StatsBoostsBoostsToLevelUp': undefined;
+  'NoViews': undefined;
+  'BoostingGiveaway': undefined;
+  'BoostingGift': undefined;
+  'BoostingRecipientWillBeSelected': undefined;
+  'BoostingPreparedGiveaways': undefined;
+  'GiftStar': undefined;
+  'Giveaway': undefined;
+  'BoostingSelectPaidGiveaway': undefined;
+  'NoBoostersHint': undefined;
+  'NoBoostersGroupHint': undefined;
+  'LinkForBoosting': undefined;
+  'BoostingGetBoostsViaGifts': undefined;
+  'BoostingGetMoreBoosts': undefined;
+  'BoostingGetMoreBoostsGroup': undefined;
+  'LearnMore': undefined;
+  'MonetizationOverview': undefined;
+  'MonetizationProceedsTONInfoLink': undefined;
+  'MonetizationProceedsTONInfo': undefined;
+  'MonetizationWithdraw': undefined;
+  'MonetizationWithdrawErrorText': undefined;
+  'ChannelEarnAvailable': undefined;
+  'ChannelEarnReward': undefined;
+  'ChannelEarnTotal': undefined;
+  'ChannelEarnBalanceTitle': undefined;
+  'ChannelEarnChartRevenue': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2705,6 +2743,33 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   };
   'UnconfirmedAuthSingle': {
     'location': V;
+  };
+  'BoostExpireOn': {
+    'date': V;
+  };
+  'BoostsLevel': {
+    'level': V;
+  };
+  'GiveawayStarsPrepaidTitle': {
+    'count': V;
+  };
+  'GiveawayStarsPrepaidDesc': {
+    'count': V;
+  };
+  'BoostingTelegramPremiumCountPlural': {
+    'count': V;
+  };
+  'PrepaidGiveawayMonths': {
+    'count': V;
+  };
+  'BoostingBoostsCount': {
+    'count': V;
+  };
+  'BoostingGiftsCount': {
+    'count': V;
+  };
+  'ShowVotes': {
+    'count': V;
   };
 }
 

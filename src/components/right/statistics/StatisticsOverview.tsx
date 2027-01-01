@@ -6,12 +6,13 @@ import type {
   ApiBoostStatistics, ApiChannelMonetizationStatistics,
   ApiChannelStatistics, ApiGroupStatistics, ApiPostStatistics, StatisticsOverviewItem,
 } from '../../../api/types';
+import type { RegularLangKey } from '../../../types/language';
 
 import buildClassName from '../../../util/buildClassName';
 import { formatFullDate } from '../../../util/dates/dateFormat';
 import { formatInteger, formatIntegerCompact } from '../../../util/textFormat';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 
@@ -19,7 +20,7 @@ import styles from './StatisticsOverview.module.scss';
 
 type OverviewCell = {
   name: string;
-  title: string;
+  title: RegularLangKey;
   isPercentage?: boolean;
   withAbsoluteValue?: boolean;
   isPlain?: boolean;
@@ -28,72 +29,72 @@ type OverviewCell = {
 
 const CHANNEL_OVERVIEW: OverviewCell[][] = [
   [
-    { name: 'followers', title: 'ChannelStats.Overview.Followers' },
-    { name: 'enabledNotifications', title: 'ChannelStats.Overview.EnabledNotifications', isPercentage: true },
+    { name: 'followers', title: 'ChannelStatsOverviewFollowers' },
+    { name: 'enabledNotifications', title: 'ChannelStatsOverviewEnabledNotifications', isPercentage: true },
   ],
   [
-    { name: 'viewsPerPost', title: 'ChannelStats.Overview.ViewsPerPost' },
-    { name: 'viewsPerStory', title: 'ChannelStats.Overview.ViewsPerStory' },
+    { name: 'viewsPerPost', title: 'ChannelStatsOverviewViewsPerPost' },
+    { name: 'viewsPerStory', title: 'ChannelStatsOverviewViewsPerStory' },
   ],
   [
-    { name: 'sharesPerPost', title: 'ChannelStats.Overview.SharesPerPost' },
-    { name: 'sharesPerStory', title: 'ChannelStats.Overview.SharesPerStory' },
+    { name: 'sharesPerPost', title: 'ChannelStatsOverviewSharesPerPost' },
+    { name: 'sharesPerStory', title: 'ChannelStatsOverviewSharesPerStory' },
   ],
   [
-    { name: 'reactionsPerPost', title: 'ChannelStats.Overview.ReactionsPerPost' },
-    { name: 'reactionsPerStory', title: 'ChannelStats.Overview.ReactionsPerStory' },
+    { name: 'reactionsPerPost', title: 'ChannelStatsOverviewReactionsPerPost' },
+    { name: 'reactionsPerStory', title: 'ChannelStatsOverviewReactionsPerStory' },
   ],
 ];
 
 const GROUP_OVERVIEW: OverviewCell[][] = [
   [
-    { name: 'members', title: 'Stats.GroupMembers' },
-    { name: 'messages', title: 'Stats.GroupMessages' },
+    { name: 'members', title: 'StatsGroupMembers' },
+    { name: 'messages', title: 'StatsGroupMessages' },
   ],
   [
-    { name: 'viewers', title: 'Stats.GroupViewers' },
-    { name: 'posters', title: 'Stats.GroupPosters' },
+    { name: 'viewers', title: 'StatsGroupViewers' },
+    { name: 'posters', title: 'StatsGroupPosters' },
   ],
 ];
 
 const MESSAGE_OVERVIEW: OverviewCell[][] = [
   [
-    { name: 'viewsCount', title: 'Stats.Message.Views', isPlain: true },
-    { name: 'publicForwards', title: 'Stats.Message.PublicShares', isPlain: true },
+    { name: 'viewsCount', title: 'StatsMessageViews', isPlain: true },
+    { name: 'publicForwards', title: 'StatsMessagePublicShares', isPlain: true },
   ],
   [
-    { name: 'reactionsCount', title: 'Channel.Stats.Overview.Reactions', isPlain: true },
+    { name: 'reactionsCount', title: 'Reactions', isPlain: true },
     {
-      name: 'forwardsCount', title: 'Stats.Message.PrivateShares', isPlain: true, isApproximate: true,
+      name: 'forwardsCount', title: 'StatsMessagePrivateShares', isPlain: true, isApproximate: true,
     },
   ],
 ];
 
 const STORY_OVERVIEW: OverviewCell[][] = [
   [
-    { name: 'viewsCount', title: 'Channel.Stats.Overview.Views', isPlain: true },
-    { name: 'publicForwards', title: 'PublicShares', isPlain: true },
+    { name: 'viewsCount', title: 'ChannelStatsOverviewViews', isPlain: true },
+    { name: 'publicForwards', title: 'StatsMessagePublicShares', isPlain: true },
   ],
   [
-    { name: 'reactionsCount', title: 'Channel.Stats.Overview.Reactions', isPlain: true },
-    { name: 'forwardsCount', title: 'PrivateShares', isPlain: true },
+    { name: 'reactionsCount', title: 'Reactions', isPlain: true },
+    { name: 'forwardsCount', title: 'StatsMessagePrivateShares', isPlain: true },
   ],
 ];
 
 const BOOST_OVERVIEW: OverviewCell[][] = [
   [
-    { name: 'level', title: 'Stats.Boosts.Level', isPlain: true },
+    { name: 'level', title: 'StatsBoostsLevel', isPlain: true },
     {
       name: 'premiumSubscribers',
-      title: 'Stats.Boosts.PremiumSubscribers',
+      title: 'StatsBoostsPremiumSubscribers',
       isPercentage: true,
       isApproximate: true,
       withAbsoluteValue: true,
     },
   ],
   [
-    { name: 'boosts', title: 'Stats.Boosts.ExistingBoosts', isPlain: true },
-    { name: 'remainingBoosts', title: 'Stats.Boosts.BoostsToLevelUp', isPlain: true },
+    { name: 'boosts', title: 'StatsBoostsExistingBoosts', isPlain: true },
+    { name: 'remainingBoosts', title: 'StatsBoostsBoostsToLevelUp', isPlain: true },
   ],
 ];
 
@@ -121,7 +122,7 @@ const StatisticsOverview: FC<OwnProps> = ({
   className,
   subtitle,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const renderOverviewItemValue = ({ change, percentage }: StatisticsOverviewItem) => {
     if (!change) {
@@ -143,7 +144,7 @@ const StatisticsOverview: FC<OwnProps> = ({
     );
   };
 
-  const renderBalanceCell = (balance: number, usdRate: number, text: string) => {
+  const renderBalanceCell = (balance: number, usdRate: number, text: RegularLangKey) => {
     const [integerTonPart, decimalTonPart] = balance.toFixed(4).split('.');
     const [integerUsdPart, decimalUsdPart] = (balance * usdRate).toFixed(2).split('.');
     return (
@@ -186,9 +187,9 @@ const StatisticsOverview: FC<OwnProps> = ({
         {isToncoin ? (
           <tr>
             <td className={styles.tableCell}>
-              {renderBalanceCell(balances?.availableBalance || 0, usdRate || 0, 'lng_channel_earn_available')}
-              {renderBalanceCell(balances?.currentBalance || 0, usdRate || 0, 'lng_channel_earn_reward')}
-              {renderBalanceCell(balances?.overallRevenue || 0, usdRate || 0, 'lng_channel_earn_total')}
+              {renderBalanceCell(balances?.availableBalance || 0, usdRate || 0, 'ChannelEarnAvailable')}
+              {renderBalanceCell(balances?.currentBalance || 0, usdRate || 0, 'ChannelEarnReward')}
+              {renderBalanceCell(balances?.overallRevenue || 0, usdRate || 0, 'ChannelEarnTotal')}
             </td>
           </tr>
         ) : schema.map((row) => (

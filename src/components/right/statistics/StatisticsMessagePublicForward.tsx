@@ -7,7 +7,7 @@ import type { ApiMessagePublicForward } from '../../../api/types';
 import { getMainUsername } from '../../../global/helpers';
 import buildClassName from '../../../util/buildClassName';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 
@@ -18,7 +18,7 @@ export type OwnProps = {
 };
 
 const StatisticsMessagePublicForward: FC<OwnProps> = ({ data }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { openChatByUsername } = getActions();
 
   const username = useMemo(() => (data.chat ? getMainUsername(data.chat) : undefined), [data.chat]);
@@ -36,7 +36,9 @@ const StatisticsMessagePublicForward: FC<OwnProps> = ({ data }) => {
         </div>
 
         <div className={styles.views}>
-          {lang('ChannelStats.ViewsCount', data.views, 'i')}
+          {lang('ChannelStatsViewsCount', {
+            count: data.views || 0,
+          }, { pluralValue: data.views || 0 })}
         </div>
       </div>
     </div>
