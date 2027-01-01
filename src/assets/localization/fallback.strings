@@ -1996,7 +1996,7 @@
 "PrivacyProfilePhotoPublicPhotoSuccess" = "This photo will be shown to those who are restricted from viewing your main photo.";
 "PrivacyProfilePhotoUpdatePublicPhoto" = "Update Public Photo";
 "PrivacyProfilePhotoSetPublicPhoto" = "Set Public Photo";
-"PrivacyProfilePhotoRemovePublicVideo" = "Remove Public Photo";
+"PrivacyProfilePhotoRemovePublicVideo" = "Remove Public Video";
 "PrivacyProfilePhotoRemovePublicPhoto" = "Remove Public Photo";
 "PrivacyResetPhotoConfirm" = "Are you sure you want to remove public photo?";
 "PrivacyProfilePhotoPublicPhotoInfo" = "You can upload a public photo for those who are restricted from viewing your real profile photo.";

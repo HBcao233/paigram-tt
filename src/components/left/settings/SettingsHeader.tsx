@@ -99,7 +99,7 @@ const SettingsHeader: FC<OwnProps> = ({
       case SettingsScreens.DoNotTranslate:
         return <h3>{lang('DoNotTranslate')}</h3>;
       case SettingsScreens.Stickers:
-        return <h3>{lang('MenuStickers')}</h3>;
+        return <h3>{lang('Stickers')}</h3>;
       case SettingsScreens.Experimental:
         return <h3>{lang('SettingsExperimental')}</h3>;
 
