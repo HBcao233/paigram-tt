@@ -2445,6 +2445,9 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'NMembers': {
     'count': V;
   };
+  'ChatsCount': {
+    'count': V;
+  };
   'ChatUnpinAllMessagesConfirmation': {
     'count': V;
   };

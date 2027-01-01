@@ -1073,6 +1073,8 @@
 "ChannelPersmissionDeniedSendMessagesForever" = "The admins of this group have restricted your ability to send messages.";
 "ChannelPersmissionDeniedSendMessagesDefaultRestrictedText" = "Sending messages is not allowed in this group.";
 "Chats" = "Chats";
+"ChatsCount_one" = "{count} chat";
+"ChatsCount_other" = "{count} chats";
 "FilterBots" = "Bots";
 "FilterContacts" = "Contacts";
 "FilterNonContacts" = "Non-Contacts";

@@ -327,7 +327,7 @@ export function getFolderDescriptionText(lang: LangFn, folder: ApiChatFolder, ch
       || (excludedChatIds?.length)
       || (includedChatIds?.length)
     )) {
-    return lang('Chats');
+    return lang('ChatsCount', { count: chatsCount }, { pluralValue: chatsCount });
   }
 
   // Otherwise, we return a short description of a single filter
