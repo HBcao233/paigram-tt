@@ -138,7 +138,12 @@ addCallback((global: GlobalState) => {
 
   const performanceType = selectPerformanceSettings(global);
 
-  void oldSetLanguage(language as LangCode, undefined, true);
+  void oldSetLanguage(language as LangCode, undefined, true).then((isSuccess) => {
+    if (!isSuccess) {
+      // eslint-disable-next-line no-console
+      console.warn('[Localization] Failed to apply language on initialization:', language);
+    }
+  });
 
   requestMutation(() => {
     document.documentElement.style.setProperty(

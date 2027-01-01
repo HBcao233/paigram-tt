@@ -491,9 +491,10 @@ export function oldTranslate(key: string, value?: any, format?: 'i', pluralValue
 
 export async function oldSetLanguage(langCode: string, callback?: () => void, _withFallback = false) {
   const isSuccess = await loadAndChangeLanguage(langCode, true);
-  if (!isSuccess) return;
+  if (!isSuccess) return false;
 
   callback?.();
+  return true;
 }
 
 export function setTimeFormat(timeFormat: TimeFormat) {

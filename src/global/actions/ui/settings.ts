@@ -23,7 +23,9 @@ let prevGlobal: GlobalState | undefined;
 
 addCallback((global: GlobalState) => {
   // eslint-disable-next-line eslint-multitab-tt/no-getactions-in-actions
-  const { updatePageTitle, updateShouldDebugExportedSenders, updateShouldEnableDebugLog } = getActions();
+  const {
+    setSettingOption, updatePageTitle, updateShouldDebugExportedSenders, updateShouldEnableDebugLog,
+  } = getActions();
 
   const oldGlobal = prevGlobal;
   prevGlobal = global;
@@ -53,7 +55,12 @@ addCallback((global: GlobalState) => {
   }
 
   if (settings.language !== prevSettings.language) {
-    oldSetLanguage(settings.language as LangCode);
+    const prevLanguage = prevSettings.language as LangCode;
+    void oldSetLanguage(settings.language as LangCode).then((isSuccess) => {
+      if (!isSuccess) {
+        setSettingOption({ language: prevLanguage });
+      }
+    });
   }
 
   if (settings.timeFormat !== prevSettings.timeFormat) {

@@ -98,7 +98,13 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
 });
 
 function onUpdateApiReady<T extends GlobalState>(global: T) {
-  void oldSetLanguage(global.settings.byKey.language as LangCode);
+  const language = global.settings.byKey.language as LangCode;
+  void oldSetLanguage(language).then((isSuccess) => {
+    if (!isSuccess) {
+      // eslint-disable-next-line no-console
+      console.warn('[Localization] Failed to apply language after API ready:', language);
+    }
+  });
 }
 
 function onUpdateAuthorizationState<T extends GlobalState>(global: T, update: ApiUpdateAuthorizationState) {
