@@ -557,7 +557,7 @@ function Story({
           color="translucent-white"
           onClick={onTrigger}
           className={buildClassName(styles.button, isOpen && 'active')}
-          ariaLabel={lang('AccDescrOpenMenu2')}
+          ariaLabel={lang('AriaLabelOpenMenu')}
         >
           <Icon name="more" />
         </Button>

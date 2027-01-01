@@ -275,7 +275,7 @@ export interface LangPair {
   'ChatEmptyChat': undefined;
   'ChatListEmptyChatListEditFilter': undefined;
   'UpdateTelegram': undefined;
-  'AccDescrOpenMenu2': undefined;
+  'AriaLabelOpenMenu': undefined;
   'SettingsTipsUsername': undefined;
   'SearchFriends': undefined;
   'Search': undefined;
@@ -894,7 +894,7 @@ export interface LangPair {
   'EditLink': undefined;
   'NewLink': undefined;
   'InviteLink': undefined;
-  'SearchStickersHint': undefined;
+  'SearchStickers': undefined;
   'SearchGifsTitle': undefined;
   'ChannelStatsTitle': undefined;
   'GroupStatsTitle': undefined;
@@ -2150,6 +2150,7 @@ export interface LangPair {
   'PeerInfoPaneStories': undefined;
   'NewTopic': undefined;
   'EditTopic': undefined;
+  'PaymentCheckoutAcceptTermsLink': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2347,9 +2348,6 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   };
   'EmptyGroupInfoLine1': {
     'count': V;
-  };
-  'PaymentCheckoutAcceptRecurrent': {
-    'bot': V;
   };
   'CheckoutPayPrice': {
     'amount': V;
@@ -3450,6 +3448,10 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'MoreSimilarText': {
     'limit': V;
   };
+  'PaymentCheckoutAcceptTerms': {
+    'link': V;
+    'bot': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3473,7 +3475,7 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'NMembers': {
     'count': V;
   };
-  'ChatsCount': {
+  'ChatsPlural': {
     'count': V;
   };
   'ChatUnpinAllMessagesConfirmation': {

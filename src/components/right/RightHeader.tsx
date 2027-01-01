@@ -202,6 +202,7 @@ const RightHeader: FC<OwnProps & StateProps> = ({
   } = giftProfileFilter;
 
   const foldersChatCount = useFolderManagerForChatsCount();
+  const savedDialogsCount = foldersChatCount[SAVED_FOLDER_ID] ?? 0;
 
   const handleEditInviteClick = useLastCallback(() => {
     setEditingExportedInvite({ chatId: chatId!, invite: currentInviteInfo! });
@@ -363,7 +364,7 @@ const RightHeader: FC<OwnProps & StateProps> = ({
         color="translucent"
         className={isOpen ? 'active' : ''}
         onClick={onTrigger}
-        ariaLabel={lang('AccDescrOpenMenu2')}
+        ariaLabel={lang('AriaLabelOpenMenu')}
       >
         <Icon name="more" />
       </Button>
@@ -457,7 +458,7 @@ const RightHeader: FC<OwnProps & StateProps> = ({
         return (
           <SearchInput
             value={stickerSearchQuery}
-            placeholder={lang('SearchStickersHint')}
+            placeholder={lang('SearchStickers')}
             autoFocusSearch
             onChange={handleStickerSearchQueryChange}
           />
@@ -495,11 +496,9 @@ const RightHeader: FC<OwnProps & StateProps> = ({
           <div className="header">
             <h3 className="title">{lang('SavedMessages')}</h3>
             <div className="subtitle">
-              {lang(
-                'ChatsCount',
-                { count: foldersChatCount[SAVED_FOLDER_ID] || 0 },
-                { pluralValue: foldersChatCount[SAVED_FOLDER_ID] || 0 },
-              )}
+              {lang('ChatsPlural', {
+                count: savedDialogsCount,
+              }, { pluralValue: savedDialogsCount })}
             </div>
           </div>
         );

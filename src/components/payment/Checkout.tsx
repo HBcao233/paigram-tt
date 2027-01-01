@@ -136,26 +136,19 @@ const Checkout: FC<OwnProps> = ({
     );
   }
 
-  function renderTosLink(url: string, isRtl?: boolean) {
-    const langString = lang('PaymentCheckoutAcceptRecurrent', { bot: botName });
-    const langStringSplit = langString.split('*');
-    return (
-      <>
-        {langStringSplit[0]}
-        <SafeLink
-          url={url}
-          text={langStringSplit[1]}
-          isRtl={isRtl}
-        />
-        {langStringSplit.slice(2)}
-      </>
-    );
-  }
-
   function renderTos(url: string) {
     return (
       <Checkbox
-        label={renderTosLink(url, lang.isRtl)}
+        label={lang('PaymentCheckoutAcceptTerms', {
+          bot: botName,
+          link: (
+            <SafeLink
+              url={url}
+              text={lang('PaymentCheckoutAcceptTermsLink')}
+              isRtl={lang.isRtl}
+            />
+          ),
+        }, { withNodes: true })}
         name="checkout_tos"
         checked={Boolean(isTosAccepted)}
         className={styles.tosCheckbox}

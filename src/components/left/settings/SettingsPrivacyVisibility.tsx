@@ -216,7 +216,7 @@ function PrivacySubsection({
         ? lang('Users', { count: userIdsCount }, { pluralValue: userIdsCount })
         : undefined;
       const chatCountString = chatIdsCount > 0
-        ? lang('ChatsCount', { count: chatIdsCount }, { pluralValue: chatIdsCount })
+        ? lang('ChatsPlural', { count: chatIdsCount }, { pluralValue: chatIdsCount })
         : undefined;
 
       const botPrivacyString = isAllowBots ? lang('PrivacyValueBots') : '';

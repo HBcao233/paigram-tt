@@ -317,7 +317,7 @@
 "ChatEmptyChat" = "No messages here yet";
 "ChatListEmptyChatListEditFilter" = "Edit Folder";
 "UpdateTelegram" = "Update Teamgram";
-"AccDescrOpenMenu2" = "Open menu";
+"AriaLabelOpenMenu" = "Open menu";
 "SettingsTipsUsername" = "TeamgramTips";
 "SearchFriends" = "Search contacts";
 "Search" = "Search";
@@ -825,7 +825,6 @@
 "Reactions" = "Reactions";
 "MarkAllAsRead" = "Mark all as read";
 "PaymentCardNumber" = "Card Number";
-"PaymentCheckoutAcceptRecurrent" = "I accept the *Terms of Service* of {bot}.";
 "CheckoutTotalAmount" = "Total";
 "PaymentCheckoutMethod" = "Payment method";
 "PaymentCheckoutProvider" = "Payment provider";
@@ -1034,7 +1033,7 @@
 "EditLink" = "Edit link";
 "NewLink" = "New Link";
 "InviteLink" = "Invite Link";
-"SearchStickersHint" = "Search sticker sets";
+"SearchStickers" = "Search Stickers";
 "SearchGifsTitle" = "Search GIFs";
 "ChannelStatsTitle" = "Channel Statistics";
 "GroupStatsTitle" = "Group Statistics";
@@ -1073,8 +1072,8 @@
 "ChannelPersmissionDeniedSendMessagesForever" = "The admins of this group have restricted your ability to send messages.";
 "ChannelPersmissionDeniedSendMessagesDefaultRestrictedText" = "Sending messages is not allowed in this group.";
 "Chats" = "Chats";
-"ChatsCount_one" = "{count} chat";
-"ChatsCount_other" = "{count} chats";
+"ChatsPlural_one" = "{count} chat";
+"ChatsPlural_other" = "{count} chats";
 "FilterBots" = "Bots";
 "FilterContacts" = "Contacts";
 "FilterNonContacts" = "Non-Contacts";
@@ -2846,3 +2845,5 @@
 "PeerInfoPaneStories" = "Stories";
 "NewTopic" = "New Topic";
 "EditTopic" = "Edit topic";
+"PaymentCheckoutAcceptTermsLink" = "Terms of Service";
+"PaymentCheckoutAcceptTerms" = "I accept the {link} of {bot}.";

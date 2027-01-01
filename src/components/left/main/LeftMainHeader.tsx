@@ -164,7 +164,7 @@ const LeftMainHeader: FC<OwnProps & StateProps> = ({
         className={isOpen ? 'active' : ''}
         // eslint-disable-next-line react/jsx-no-bind
         onClick={hasMenu ? onTrigger : () => onReset()}
-        ariaLabel={hasMenu ? lang('AccDescrOpenMenu2') : 'Return to chat list'}
+        ariaLabel={hasMenu ? lang('AriaLabelOpenMenu') : 'Return to chat list'}
       >
         <div className={buildClassName(
           'animated-menu-icon',
