@@ -2,6 +2,7 @@ import type { OldLangFn } from '../../hooks/useOldLang';
 import type { TimeFormat } from '../../types';
 import type { LangFn } from '../localization';
 
+import { formatWeekday as formatWeekdayNew } from '../localization/dateFormat';
 import withCache from '../withCache';
 import {
   formatCountdownShort as formatCountdownShortNew,
@@ -15,7 +16,6 @@ export {
   formatVoiceRecordDuration,
 } from './duration';
 
-const WEEKDAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS_FULL = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -78,7 +78,7 @@ export function formatPastTimeShort(lang: OldLangFn, datetime: number | Date, al
   const weekAgo = new Date(today);
   weekAgo.setDate(today.getDate() - 7);
   if (date >= weekAgo) {
-    const weekday = lang(`Weekday.Short${WEEKDAYS_FULL[date.getDay()]}`);
+    const weekday = formatWeekday(lang, date.getDay(), true);
     return alwaysShowTime ? lang('FullDateTimeFormat', [weekday, time]) : weekday;
   }
 
@@ -155,13 +155,13 @@ export function formatHumanDate(
 
   if (!noWeekdays) {
     if (toIsoString(date) === toIsoString(today)) {
-      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('Weekday.Today'));
+      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('WeekdayToday'));
     }
 
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
     if (toIsoString(date) === toIsoString(yesterday)) {
-      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('Weekday.Yesterday'));
+      return (isUpperFirst || !isShort ? upperFirst : lowerFirst)(lang('WeekdayYesterday'));
     }
 
     const limitBefore = new Date(today);
@@ -186,8 +186,7 @@ export function formatHumanDate(
  * @param day 0 - Sunday, 1 - Monday, ...
  */
 export function formatWeekday(lang: OldLangFn, day: number, isShort = false) {
-  const weekDay = WEEKDAYS_FULL[day];
-  return isShort ? lang(`Weekday.Short${weekDay}`) : lang(`Weekday.${weekDay}`);
+  return formatWeekdayNew(lang as unknown as LangFn, day, isShort);
 }
 
 export function formatMediaDateTime(
