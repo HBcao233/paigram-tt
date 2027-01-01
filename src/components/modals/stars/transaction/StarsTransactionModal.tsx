@@ -7,6 +7,7 @@ import type {
   ApiStarsTransactionPeer, ApiSticker,
 } from '../../../../api/types';
 import type { TabState } from '../../../../global/types';
+import type { RegularLangKey } from '../../../../types/language';
 import { MediaViewerOrigin } from '../../../../types';
 
 import { getMessageLink } from '../../../../global/helpers';
@@ -24,7 +25,6 @@ import { getTransactionTitle, isNegativeStarsAmount } from '../helpers/transacti
 
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 import usePrevious from '../../../../hooks/usePrevious';
 
 import AnimatedIconFromSticker from '../../../common/AnimatedIconFromSticker';
@@ -56,7 +56,6 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
   const { showNotification, openMediaViewer, closeStarsTransactionModal } = getActions();
 
   const lang = useLang();
-  const oldLang = useOldLang();
   const { transaction } = modal || {};
 
   const handleOpenMedia = useLastCallback(() => {
@@ -88,9 +87,9 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
         && buildStarsTransactionCustomPeer(transaction.peer)) || undefined;
 
     const peerId = transaction.peer?.type === 'peer' ? transaction.peer.id : undefined;
-    const toName = transaction.peer && oldLang(getStarsPeerTitleKey(transaction.peer));
+    const toName = transaction.peer && lang(getStarsPeerTitleKey(transaction.peer));
 
-    const title = getTransactionTitle(oldLang, transaction);
+    const title = getTransactionTitle(lang, transaction);
 
     const messageLink = peer && transaction.messageId && !isGiftUpgrade
       ? getMessageLink(peer, undefined, transaction.messageId) : undefined;
@@ -102,9 +101,17 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
     const areAllPhotos = media?.every((m) => !m.video);
     const areAllVideos = media?.every((m) => !m.photo);
 
-    const mediaText = areAllPhotos ? oldLang('Stars.Transfer.Photos', mediaAmount)
-      : areAllVideos ? oldLang('Stars.Transfer.Videos', mediaAmount)
-        : oldLang('Media', mediaAmount);
+    const mediaText = areAllPhotos ? lang(
+      'StarsTransferPhotos',
+      { count: mediaAmount },
+      { pluralValue: mediaAmount },
+    )
+      : areAllVideos ? lang(
+        'StarsTransferVideos',
+        { count: mediaAmount },
+        { pluralValue: mediaAmount },
+      )
+        : lang('Media', { count: mediaAmount }, { pluralValue: mediaAmount });
 
     const description = transaction.description
       || (isGiftUpgrade && starGift?.type === 'starGiftUnique' ? starGift.title : undefined)
@@ -170,29 +177,29 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
 
     if (transaction.starRefCommision) {
       tableData.push([
-        oldLang('StarsTransaction.StarRefReason.Title'),
-        oldLang('StarsTransaction.StarRefReason.Program'),
+        lang('StarsTransactionStarRefReasonTitle'),
+        lang('StarsTransactionStarRefReasonProgram'),
       ]);
     }
 
     if (isGiftUpgrade) {
       tableData.push([
-        oldLang('StarGiftReason'),
-        oldLang('StarGiftReasonUpgrade'),
+        lang('StarGiftReason'),
+        lang('StarGiftReasonUpgrade'),
       ]);
     }
 
     let peerLabel;
     if (isGiftUpgrade) {
-      peerLabel = oldLang('Stars.Transaction.GiftFrom');
+      peerLabel = lang('StarsTransactionGiftFrom');
     } else if (isNegativeStarsAmount(stars) || transaction.isMyGift) {
-      peerLabel = oldLang('Stars.Transaction.To');
+      peerLabel = lang('StarsTransactionTo');
     } else if (transaction.starRefCommision) {
-      peerLabel = oldLang('StarsTransaction.StarRefReason.Miniapp');
+      peerLabel = lang('StarsTransactionStarRefReasonMiniapp');
     } else if (peerId) {
-      peerLabel = oldLang('Star.Transaction.From');
+      peerLabel = lang('StarTransactionFrom');
     } else {
-      peerLabel = oldLang('Stars.Transaction.Via');
+      peerLabel = lang('StarsTransactionVia');
     }
 
     tableData.push([
@@ -201,17 +208,20 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
     ]);
 
     if (messageLink) {
-      tableData.push([oldLang('Stars.Transaction.Reaction.Post'), <SafeLink url={messageLink} text={messageLink} />]);
+      tableData.push([lang('StarsTransactionReactionPost'), <SafeLink url={messageLink} text={messageLink} />]);
     }
 
     if (giveawayMessageLink) {
-      tableData.push([oldLang('BoostReason'), <SafeLink url={giveawayMessageLink} text={oldLang('Giveaway')} />]);
-      tableData.push([oldLang('Gift'), oldLang('Stars', transaction.stars, 'i')]);
+      tableData.push([lang('BoostReason'), <SafeLink url={giveawayMessageLink} text={lang('Giveaway')} />]);
+      tableData.push([
+        lang('GiftInfoTitle'),
+        lang('StarsAmountText', { amount: stars.amount }, { pluralValue: stars.amount }),
+      ]);
     }
 
     if (transaction.id) {
       tableData.push([
-        oldLang('Stars.Transaction.Id'),
+        lang('StarsTransactionId'),
         (
           <>
             <div
@@ -219,7 +229,7 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
               onClick={() => {
                 copyTextToClipboard(transaction.id!);
                 showNotification({
-                  message: oldLang('StarsTransactionIDCopied'),
+                  message: lang('StarsTransactionIDCopied'),
                 });
               }}
             >
@@ -232,18 +242,15 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
     }
 
     tableData.push([
-      oldLang('Stars.Transaction.Date'),
-      formatDateTimeToString(transaction.date * 1000, oldLang.code, true),
+      lang('StarsTransactionDate'),
+      formatDateTimeToString(transaction.date * 1000, lang.code, true),
     ]);
-
-    const footerText = oldLang('lng_credits_box_out_about');
-    const footerTextParts = footerText.split('{link}');
 
     const footer = (
       <span className={styles.footer}>
-        {footerTextParts[0]}
-        <SafeLink url={oldLang('StarsTOSLink')} text={oldLang('lng_credits_summary_options_about_link')} />
-        {footerTextParts[1]}
+        {lang('StarsTransactionTOS', {
+          link: <SafeLink url={lang('StarsTOSLink')} text={lang('CreditsSummaryOptionsAboutLink')} />,
+        }, { withNodes: true })}
       </span>
     );
 
@@ -252,7 +259,7 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
       tableData,
       footer,
     };
-  }, [transaction, oldLang, lang, peer, canPlayAnimatedEmojis, topSticker]);
+  }, [transaction, lang, peer, canPlayAnimatedEmojis, topSticker]);
 
   const prevModalData = usePrevious(starModalData);
   const renderingModalData = prevModalData || starModalData;
@@ -265,7 +272,7 @@ const StarsTransactionModal: FC<OwnProps & StateProps> = ({
       header={renderingModalData?.header}
       tableData={renderingModalData?.tableData}
       footer={renderingModalData?.footer}
-      buttonText={oldLang('OK')}
+      buttonText={lang('OK')}
       onClose={closeStarsTransactionModal}
     />
   );
@@ -287,7 +294,7 @@ export default memo(withGlobal<OwnProps>(
   },
 )(StarsTransactionModal));
 
-function getStarsPeerTitleKey(peer: ApiStarsTransactionPeer) {
+function getStarsPeerTitleKey(peer: ApiStarsTransactionPeer): RegularLangKey {
   switch (peer.type) {
     case 'appStore':
       return 'AppStore';
@@ -300,8 +307,8 @@ function getStarsPeerTitleKey(peer: ApiStarsTransactionPeer) {
     case 'ads':
       return 'StarsTransactionAds';
     case 'api':
-      return 'Stars.Intro.Transaction.TelegramBotApi.Subtitle';
+      return 'StarsIntroTransactionTelegramBotApiSubtitle';
     default:
-      return 'Stars.Transaction.Unsupported.Title';
+      return 'StarsTransactionUnsupportedTitle';
   }
 }

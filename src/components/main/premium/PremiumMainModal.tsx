@@ -24,7 +24,6 @@ import { renderTextWithEntities } from '../../common/helpers/renderTextWithEntit
 
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import useSyncEffect from '../../../hooks/useSyncEffect';
 
 import CustomEmoji from '../../common/CustomEmoji';
@@ -138,7 +137,6 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
     closePremiumModal, openInvoice, requestConfetti, openTelegramLink, loadStickers, openStickerSet,
   } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const [isHeaderHidden, setHeaderHidden] = useState(true);
   const [currentSection, setCurrentSection] = useState<ApiPremiumSection | undefined>(initialSection);
@@ -274,18 +272,18 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
 
   function getHeaderText() {
     if (isGift) {
+      const duration = monthsAmount
+        ? lang('Months', { count: monthsAmount }, { pluralValue: monthsAmount })
+        : '';
       return renderText(
         fromUser?.id === currentUserId
-          ? oldLang('TelegramPremiumUserGiftedPremiumOutboundDialogTitle', [getUserFullName(toUser), monthsAmount])
-          : oldLang('TelegramPremiumUserGiftedPremiumDialogTitle', [getUserFullName(fromUser), monthsAmount]),
+          ? lang('DialogTitlePremiumGiftSentTo', { user: getUserFullName(toUser), amount: duration })
+          : lang('DialogTitlePremiumGiftReceivedFrom', { user: getUserFullName(fromUser), amount: duration }),
         ['simple_markdown', 'emoji'],
       );
     }
 
     if (fromUserStatusSet && fromUser) {
-      const template = oldLang('lng_premium_emoji_status_title').replace('{user}', getUserFullName(fromUser)!);
-      const [first, second] = template.split('{link}');
-
       const emoji = fromUserStatusSet.thumbCustomEmojiId ? (
         <CustomEmoji className={styles.stickerSetLinkIcon} documentId={fromUserStatusSet.thumbCustomEmojiId} />
       ) : undefined;
@@ -294,13 +292,16 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
           {emoji}{renderText(fromUserStatusSet.title)}
         </span>
       );
-      return [renderText(first), link, renderText(second)];
+      return lang('PremiumEmojiStatusTitle', {
+        user: getUserFullName(fromUser)!,
+        link,
+      }, { withNodes: true });
     }
 
     return renderText(
       fromUser
-        ? oldLang('TelegramPremiumUserDialogTitle', getUserFullName(fromUser))
-        : oldLang(isPremium ? 'TelegramPremiumSubscribedTitle' : 'TelegramPremium'),
+        ? lang('TelegramPremiumUserDialogTitle', { user: getUserFullName(fromUser) })
+        : lang(isPremium ? 'TelegramPremiumSubscribedTitle' : 'TelegramPremium'),
       ['simple_markdown', 'emoji'],
     );
   }
@@ -308,17 +309,17 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
   function getHeaderDescription() {
     if (isGift) {
       return fromUser?.id === currentUserId
-        ? oldLang('TelegramPremiumUserGiftedPremiumOutboundDialogSubtitle', getUserFullName(toUser))
-        : oldLang('TelegramPremiumUserGiftedPremiumDialogSubtitle');
+        ? lang('TelegramPremiumUserGiftedPremiumOutboundDialogSubtitle', { user: getUserFullName(toUser) })
+        : lang('TelegramPremiumUserGiftedPremiumDialogSubtitle');
     }
 
     if (fromUserStatusSet) {
-      return oldLang('TelegramPremiumUserStatusDialogSubtitle');
+      return lang('TelegramPremiumUserStatusDialogSubtitle');
     }
 
     return fromUser
-      ? oldLang('TelegramPremiumUserDialogSubtitle')
-      : oldLang(isPremium ? 'TelegramPremiumSubscribedSubtitle' : 'TelegramPremiumSubtitle');
+      ? lang('TelegramPremiumUserDialogSubtitle')
+      : lang(isPremium ? 'TelegramPremiumSubscribedSubtitle' : 'TelegramPremiumSubtitle');
   }
 
   function renderFooterText() {
@@ -327,7 +328,7 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
     }
 
     return (
-      <div className={styles.footerText} dir={oldLang.isRtl ? 'rtl' : undefined}>
+      <div className={styles.footerText} dir={lang.isRtl ? 'rtl' : undefined}>
         {renderTextWithEntities({
           text: promo.statusText,
           entities: promo.statusEntities,
@@ -371,7 +372,7 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
               color="translucent"
               // eslint-disable-next-line react/jsx-no-bind
               onClick={() => closePremiumModal()}
-              ariaLabel={oldLang('Close')}
+              ariaLabel={lang('Close')}
             >
               <Icon name="close" />
             </Button>
@@ -395,7 +396,7 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
             {!isPremium && !isGift && renderSubscriptionOptions()}
             <div className={buildClassName(styles.header, isHeaderHidden && styles.hiddenHeader)}>
               <h2 className={styles.premiumHeaderText}>
-                {oldLang('TelegramPremium')}
+                {lang('TelegramPremium')}
               </h2>
             </div>
             <div className={buildClassName(styles.list, isPremium && styles.noButton)}>
@@ -403,11 +404,16 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
                 return (
                   <PremiumFeatureItem
                     key={section}
-                    title={oldLang(PREMIUM_FEATURE_TITLES[section])}
+                    title={lang(PREMIUM_FEATURE_TITLES[section])}
                     text={section === 'double_limits'
-                      ? oldLang(PREMIUM_FEATURE_DESCRIPTIONS[section],
-                        [limitChannels, limitFolders, limitPins, limitLinks, LIMIT_ACCOUNTS])
-                      : oldLang(PREMIUM_FEATURE_DESCRIPTIONS[section])}
+                      ? lang(PREMIUM_FEATURE_DESCRIPTIONS[section], {
+                        limit1: limitChannels,
+                        limit2: limitFolders,
+                        limit3: limitPins,
+                        limit4: limitLinks,
+                        limit5: LIMIT_ACCOUNTS,
+                      })
+                      : lang(PREMIUM_FEATURE_DESCRIPTIONS[section])}
                     icon={PREMIUM_FEATURE_COLOR_ICONS[section]}
                     index={index}
                     count={filteredSections.length}
@@ -418,13 +424,13 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
               })}
               <div
                 className={buildClassName(styles.footerText, styles.primaryFooterText)}
-                dir={oldLang.isRtl ? 'rtl' : undefined}
+                dir={lang.isRtl ? 'rtl' : undefined}
               >
                 <p>
-                  {renderText(oldLang('AboutPremiumDescription'), ['simple_markdown'])}
+                  {renderText(lang('AboutPremiumDescription'), ['simple_markdown'])}
                 </p>
                 <p>
-                  {renderText(oldLang('AboutPremiumDescription2'), ['simple_markdown'])}
+                  {renderText(lang('AboutPremiumDescription2'), ['simple_markdown'])}
                 </p>
               </div>
               {renderFooterText()}
@@ -432,7 +438,7 @@ const PremiumMainModal: FC<OwnProps & StateProps> = ({
             {!isPremium && selectedSubscriptionOption && (
               <div className={styles.footer}>
                 <Button className={styles.button} isShiny withPremiumGradient onClick={handleClick}>
-                  {oldLang('SubscribeToPremium', subscribeButtonText)}
+                  {lang('SubscribeToPremium', { price: subscribeButtonText }, { withNodes: true })}
                 </Button>
               </div>
             )}

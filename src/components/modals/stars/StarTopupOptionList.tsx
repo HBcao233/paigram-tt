@@ -12,7 +12,6 @@ import renderText from '../../common/helpers/renderText';
 
 import useFlag from '../../../hooks/useFlag';
 import useLang from '../../../hooks/useLang';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 import StarIcon from '../../common/icons/StarIcon';
@@ -41,7 +40,6 @@ const StarTopupOptionList: FC<OwnProps> = ({
   starsNeeded,
   onClick,
 }) => {
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const [areOptionsExtended, markOptionsExtended, unmarkOptionsExtended] = useFlag();
@@ -117,7 +115,7 @@ const StarTopupOptionList: FC<OwnProps> = ({
             {(isActiveOption || (selectedStarOption && 'winners' in selectedStarOption)) && perUserStarCount && (
               <div className={styles.optionBottom}>
                 <div className={styles.perUserStars}>
-                  {renderText(oldLang('BoostGift.Stars.PerUser', formatInteger(perUserStarCount)))}
+                  {renderText(lang('BoostGiftStarsPerUser', { count: formatInteger(perUserStarCount) }))}
                 </div>
               </div>
             )}
@@ -126,7 +124,7 @@ const StarTopupOptionList: FC<OwnProps> = ({
       })}
       {!areOptionsExtended && canExtend && (
         <Button className={styles.moreOptions} isText noForcedUpperCase onClick={markOptionsExtended}>
-          {oldLang('Stars.Purchase.ShowMore')}
+          {lang('StarsPurchaseShowMore')}
           <Icon className={styles.iconDown} name="down" />
         </Button>
       )}

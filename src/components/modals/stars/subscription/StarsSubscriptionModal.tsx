@@ -17,7 +17,6 @@ import { formatDateTimeToString } from '../../../../util/dates/dateFormat';
 
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 import usePrevious from '../../../../hooks/usePrevious';
 
 import Avatar from '../../../common/Avatar';
@@ -49,7 +48,6 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
     loadStarStatus,
     openInvoice,
   } = getActions();
-  const oldLang = useOldLang();
   const lang = useLang();
   const { subscription } = modal || {};
 
@@ -123,6 +121,7 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
     } = subscription;
 
     const isBotSubscription = isApiPeerUser(peer);
+    const formattedDate = formatDateTimeToString(until * 1000, lang.code, true);
 
     const header = (
       <div className={styles.header}>
@@ -136,7 +135,7 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
           alt=""
           draggable={false}
         />
-        <h1 className={styles.title}>{title || oldLang('StarsSubscriptionTitle')}</h1>
+        <h1 className={styles.title}>{title || lang('StarsSubscriptionTitle')}</h1>
         <p className={styles.amount}>
           {lang('StarsPerMonth', {
             amount: pricing.amount,
@@ -153,22 +152,22 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
     const tableData: TableData = [];
 
     tableData.push([
-      oldLang(isBotSubscription ? 'StarsSubscriptionBot' : 'StarsSubscriptionChannel'),
+      lang(isBotSubscription ? 'Bot' : 'StarsSubscriptionChannel'),
       { chatId: peer.id },
     ]);
 
     if (title) {
       tableData.push([
-        oldLang('StarsSubscriptionBotProduct'),
+        lang('StarsSubscriptionBotProduct'),
         title,
       ]);
     }
 
     const hasExpired = until < Date.now() / 1000;
     tableData.push([
-      oldLang(hasExpired ? 'StarsSubscriptionUntilExpired'
+      lang(hasExpired ? 'InviteLinkExpired'
         : isCancelled ? 'StarsSubscriptionUntilExpires' : 'StarsSubscriptionUntilRenews'),
-      formatDateTimeToString(until * 1000, oldLang.code, true),
+      formattedDate,
     ]);
 
     const footerTos = lang('StarsTransactionTOS', {
@@ -182,22 +181,22 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
         <p className={styles.secondary}>{footerTos}</p>
         {isCancelled && (
           <p className={styles.danger}>
-            {oldLang(hasBotCancelled ? 'StarsSubscriptionBotCancelledText' : 'StarsSubscriptionCancelledText')}
+            {lang(hasBotCancelled ? 'StarsSubscriptionBotCancelledText' : 'StarsSubscriptionCancelledText')}
           </p>
         )}
         {canRefulfill && (
           <p className={styles.secondary}>
-            {oldLang('StarsSubscriptionRefulfillInfo', formatDateTimeToString(until * 1000, oldLang.code, true))}
+            {lang('StarsSubscriptionRefulfillInfo', { date: formattedDate })}
           </p>
         )}
         {!isCancelled && !canRefulfill && hasExpired && (
           <p className={styles.secondary}>
-            {oldLang('StarsSubscriptionExpiredInfo', formatDateTimeToString(until * 1000, oldLang.code, true))}
+            {lang('StarsSubscriptionExpiredInfo', { date: formattedDate })}
           </p>
         )}
         {!isCancelled && !canRefulfill && !hasExpired && (
           <p className={styles.secondary}>
-            {oldLang('StarsSubscriptionCancelInfo', formatDateTimeToString(until * 1000, oldLang.code, true))}
+            {lang('StarsSubscriptionCancelInfo', { date: formattedDate })}
           </p>
         )}
         {buttonState !== 'hidden' && (
@@ -207,9 +206,9 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
             isText={buttonState === 'cancel'}
             onClick={handleButtonClick}
           >
-            {oldLang(
+            {lang(
               buttonState === 'cancel' ? 'StarsSubscriptionCancel'
-                : buttonState === 'refulfill' ? 'StarsSubscriptionRefulfill'
+                : buttonState === 'refulfill' ? 'ProfileJoinChannel'
                   : buttonState === 'restart' ? 'StarsSubscriptionAgain'
                     : buttonState === 'renew' ? 'StarsSubscriptionRenew' : 'OK',
             )}
@@ -223,7 +222,7 @@ const StarsSubscriptionModal: FC<OwnProps & StateProps> = ({
       tableData,
       footer,
     };
-  }, [buttonState, lang, oldLang, peer, subscription]);
+  }, [buttonState, lang, peer, subscription]);
 
   const prevModalData = usePrevious(starModalData);
   const renderingModalData = prevModalData || starModalData;

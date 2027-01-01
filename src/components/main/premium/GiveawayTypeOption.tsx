@@ -1,11 +1,12 @@
 import type { ChangeEvent } from 'react';
 import type { FC } from '../../../lib/teact/teact';
+import type { RegularLangKey } from '../../../types/language';
 import React, { memo } from '../../../lib/teact/teact';
 
 import buildClassName from '../../../util/buildClassName';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 
@@ -15,8 +16,8 @@ type ApiGiveawayType = 'premium_giveaway' | 'stars_giveaway';
 
 type OwnProps = {
   option: ApiGiveawayType;
-  name: string;
-  text: string;
+  name: RegularLangKey;
+  text: RegularLangKey;
   img: string;
   checked?: boolean;
   isLink: boolean;
@@ -33,7 +34,7 @@ const GiveawayTypeOption: FC<OwnProps> = ({
   isLink, onChange, onClickAction, className,
   userNames, selectedMemberIds,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   let displayText: string | undefined = lang(text);
   if (isLink && selectedMemberIds?.length) {
@@ -70,7 +71,7 @@ const GiveawayTypeOption: FC<OwnProps> = ({
         <img className={styles.optionImg} src={img} alt="" draggable={false} />
         <div className={styles.giveaway}>
           <h3 className={styles.title}>
-            {lang(`${name}`)}
+            {lang(name)}
           </h3>
           {isLink ? (
             <div className={styles.link} onClick={handleClick}>

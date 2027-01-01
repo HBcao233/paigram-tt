@@ -230,8 +230,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'star',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.AppleTopUp.Title',
-      subtitleKey: 'Stars.Intro.Transaction.AppleTopUp.Subtitle',
+      titleKey: 'StarsIntroTransactionAppleTopUpTitle',
+      subtitleKey: 'StarsIntroTransactionAppleTopUpSubtitle',
       peerColorId: 5,
     };
   }
@@ -240,8 +240,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'star',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.GoogleTopUp.Title',
-      subtitleKey: 'Stars.Intro.Transaction.GoogleTopUp.Subtitle',
+      titleKey: 'StarsIntroTransactionGoogleTopUpTitle',
+      subtitleKey: 'StarsIntroTransactionGoogleTopUpSubtitle',
       peerColorId: 3,
     };
   }
@@ -250,8 +250,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'star',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.FragmentTopUp.Title',
-      subtitleKey: 'Stars.Intro.Transaction.FragmentTopUp.Subtitle',
+      titleKey: 'StarsIntroTransactionFragmentTopUpTitle',
+      subtitleKey: 'StarsIntroTransactionFragmentTopUpSubtitle',
       customPeerAvatarColor: '#000000',
     };
   }
@@ -260,8 +260,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'star',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.PremiumBotTopUp.Title',
-      subtitleKey: 'Stars.Intro.Transaction.PremiumBotTopUp.Subtitle',
+      titleKey: 'StarsIntroTransactionPremiumBotTopUpTitle',
+      subtitleKey: 'StarsIntroTransactionPremiumBotTopUpSubtitle',
       peerColorId: 1,
       withPremiumGradient: true,
     };
@@ -271,8 +271,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'star',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.TelegramAds.Title',
-      subtitleKey: 'Stars.Intro.Transaction.TelegramAds.Subtitle',
+      titleKey: 'StarsIntroTransactionTelegramAdsTitle',
+      subtitleKey: 'StarsIntroTransactionTelegramAdsSubtitle',
       peerColorId: 2,
     };
   }
@@ -281,8 +281,8 @@ export function buildStarsTransactionCustomPeer(
     return {
       avatarIcon: 'bots',
       isCustomPeer: true,
-      titleKey: 'Stars.Intro.Transaction.TelegramBotApi.Title',
-      subtitleKey: 'Stars.Intro.Transaction.TelegramBotApi.Subtitle',
+      titleKey: 'StarsIntroTransactionTelegramBotApiTitle',
+      subtitleKey: 'StarsIntroTransactionTelegramBotApiSubtitle',
       peerColorId: 4,
     };
   }
@@ -290,8 +290,8 @@ export function buildStarsTransactionCustomPeer(
   return {
     avatarIcon: 'star',
     isCustomPeer: true,
-    titleKey: 'Stars.Intro.Transaction.Unsupported.Title',
-    subtitleKey: 'Stars.Intro.Transaction.Unsupported.Title',
+    titleKey: 'StarsIntroTransactionUnsupportedTitle',
+    subtitleKey: 'StarsIntroTransactionUnsupportedTitle',
     peerColorId: 0,
   };
 }

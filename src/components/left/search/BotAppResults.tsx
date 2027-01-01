@@ -13,7 +13,7 @@ import { selectTabState } from '../../../global/selectors';
 import { throttle } from '../../../util/schedulers';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useAsyncRendering from '../../right/hooks/useAsyncRendering';
 
 import NothingFound from '../../common/NothingFound';
@@ -49,7 +49,7 @@ const BotAppResults: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [shouldShowMoreMine, setShouldShowMoreMine] = useState<boolean>(false);
 
@@ -90,8 +90,8 @@ const BotAppResults: FC<OwnProps & StateProps> = ({
         {!canRenderContents && <Loading />}
         {canRenderContents && !filteredFoundIds?.length && (
           <NothingFound
-            text={lang('ChatList.Search.NoResults')}
-            description={lang('ChatList.Search.NoResultsDescription')}
+            text={lang('ChatListSearchNoResults')}
+            description={lang('ChatListSearchNoResultsDescription')}
           />
         )}
         {canRenderContents && !searchQuery && Boolean(recentBotIds?.length) && (
@@ -99,7 +99,7 @@ const BotAppResults: FC<OwnProps & StateProps> = ({
             <h3 className="section-heading">
               {recentBotIds.length > LESS_LIST_ITEMS_AMOUNT && (
                 <Link className="Link" onClick={handleToggleShowMoreMine}>
-                  {lang(shouldShowMoreMine ? 'ChatList.Search.ShowLess' : 'ChatList.Search.ShowMore')}
+                  {lang(shouldShowMoreMine ? 'ChatListSearchShowLess' : 'ChatListSearchShowMore')}
                 </Link>
               )}
               {lang('SearchAppsMine')}
@@ -121,7 +121,7 @@ const BotAppResults: FC<OwnProps & StateProps> = ({
         )}
         {canRenderContents && filteredFoundIds?.length && (
           <div className="search-section">
-            <h3 className="section-heading">{lang('SearchAppsPopular')}</h3>
+            <h3 className="section-heading">{lang('PopularApps')}</h3>
             {filteredFoundIds.map((id) => {
               return (
                 <LeftSearchResultChat

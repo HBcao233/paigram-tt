@@ -1,5 +1,5 @@
 import type { ApiStarsAmount, ApiStarsTransaction } from '../../../../api/types';
-import type { LangKey } from '../../../../types/language';
+import type { RegularLangKey } from '../../../../types/language';
 import type { LangFn } from '../../../../util/localization';
 
 import { buildStarsTransactionCustomPeer } from '../../../../global/helpers/payments';
@@ -23,7 +23,7 @@ export function getTransactionTitle(lang: LangFn, transaction: ApiStarsTransacti
   const customPeer = (transaction.peer && transaction.peer.type !== 'peer'
     && buildStarsTransactionCustomPeer(transaction.peer)) || undefined;
 
-  if (customPeer) return customPeer.title || lang(customPeer.titleKey! as LangKey);
+  if (customPeer) return customPeer.title || lang(customPeer.titleKey! as RegularLangKey);
 
   return transaction.title;
 }

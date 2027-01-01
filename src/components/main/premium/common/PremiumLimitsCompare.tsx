@@ -5,7 +5,7 @@ import type { IconName } from '../../../../types/icons';
 
 import buildClassName from '../../../../util/buildClassName';
 
-import useOldLang from '../../../../hooks/useOldLang';
+import useLang from '../../../../hooks/useLang';
 
 import Icon from '../../../common/icons/Icon';
 
@@ -26,7 +26,7 @@ const PremiumLimitsCompare: FC<OwnProps> = ({
   floatingBadgeIcon,
   rightStyle,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <div className={buildClassName(styles.root, className)}>

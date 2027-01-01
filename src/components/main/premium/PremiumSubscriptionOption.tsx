@@ -7,7 +7,7 @@ import type { ApiPremiumGiftCodeOption, ApiPremiumGiftOption } from '../../../ap
 import buildClassName from '../../../util/buildClassName';
 import { formatCurrencyAsString } from '../../../util/formatCurrency';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import styles from './PremiumSubscriptionOption.module.scss';
 
@@ -24,7 +24,7 @@ const PremiumSubscriptionOption: FC<OwnProps> = ({
   option, checked, fullMonthlyAmount,
   onChange, className, isGiveaway,
 }) => {
-  const oldLang = useOldLang();
+  const lang = useLang();
 
   const {
     months, amount, currency,
@@ -52,7 +52,7 @@ const PremiumSubscriptionOption: FC<OwnProps> = ({
         (checked && !isGiveaway) && styles.active,
         className,
       )}
-      dir={oldLang.isRtl ? 'rtl' : undefined}
+      dir={lang.isRtl ? 'rtl' : undefined}
     >
       <input
         className={styles.input}
@@ -67,18 +67,18 @@ const PremiumSubscriptionOption: FC<OwnProps> = ({
           {Boolean(discount) && (
             <span
               className={buildClassName(styles.giveawayDiscount, styles.discount)}
-              title={oldLang('GiftDiscount')}
+              title={lang('GiftDiscount', { percent: discount! })}
             > &minus;{discount}%
             </span>
           )}
-          {oldLang('Months', months)}
+          {lang('Months', { count: months }, { pluralValue: months })}
         </div>
         <div className={styles.perMonth}>
-          {(isGiveaway || isUserCountPlural) ? `${formatCurrencyAsString(amount, currency, oldLang.code)} x ${users!}`
-            : oldLang('PricePerMonth', formatCurrencyAsString(perMonth, currency, oldLang.code))}
+          {(isGiveaway || isUserCountPlural) ? `${formatCurrencyAsString(amount, currency, lang.code)} x ${users!}`
+            : lang('PricePerMonth', { amount: formatCurrencyAsString(perMonth, currency, lang.code) })}
         </div>
         <div className={styles.amount}>
-          {formatCurrencyAsString(amount, currency, oldLang.code)}
+          {formatCurrencyAsString(amount, currency, lang.code)}
         </div>
       </div>
     </label>

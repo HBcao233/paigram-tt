@@ -7,6 +7,7 @@ import type {
 } from '../../../../api/types';
 import type { GlobalState } from '../../../../global/types';
 import type { CustomPeer } from '../../../../types';
+import type { RegularLangKey } from '../../../../types/language';
 
 import { getPeerTitle } from '../../../../global/helpers';
 import { buildStarsTransactionCustomPeer, formatStarsTransactionAmount } from '../../../../global/helpers/payments';
@@ -21,7 +22,6 @@ import { getTransactionTitle, isNegativeStarsAmount } from '../helpers/transacti
 import useSelector from '../../../../hooks/data/useSelector';
 import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 
 import AnimatedIconFromSticker from '../../../common/AnimatedIconFromSticker';
 import Avatar from '../../../common/Avatar';
@@ -55,7 +55,6 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
     subscriptionPeriod,
   } = transaction;
   const lang = useLang();
-  const oldLang = useOldLang();
 
   const peerId = transactionPeer.type === 'peer' ? transactionPeer.id : undefined;
   const peer = useSelector(selectOptionalPeer(peerId));
@@ -64,18 +63,18 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
   const giftSticker = starGift && getStickerFromGift(starGift);
 
   const data = useMemo(() => {
-    let title = getTransactionTitle(oldLang, transaction);
+    let title = getTransactionTitle(lang, transaction);
     let description;
     let status: string | undefined;
     let avatarPeer: ApiPeer | CustomPeer | undefined;
 
     if (transaction.peer.type === 'peer') {
-      description = peer && getPeerTitle(oldLang, peer);
+      description = peer && getPeerTitle(lang, peer);
       avatarPeer = peer || CUSTOM_PEER_PREMIUM;
     } else {
       const customPeer = buildStarsTransactionCustomPeer(transaction.peer);
-      title = customPeer.title || oldLang(customPeer.titleKey!);
-      description = oldLang(customPeer.subtitleKey!);
+      title = customPeer.title || lang(customPeer.titleKey! as RegularLangKey);
+      description = lang(customPeer.subtitleKey! as RegularLangKey);
       avatarPeer = customPeer;
     }
 
@@ -88,15 +87,15 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
     }
 
     if (transaction.isRefund) {
-      status = oldLang('StarsRefunded');
+      status = lang('Refunded');
     }
 
     if (transaction.hasFailed) {
-      status = oldLang('StarsFailed');
+      status = lang('StarsFailed');
     }
 
     if (transaction.isPending) {
-      status = oldLang('StarsPending');
+      status = lang('StarsPending');
     }
 
     return {
@@ -105,7 +104,7 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
       avatarPeer,
       status,
     };
-  }, [oldLang, peer, transaction]);
+  }, [lang, peer, transaction]);
 
   const previewContent = useMemo(() => {
     if (isUniqueGift) {
@@ -168,7 +167,7 @@ const StarsTransactionItem = ({ transaction, className }: OwnProps) => {
           <p className={styles.description}>{renderText(data.description)}</p>
         )}
         <p className={styles.date}>
-          {formatDateTimeToString(date * 1000, oldLang.code, true)}
+          {formatDateTimeToString(date * 1000, lang.code, true)}
           {data.status && ` — (${data.status})`}
         </p>
       </div>

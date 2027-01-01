@@ -11,6 +11,7 @@ import type {
   ApiPremiumSubscriptionOption,
 } from '../../../api/types';
 import type { GlobalState } from '../../../global/types';
+import type { LangKey, RegularLangKey, RegularLangKeyWithVariables } from '../../../types/language';
 
 import { PREMIUM_BOTTOM_VIDEOS, PREMIUM_FEATURE_SECTIONS, PREMIUM_LIMITS_ORDER } from '../../../config';
 import { requestMutation } from '../../../lib/fasterdom/fasterdom';
@@ -22,7 +23,6 @@ import renderText from '../../common/helpers/renderText';
 import useFlag from '../../../hooks/useFlag';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 
 import Icon from '../../common/icons/Icon';
@@ -35,7 +35,7 @@ import PremiumFeaturePreviewVideo from './previews/PremiumFeaturePreviewVideo';
 
 import styles from './PremiumFeatureModal.module.scss';
 
-export const PREMIUM_FEATURE_TITLES: Record<ApiPremiumSection, string> = {
+export const PREMIUM_FEATURE_TITLES = {
   double_limits: 'PremiumPreviewLimits',
   infinite_reactions: 'PremiumPreviewReactions2',
   premium_stickers: 'PremiumPreviewStickers',
@@ -53,10 +53,10 @@ export const PREMIUM_FEATURE_TITLES: Record<ApiPremiumSection, string> = {
   saved_tags: 'PremiumPreviewTags2',
   last_seen: 'PremiumPreviewLastSeen',
   message_privacy: 'PremiumPreviewMessagePrivacy',
-  effects: 'Premium.MessageEffects',
-};
+  effects: 'PremiumMessageEffects',
+} as const satisfies Record<ApiPremiumSection, RegularLangKey>;
 
-export const PREMIUM_FEATURE_DESCRIPTIONS: Record<ApiPremiumSection, string> = {
+export const PREMIUM_FEATURE_DESCRIPTIONS = {
   double_limits: 'PremiumPreviewLimitsDescription',
   infinite_reactions: 'PremiumPreviewReactions2Description',
   premium_stickers: 'PremiumPreviewStickersDescription',
@@ -74,10 +74,10 @@ export const PREMIUM_FEATURE_DESCRIPTIONS: Record<ApiPremiumSection, string> = {
   saved_tags: 'PremiumPreviewTagsDescription2',
   last_seen: 'PremiumPreviewLastSeenDescription',
   message_privacy: 'PremiumPreviewMessagePrivacyDescription',
-  effects: 'Premium.MessageEffectsInfo',
-};
+  effects: 'PremiumMessageEffectsInfo',
+} as const satisfies Record<ApiPremiumSection, LangKey>;
 
-const LIMITS_TITLES: Record<ApiLimitTypeForPromo, string> = {
+const LIMITS_TITLES = {
   channels: 'GroupsAndChannelsLimitTitle',
   dialogFolderPinned: 'PinChatsLimitTitle',
   channelsPublic: 'PublicLinksLimitTitle',
@@ -88,9 +88,9 @@ const LIMITS_TITLES: Record<ApiLimitTypeForPromo, string> = {
   dialogFilters: 'FoldersLimitTitle',
   dialogFiltersChats: 'ChatPerFolderLimitTitle',
   recommendedChannels: 'SimilarChannelsLimitTitle',
-};
+} as const satisfies Record<ApiLimitTypeForPromo, RegularLangKey>;
 
-const LIMITS_DESCRIPTIONS: Record<ApiLimitTypeForPromo, string> = {
+const LIMITS_DESCRIPTIONS = {
   channels: 'GroupsAndChannelsLimitSubtitle',
   dialogFolderPinned: 'PinChatsLimitSubtitle',
   channelsPublic: 'PublicLinksLimitSubtitle',
@@ -101,7 +101,7 @@ const LIMITS_DESCRIPTIONS: Record<ApiLimitTypeForPromo, string> = {
   dialogFilters: 'FoldersLimitSubtitle',
   dialogFiltersChats: 'ChatPerFolderLimitSubtitle',
   recommendedChannels: 'SimilarChannelsLimitSubtitle',
-};
+} as const satisfies Record<ApiLimitTypeForPromo, RegularLangKey | RegularLangKeyWithVariables>;
 
 const BORDER_THRESHOLD = 20;
 
@@ -126,7 +126,6 @@ const PremiumFeatureModal: FC<OwnProps> = ({
   onBack,
   onClickSubscribe,
 }) => {
-  const oldLang = useOldLang();
   const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -224,7 +223,7 @@ const PremiumFeatureModal: FC<OwnProps> = ({
         className={buildClassName(styles.backButton, currentSlideIndex !== 0 && styles.whiteBackButton)}
         color={currentSlideIndex === 0 ? 'translucent' : 'translucent-white'}
         onClick={onBack}
-        ariaLabel={oldLang('Back')}
+        ariaLabel={lang('Back')}
       >
         <Icon name="arrow-left" />
       </Button>
@@ -238,7 +237,7 @@ const PremiumFeatureModal: FC<OwnProps> = ({
             return (
               <div className={buildClassName(styles.slide, styles.limits)}>
                 <h2 className={buildClassName(styles.header, isScrolledToTop && styles.noHeaderBorder)}>
-                  {oldLang(PREMIUM_FEATURE_TITLES.double_limits)}
+                  {lang(PREMIUM_FEATURE_TITLES.double_limits)}
                 </h2>
                 <div className={buildClassName(styles.limitsContent, 'custom-scroll')} onScroll={handleLimitsScroll}>
                   {PREMIUM_LIMITS_ORDER.map((limit, i) => {
@@ -246,8 +245,10 @@ const PremiumFeatureModal: FC<OwnProps> = ({
                     const premiumLimit = limits?.[limit][1].toString();
                     return (
                       <PremiumLimitPreview
-                        title={oldLang(LIMITS_TITLES[limit])}
-                        description={oldLang(LIMITS_DESCRIPTIONS[limit], premiumLimit)}
+                        title={lang(LIMITS_TITLES[limit])}
+                        description={limit === 'aboutLength' || limit === 'captionLength'
+                          ? lang(LIMITS_DESCRIPTIONS[limit])
+                          : lang(LIMITS_DESCRIPTIONS[limit], { count: premiumLimit })}
                         leftValue={defaultLimit}
                         rightValue={premiumLimit}
                         colorStepProgress={i / (PREMIUM_LIMITS_ORDER.length - 1)}
@@ -266,10 +267,10 @@ const PremiumFeatureModal: FC<OwnProps> = ({
                   <PremiumFeaturePreviewStickers isActive={currentSlideIndex === index} />
                 </div>
                 <h1 className={styles.title}>
-                  {oldLang(PREMIUM_FEATURE_TITLES.premium_stickers)}
+                  {lang(PREMIUM_FEATURE_TITLES.premium_stickers)}
                 </h1>
                 <div className={styles.description}>
-                  {renderText(oldLang(PREMIUM_FEATURE_DESCRIPTIONS.premium_stickers), ['br'])}
+                  {renderText(lang(PREMIUM_FEATURE_DESCRIPTIONS.premium_stickers), ['br'])}
                 </div>
               </div>
             );
@@ -298,10 +299,10 @@ const PremiumFeatureModal: FC<OwnProps> = ({
                 />
               </div>
               <h1 className={styles.title}>
-                {oldLang(PREMIUM_FEATURE_TITLES[promo.videoSections[i]!])}
+                {lang(PREMIUM_FEATURE_TITLES[section])}
               </h1>
               <div className={styles.description}>
-                {renderText(oldLang(PREMIUM_FEATURE_DESCRIPTIONS[promo.videoSections[i]!]), ['br'])}
+                {renderText(lang(PREMIUM_FEATURE_DESCRIPTIONS[section]), ['br'])}
               </div>
             </div>
           );

@@ -1720,6 +1720,147 @@ export interface LangPair {
   'ChannelEarnTotal': undefined;
   'ChannelEarnBalanceTitle': undefined;
   'ChannelEarnChartRevenue': undefined;
+  'Clear': undefined;
+  'SearchResultTopics': undefined;
+  'SearchResultMyChannels': undefined;
+  'SearchResultRecommendedChannels': undefined;
+  'SearchAppsMine': undefined;
+  'PremiumStoriesPriority': undefined;
+  'StealthModeTitle': undefined;
+  'PremiumStoriesViews': undefined;
+  'PremiumStoriesSubtitleExpiration': undefined;
+  'PremiumStoriesSaveToGallery': undefined;
+  'PremiumStoriesSubtitleCaption': undefined;
+  'PremiumStoriesSubtitleLinks': undefined;
+  'PremiumStoriesPriorityDescription': undefined;
+  'PremiumStoriesStealthDescription': undefined;
+  'PremiumStoriesViewsDescription': undefined;
+  'PremiumStoriesExpirationDescription': undefined;
+  'PremiumStoriesSaveToGalleryDescription': undefined;
+  'PremiumStoriesCaptionDescription': undefined;
+  'PremiumStoriesFormattingDescription': undefined;
+  'UpgradedStories': undefined;
+  'PremiumStoriesAboutMobile': undefined;
+  'PremiumPreviewReactions2': undefined;
+  'PremiumPreviewEmoji': undefined;
+  'PremiumPreviewEmojiStatus': undefined;
+  'PremiumPreviewTranslations': undefined;
+  'PremiumPreviewStories': undefined;
+  'PremiumPreviewTags2': undefined;
+  'PremiumPreviewLastSeen': undefined;
+  'PremiumPreviewMessagePrivacy': undefined;
+  'PremiumMessageEffects': undefined;
+  'PremiumPreviewReactions2Description': undefined;
+  'PremiumPreviewEmojiDescription': undefined;
+  'PremiumPreviewEmojiStatusDescription': undefined;
+  'PremiumPreviewTranslationsDescription': undefined;
+  'PremiumPreviewStoriesDescription': undefined;
+  'PremiumPreviewTagsDescription2': undefined;
+  'PremiumPreviewLastSeenDescription': undefined;
+  'PremiumPreviewMessagePrivacyDescription': undefined;
+  'PremiumMessageEffectsInfo': undefined;
+  'TelegramPremiumUserGiftedPremiumDialogSubtitle': undefined;
+  'TelegramPremiumUserStatusDialogSubtitle': undefined;
+  'BoostingWinnersRandomly': undefined;
+  'BoostingAllSubscribers': undefined;
+  'BoostingAllMembers': undefined;
+  'BoostingNewSubscribers': undefined;
+  'BoostingNewMembers': undefined;
+  'BoostingFromAllCountries': undefined;
+  'GiftPremiumFeaturesTermsLink': undefined;
+  'BoostingChannelsGroupsIncludedGiveaway': undefined;
+  'BoostingAddChannelOrGroup': undefined;
+  'BoostingEligibleUsers': undefined;
+  'BoostGiftLimitSubscribersInfo': undefined;
+  'GiveawayUsersAboutGroup': undefined;
+  'BoostingGiveawayAdditionalPrizes': undefined;
+  'BoostingGiveawayEnterYourPrize': undefined;
+  'BoostingGiveawayAdditionPrizeHint': undefined;
+  'BoostingGiveawayShowWinners': undefined;
+  'BoostingGiveawayShowWinnersHint': undefined;
+  'BoostingDateWhenGiveawayEnds': undefined;
+  'BoostGiftDateEnds': undefined;
+  'BoostingBoostsViaGifts': undefined;
+  'BoostingGetMoreBoost': undefined;
+  'BoostingQuantityPrizes': undefined;
+  'BoostingChooseHowMany': undefined;
+  'BoostingStarsOptions': undefined;
+  'BoostGiftStarsInfo': undefined;
+  'BoostingStarsQuantityPrizes': undefined;
+  'BoostingStarsQuantityPrizesInfo': undefined;
+  'BoostingDurationOfPremium': undefined;
+  'BoostingStartGiveaway': undefined;
+  'BoostingStartGiveawayConfirmTitle': undefined;
+  'BoostingStartGiveawayConfirmText': undefined;
+  'RequestPeerChooseChannelTitle': undefined;
+  'BoostingGiveawayPrivateChannel': undefined;
+  'BoostingGiveawayPrivateChannelWarning': undefined;
+  'BoostingAwardSpecificUsers': undefined;
+  'GiftStarsTitle': undefined;
+  'StarMySubscriptions': undefined;
+  'StarMySubscriptionsExpand': undefined;
+  'StarListBuyMoreStars': undefined;
+  'StarsNeededTextLink': undefined;
+  'CreditsSummaryOptionsAboutLink': undefined;
+  'StarsTOSLink': undefined;
+  'TelegramStars': undefined;
+  'TelegramStarsInfo': undefined;
+  'TelegramStarsGift': undefined;
+  'StarsSubscribeTitle': undefined;
+  'StarsConfirmPurchaseTitle': undefined;
+  'StarListGetStars': undefined;
+  'StarsPurchaseGetStarsInfo': undefined;
+  'StarsPurchaseShowMore': undefined;
+  'StarsSubscriptionTitle': undefined;
+  'StarsSubscriptionChannel': undefined;
+  'StarsSubscriptionBotProduct': undefined;
+  'StarsSubscriptionUntilExpires': undefined;
+  'StarsSubscriptionUntilRenews': undefined;
+  'StarsSubscriptionBotCancelledText': undefined;
+  'StarsSubscriptionCancelledText': undefined;
+  'StarsSubscriptionCancel': undefined;
+  'StarsSubscriptionAgain': undefined;
+  'StarsSubscriptionRenew': undefined;
+  'StarsSubscriptionStatusCancelled': undefined;
+  'StarsParticipantSubscriptionPerMonth': undefined;
+  'Refunded': undefined;
+  'StarsFailed': undefined;
+  'StarsPending': undefined;
+  'StarGiftReason': undefined;
+  'StarGiftReasonUpgrade': undefined;
+  'StarsTransactionGiftFrom': undefined;
+  'StarsTransactionTo': undefined;
+  'StarsTransactionVia': undefined;
+  'StarsTransactionReactionPost': undefined;
+  'BoostReason': undefined;
+  'StarsTransactionId': undefined;
+  'StarsTransactionIDCopied': undefined;
+  'StarsTransactionDate': undefined;
+  'StarsTransactionStarRefReasonTitle': undefined;
+  'StarsTransactionStarRefReasonProgram': undefined;
+  'StarsTransactionStarRefReasonMiniapp': undefined;
+  'StarTransactionFrom': undefined;
+  'StarsIntroTransactionAppleTopUpTitle': undefined;
+  'StarsIntroTransactionAppleTopUpSubtitle': undefined;
+  'StarsIntroTransactionGoogleTopUpTitle': undefined;
+  'StarsIntroTransactionGoogleTopUpSubtitle': undefined;
+  'StarsIntroTransactionFragmentTopUpTitle': undefined;
+  'StarsIntroTransactionFragmentTopUpSubtitle': undefined;
+  'StarsIntroTransactionPremiumBotTopUpTitle': undefined;
+  'StarsIntroTransactionPremiumBotTopUpSubtitle': undefined;
+  'StarsIntroTransactionTelegramAdsTitle': undefined;
+  'StarsIntroTransactionTelegramAdsSubtitle': undefined;
+  'StarsIntroTransactionTelegramBotApiTitle': undefined;
+  'StarsIntroTransactionTelegramBotApiSubtitle': undefined;
+  'StarsIntroTransactionUnsupportedTitle': undefined;
+  'StarsTransactionUnsupportedTitle': undefined;
+  'SimilarChannelsLimitTitle': undefined;
+  'AppStore': undefined;
+  'PlayMarket': undefined;
+  'Fragment': undefined;
+  'StarsTransactionBot': undefined;
+  'StarsTransactionAds': undefined;
+  'Start': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2741,6 +2882,79 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'GiveawayStarsPrepaidTitle': {
     'count': V;
   };
+  'DialogTitlePremiumGiftSentTo': {
+    'user': V;
+    'amount': V;
+  };
+  'DialogTitlePremiumGiftReceivedFrom': {
+    'user': V;
+    'amount': V;
+  };
+  'PremiumEmojiStatusTitle': {
+    'user': V;
+    'link': V;
+  };
+  'TelegramPremiumUserGiftedPremiumOutboundDialogSubtitle': {
+    'user': V;
+  };
+  'GiftPremiumFeaturesTerms': {
+    'link': V;
+  };
+  'StarsNeededTextReactions': {
+    'chat': V;
+  };
+  'StarsNeededText': {
+    'user': V;
+  };
+  'StarsNeededTextGift': {
+    'peer': V;
+  };
+  'CreditsSummaryOptionsAbout': {
+    'link': V;
+  };
+  'StarsTransferUnlockInfo': {
+    'media': V;
+    'chat': V;
+    'amount': V;
+  };
+  'StarsTransferInfo': {
+    'title': V;
+    'bot': V;
+    'amount': V;
+  };
+  'NotificationStarsGiftSentYou': {
+    'amount': V;
+  };
+  'ActionGiftStarsSubtitle': {
+    'peer': V;
+  };
+  'BoostGiftStarsPerUser': {
+    'count': V;
+  };
+  'StarsSubscriptionRefulfillInfo': {
+    'date': V;
+  };
+  'StarsSubscriptionExpiredInfo': {
+    'date': V;
+  };
+  'StarsSubscriptionCancelInfo': {
+    'date': V;
+  };
+  'StarsSubscriptionExpired': {
+    'date': V;
+  };
+  'StarsSubscriptionExpires': {
+    'date': V;
+  };
+  'StarsSubscriptionRenews': {
+    'date': V;
+  };
+  'SimilarChannelsLimitSubtitle': {
+    'count': V;
+  };
+  'PricePerMonth': {
+    'amount': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3150,6 +3364,42 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
     'count': V;
   };
   'BoostingGiveawayUsedLinksPlural': {
+    'count': V;
+  };
+  'GiveawayReceiverTypeCountries': {
+    'count': V;
+  };
+  'BoostingChannelWillReceiveBoost': {
+    'count': V;
+  };
+  'BoostingGroupWillReceiveBoost': {
+    'count': V;
+  };
+  'BoostingGiveawayAdditionPrizeCountNameHint': {
+    'count': V;
+    'prize': V;
+    'duration': V;
+  };
+  'BoostingGiveawayAdditionPrizeCountHint': {
+    'count': V;
+    'duration': V;
+  };
+  'BoostingSelectUpToWarningChannelsPlural': {
+    'count': V;
+  };
+  'GiveawayUserSelectionLimit': {
+    'count': V;
+  };
+  'StarsNeededTitle': {
+    'count': V;
+  };
+  'StarsTransferPhotos': {
+    'count': V;
+  };
+  'StarsTransferVideos': {
+    'count': V;
+  };
+  'Media': {
     'count': V;
   };
 }

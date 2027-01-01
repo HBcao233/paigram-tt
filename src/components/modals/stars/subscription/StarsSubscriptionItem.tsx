@@ -13,8 +13,8 @@ import { formatInteger } from '../../../../util/textFormat';
 import renderText from '../../../common/helpers/renderText';
 
 import useSelector from '../../../../hooks/data/useSelector';
+import useLang from '../../../../hooks/useLang';
 import useLastCallback from '../../../../hooks/useLastCallback';
-import useOldLang from '../../../../hooks/useOldLang';
 
 import Avatar from '../../../common/Avatar';
 import StarIcon from '../../../common/icons/StarIcon';
@@ -36,7 +36,7 @@ const StarsSubscriptionItem = ({ subscription }: OwnProps) => {
   const {
     peerId, pricing, until, isCancelled, title, photo,
   } = subscription;
-  const lang = useOldLang();
+  const lang = useLang();
 
   const peer = useSelector(selectProvidedPeer(peerId))!;
 
@@ -69,14 +69,14 @@ const StarsSubscriptionItem = ({ subscription }: OwnProps) => {
           {lang(
             hasExpired ? 'StarsSubscriptionExpired'
               : isCancelled ? 'StarsSubscriptionExpires' : 'StarsSubscriptionRenews',
-            formattedDate,
+            { date: formattedDate },
           )}
         </p>
       </div>
       <div className={styles.status}>
         {(isCancelled || hasExpired) ? (
           <div className={styles.statusEnded}>
-            {lang(hasExpired ? 'StarsSubscriptionStatusExpired' : 'StarsSubscriptionStatusCancelled')}
+            {lang(hasExpired ? 'InviteLinkExpired' : 'StarsSubscriptionStatusCancelled')}
           </div>
         ) : (
           <>

@@ -23,7 +23,7 @@ import PremiumLimitsCompare from './PremiumLimitsCompare';
 
 import styles from './PremiumLimitReachedModal.module.scss';
 
-const LIMIT_DESCRIPTION: Record<ApiLimitTypeWithModal, RegularLangKey> = {
+const LIMIT_DESCRIPTION = {
   dialogFiltersChats: 'LimitReachedChatInFolders',
   uploadMaxFileparts: 'LimitReachedFileSize',
   dialogFilters: 'LimitReachedFolders',
@@ -33,9 +33,9 @@ const LIMIT_DESCRIPTION: Record<ApiLimitTypeWithModal, RegularLangKey> = {
   chatlistInvites: 'LimitReachedFolderLinks',
   chatlistJoined: 'LimitReachedSharedFolders',
   savedDialogsPinned: 'LimitReachedPinSavedDialogs',
-};
+} as const satisfies Record<ApiLimitTypeWithModal, RegularLangKey | RegularLangKeyWithVariables>;
 
-const LIMIT_DESCRIPTION_BLOCKED: Record<ApiLimitTypeWithModal, RegularLangKey> = {
+const LIMIT_DESCRIPTION_BLOCKED = {
   dialogFiltersChats: 'LimitReachedChatInFoldersLocked',
   uploadMaxFileparts: 'LimitReachedFileSizeLocked',
   dialogFilters: 'LimitReachedFoldersLocked',
@@ -45,9 +45,9 @@ const LIMIT_DESCRIPTION_BLOCKED: Record<ApiLimitTypeWithModal, RegularLangKey> =
   chatlistInvites: 'LimitReachedFolderLinksLocked',
   chatlistJoined: 'LimitReachedSharedFoldersLocked',
   savedDialogsPinned: 'LimitReachedPinSavedDialogsLocked',
-};
+} as const satisfies Record<ApiLimitTypeWithModal, RegularLangKey | RegularLangKeyWithVariables>;
 
-const LIMIT_DESCRIPTION_PREMIUM: Record<ApiLimitTypeWithModal, RegularLangKey> = {
+const LIMIT_DESCRIPTION_PREMIUM = {
   dialogFiltersChats: 'LimitReachedChatInFoldersPremium',
   uploadMaxFileparts: 'LimitReachedFileSizePremium',
   dialogFilters: 'LimitReachedFoldersPremium',
@@ -57,7 +57,7 @@ const LIMIT_DESCRIPTION_PREMIUM: Record<ApiLimitTypeWithModal, RegularLangKey> =
   chatlistInvites: 'LimitReachedFolderLinksPremium',
   chatlistJoined: 'LimitReachedSharedFoldersPremium',
   savedDialogsPinned: 'LimitReachedPinSavedDialogsPremium',
-};
+} as const satisfies Record<ApiLimitTypeWithModal, RegularLangKey | RegularLangKeyWithVariables>;
 
 const LIMIT_ICON: Record<ApiLimitTypeWithModal, IconName> = {
   dialogFiltersChats: 'chat-badge',
@@ -101,24 +101,27 @@ function getLimiterDescription({
     return undefined;
   }
 
-  const defaultValueFormatted = valueFormatter ? valueFormatter(lang, defaultValue) : defaultValue;
-  const premiumValueFormatted = valueFormatter ? valueFormatter(lang, premiumValue) : premiumValue;
+  const defaultValueFormatted = valueFormatter ? valueFormatter(lang, defaultValue!) : defaultValue;
+  const premiumValueFormatted = valueFormatter ? valueFormatter(lang, premiumValue!) : premiumValue;
 
   if (isPremium) {
-    return lang(LIMIT_DESCRIPTION_PREMIUM[limitType] as RegularLangKeyWithVariables, {
-      limit: premiumValueFormatted,
-      limit2: premiumValueFormatted,
-    });
+    return limitType === 'channelsPublic'
+      ? lang(LIMIT_DESCRIPTION_PREMIUM[limitType])
+      : lang(LIMIT_DESCRIPTION_PREMIUM[limitType], { limit: premiumValueFormatted });
   }
 
-  return canBuyPremium
-    ? lang(LIMIT_DESCRIPTION[limitType] as RegularLangKeyWithVariables, {
-      limit: defaultValueFormatted,
-      limit2: premiumValueFormatted,
-    })
-    : lang(LIMIT_DESCRIPTION_BLOCKED[limitType] as RegularLangKeyWithVariables, {
-      limit: defaultValueFormatted,
-    });
+  if (canBuyPremium) {
+    return limitType === 'channelsPublic'
+      ? lang(LIMIT_DESCRIPTION[limitType], { limit2: premiumValueFormatted })
+      : lang(LIMIT_DESCRIPTION[limitType], {
+        limit: defaultValueFormatted,
+        limit2: premiumValueFormatted,
+      });
+  }
+
+  return limitType === 'channelsPublic'
+    ? lang(LIMIT_DESCRIPTION_BLOCKED[limitType])
+    : lang(LIMIT_DESCRIPTION_BLOCKED[limitType], { limit: defaultValueFormatted });
 }
 
 export type OwnProps = {
@@ -179,7 +182,7 @@ const PremiumLimitReachedModal: FC<OwnProps & StateProps> = ({
         <div className={styles.limitBadge}>
           <i className={buildClassName(styles.limitIcon, icon, 'icon')} />
           <div className={styles.limitValue}>{valueFormatter?.(
-            lang, isPremium ? premiumValue : defaultValue,
+            lang, (isPremium ? premiumValue : defaultValue)!,
           ) || (isPremium ? premiumValue : defaultValue)}
           </div>
         </div>
@@ -188,8 +191,8 @@ const PremiumLimitReachedModal: FC<OwnProps & StateProps> = ({
       {canUpgrade && (
         <PremiumLimitsCompare
           className={styles.limitCompare}
-          leftValue={valueFormatter?.(lang, defaultValue) || defaultValue?.toString()}
-          rightValue={valueFormatter?.(lang, premiumValue) || premiumValue?.toString()}
+          leftValue={valueFormatter?.(lang, defaultValue!) || defaultValue?.toString()}
+          rightValue={valueFormatter?.(lang, premiumValue!) || premiumValue?.toString()}
           floatingBadgeIcon={icon}
         />
       )}

@@ -14,8 +14,8 @@ import { extractCurrentThemeParams } from '../../../util/themeStyle';
 
 import useChatContextActions from '../../../hooks/useChatContextActions';
 import useFlag from '../../../hooks/useFlag';
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import useSelectWithEnter from '../../../hooks/useSelectWithEnter';
 
 import GroupChatInfo from '../../common/GroupChatInfo';
@@ -52,7 +52,7 @@ const LeftSearchResultChat: FC<OwnProps & StateProps> = ({
   onClick,
 }) => {
   const { requestMainWebView } = getActions();
-  const oldLang = useOldLang();
+  const lang = useLang();
 
   const [isMuteModalOpen, openMuteModal, closeMuteModal] = useFlag();
   const [isChatFolderModalOpen, openChatFolderModal, closeChatFolderModal] = useFlag();
@@ -128,7 +128,7 @@ const LeftSearchResultChat: FC<OwnProps & StateProps> = ({
           size="tiny"
           onClick={handleOpenApp}
         >
-          {oldLang('BotOpen')}
+          {lang('BotChatMiniAppOpen')}
         </Button>
       )}
       {shouldRenderMuteModal && (

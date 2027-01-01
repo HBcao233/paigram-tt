@@ -13,7 +13,7 @@ import { throttle } from '../../../util/schedulers';
 import renderText from '../../common/helpers/renderText';
 
 import useHorizontalScroll from '../../../hooks/useHorizontalScroll';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Avatar from '../../common/Avatar';
 import Icon from '../../common/icons/Icon';
@@ -73,7 +73,7 @@ const RecentContacts: FC<OwnProps & StateProps> = ({
     clearRecentlyFoundChats();
   }, [clearRecentlyFoundChats]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <div className="RecentContacts custom-scroll">
