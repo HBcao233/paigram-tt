@@ -1643,6 +1643,28 @@ export interface LangPair {
   'ReactionsAll': undefined;
   'ReactionsOff': undefined;
   'SomeReactions': undefined;
+  'PreviewSenderMoveTextUp': undefined;
+  'PreviewSenderMoveTextDown': undefined;
+  'AttachmentSendAsFile': undefined;
+  'AttachmentSendAsFiles': undefined;
+  'AttachmentDisableSpoiler': undefined;
+  'AttachmentEnableSpoiler': undefined;
+  'InputAttachPopoverPhoto': undefined;
+  'InputAttachPopoverVideo': undefined;
+  'InputAttachPopoverMusic': undefined;
+  'MessageContextGoto': undefined;
+  'SelectSendAsPeerPremiumHint': undefined;
+  'ChatInputEditLinkLargerMedia': undefined;
+  'ChatInputEditLinkSmallerMedia': undefined;
+  'ChatInputEditLinkRemovePreview': undefined;
+  'DebugSendLogs': undefined;
+  'MenuAddCaption': undefined;
+  'SendWhenOnline': undefined;
+  'StickerEffects': undefined;
+  'ForwardAnotherChat': undefined;
+  'RemoveQuote': undefined;
+  'ReplyToAnotherChat': undefined;
+  'DoNotReply': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -2649,6 +2671,18 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'ChannelVisibilityConfirmMakePrivateChannel': {
     'currentUsername': V;
   };
+  'AttachmentReplacePhoto': {
+    'count': V;
+  };
+  'AttachmentReplaceVideo': {
+    'count': V;
+  };
+  'AttachmentReplaceAudio': {
+    'count': V;
+  };
+  'AttachmentReplaceFile': {
+    'count': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -2656,6 +2690,7 @@ export interface LangPairPlural {
   'DeleteForEveryoneHint': undefined;
   'PreviewDraggingAddItems': undefined;
   'BoostingGiveawayMsgAllSubsPlural': undefined;
+  'MediaReplaceInvalidError': undefined;
 }
 
 export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {

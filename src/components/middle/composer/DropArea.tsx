@@ -11,7 +11,7 @@ import buildAttachment from './helpers/buildAttachment';
 import getFilesFromDataTransferItems from './helpers/getFilesFromDataTransferItems';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
@@ -39,7 +39,7 @@ const DROP_LEAVE_TIMEOUT_MS = 150;
 const DropArea: FC<OwnProps> = ({
   isOpen, withQuick, onHide, onFileSelect, editingMessage,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { showNotification } = getActions();
   // eslint-disable-next-line no-null/no-null
   const hideTimeoutRef = useRef<number>(null);
@@ -61,7 +61,9 @@ const DropArea: FC<OwnProps> = ({
       const canReplace = editingMessage && newAttachment && canReplaceMessageMedia(editingMessage, newAttachment);
 
       if (canReplace) {
-        showNotification({ message: lang(isInAlbum ? 'lng_edit_media_album_error' : 'lng_edit_media_invalid_file') });
+        showNotification({
+          message: lang('MediaReplaceInvalidError', undefined, { pluralValue: isInAlbum ? files.length : 1 }),
+        });
         return;
       }
       if (folderFiles?.length) {

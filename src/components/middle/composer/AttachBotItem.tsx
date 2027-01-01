@@ -9,7 +9,7 @@ import type { IAnchorPosition, ISettings, ThreadId } from '../../../types';
 
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Menu from '../../ui/Menu';
 import MenuItem from '../../ui/MenuItem';
@@ -38,7 +38,7 @@ const AttachBotItem: FC<OwnProps> = ({
 }) => {
   const { callAttachBot, toggleAttachBot } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const icon = useMemo(() => {
     return bot.icons.find(({ name }) => name === 'default_static')?.document;
@@ -107,7 +107,7 @@ const AttachBotItem: FC<OwnProps> = ({
           onClose={handleCloseMenu}
           onCloseAnimationEnd={handleCloseAnimationEnd}
         >
-          <MenuItem icon="stop" destructive onClick={handleRemoveBot}>{lang('WebApp.RemoveBot')}</MenuItem>
+          <MenuItem icon="stop" destructive onClick={handleRemoveBot}>{lang('WebAppRemoveBot')}</MenuItem>
         </Menu>
       )}
 

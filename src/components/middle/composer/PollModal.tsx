@@ -11,7 +11,7 @@ import captureEscKeyListener from '../../../util/captureEscKeyListener';
 import parseHtmlAsFormattedText from '../../../util/parseHtmlAsFormattedText';
 
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import Button from '../../ui/Button';
@@ -54,7 +54,7 @@ const PollModal: FC<OwnProps> = ({
   const [correctOption, setCorrectOption] = useState<number | undefined>();
   const [hasErrors, setHasErrors] = useState<boolean>(false);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const handleSolutionChange = useLastCallback((e: ChangeEvent<HTMLTextAreaElement>) => {
     setSolution(e.target.value);
@@ -228,7 +228,7 @@ const PollModal: FC<OwnProps> = ({
 
   const getQuestionError = useLastCallback(() => {
     if (hasErrors && !question.trim().length) {
-      return lang('lng_polls_choose_question');
+      return lang('PollsChooseQuestion');
     }
 
     return undefined;
@@ -237,7 +237,7 @@ const PollModal: FC<OwnProps> = ({
   const getOptionsError = useLastCallback((index: number) => {
     const optionsTrimmed = options.map((o) => o.trim()).filter((o) => o.length);
     if (hasErrors && optionsTrimmed.length < 2 && !options[index].trim().length) {
-      return lang('lng_polls_choose_answers');
+      return lang('PollsChooseAnswers');
     }
     return undefined;
   });
@@ -268,7 +268,7 @@ const PollModal: FC<OwnProps> = ({
           maxLength={MAX_OPTION_LENGTH}
           label={index !== options.length - 1 || options.length === MAX_OPTIONS_COUNT
             ? lang('OptionHint')
-            : lang('CreatePoll.AddOption')}
+            : lang('CreatePollAddOption')}
           error={getOptionsError(index)}
           value={option}
           // eslint-disable-next-line react/jsx-no-bind
@@ -301,7 +301,7 @@ const PollModal: FC<OwnProps> = ({
     const optionsTrimmed = options.map((o) => o.trim()).filter((o) => o.length);
 
     return isQuizMode && (correctOption === undefined || !optionsTrimmed[correctOption]) && (
-      <p className="poll-error">{lang('lng_polls_choose_correct')}</p>
+      <p className="poll-error">{lang('PollsChooseCorrect')}</p>
     );
   }
 
@@ -360,13 +360,13 @@ const PollModal: FC<OwnProps> = ({
         </div>
         {isQuizMode && (
           <>
-            <h3 className="options-header">{lang('lng_polls_solution_title')}</h3>
+            <h3 className="options-header">{lang('PollsSolutionTitle')}</h3>
             <TextArea
               value={solution}
               onChange={handleSolutionChange}
               noReplaceNewlines
             />
-            <div className="note">{lang('CreatePoll.ExplanationInfo')}</div>
+            <div className="note">{lang('CreatePollExplanationInfo')}</div>
           </>
         )}
       </div>

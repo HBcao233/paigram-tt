@@ -10,7 +10,7 @@ import { IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMouseInside from '../../../hooks/useMouseInside';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import { useKeyboardNavigation } from './hooks/useKeyboardNavigation';
 
 import Avatar from '../../common/Avatar';
@@ -44,7 +44,7 @@ const SendAsMenu: FC<OwnProps> = ({
   const usersById = getGlobal().users.byId;
   const chatsById = getGlobal().chats.byId;
 
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -135,7 +135,9 @@ const SendAsMenu: FC<OwnProps> = ({
               {peer && <FullNameTitle peer={peer} noFake />}
               <span className="subtitle">{user
                 ? lang('VoipGroupPersonalAccount')
-                : lang('Subscribers', chat?.membersCount, 'i')}
+                : lang('Subscribers', {
+                  count: chat?.membersCount || 0,
+                }, { pluralValue: chat?.membersCount || 0 })}
               </span>
             </div>
           </ListItem>

@@ -29,7 +29,7 @@ import { IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 import useFlag from '../../../hooks/useFlag';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMouseInside from '../../../hooks/useMouseInside';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Icon from '../../common/icons/Icon';
 import Menu from '../../ui/Menu';
@@ -164,7 +164,7 @@ const AttachMenu: FC<OwnProps> = ({
       : undefined;
   }, [attachBots, chatId, peerType]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   if (!isButtonVisible) {
     return undefined;
@@ -227,14 +227,14 @@ const AttachMenu: FC<OwnProps> = ({
           <>
             {canSendVideoOrPhoto && !isFile && (
               <MenuItem icon="photo" onClick={handleQuickSelect}>
-                {lang(canSendVideoAndPhoto ? 'AttachmentMenu.PhotoOrVideo'
-                  : (canSendPhotos ? 'InputAttach.Popover.Photo' : 'InputAttach.Popover.Video'))}
+                {lang(canSendVideoAndPhoto ? 'AttachmentMenuPhotoOrVideo'
+                  : (canSendPhotos ? 'InputAttachPopoverPhoto' : 'InputAttachPopoverVideo'))}
               </MenuItem>
             )}
             {((canSendDocuments || canSendAudios) && !isPhotoOrVideo)
               && (
                 <MenuItem icon="document" onClick={handleDocumentSelect}>
-                  {lang(!canSendDocuments && canSendAudios ? 'InputAttach.Popover.Music' : 'AttachDocument')}
+                  {lang(!canSendDocuments && canSendAudios ? 'InputAttachPopoverMusic' : 'AttachDocument')}
                 </MenuItem>
               )}
             {canSendDocuments && shouldCollectDebugLogs && (

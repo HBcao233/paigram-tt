@@ -21,7 +21,7 @@ import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useDerivedSignal from '../../../hooks/useDerivedSignal';
 import useDerivedState from '../../../hooks/useDerivedState';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 import useSyncEffect from '../../../hooks/useSyncEffect';
 
@@ -69,7 +69,7 @@ const WebPagePreview: FC<OwnProps & StateProps> = ({
     updateAttachmentSettings,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const formattedTextWithLinkRef = useRef<ApiFormattedText>();
 
@@ -182,12 +182,12 @@ const WebPagePreview: FC<OwnProps & StateProps> = ({
             isInvertedMedia ? (
               // eslint-disable-next-line react/jsx-no-bind
               <MenuItem icon="move-caption-up" onClick={() => updateIsInvertedMedia(undefined)}>
-                {lang('PreviewSender.MoveTextUp')}
+                {lang('PreviewSenderMoveTextUp')}
               </MenuItem>
             ) : (
             // eslint-disable-next-line react/jsx-no-bind
               <MenuItem icon="move-caption-down" onClick={() => updateIsInvertedMedia(true)}>
-                {lang(('PreviewSender.MoveTextDown'))}
+                {lang('PreviewSenderMoveTextDown')}
               </MenuItem>
             )
           }
@@ -195,12 +195,12 @@ const WebPagePreview: FC<OwnProps & StateProps> = ({
             isSmallerMedia ? (
             // eslint-disable-next-line react/jsx-no-bind
               <MenuItem icon="expand" onClick={() => updateIsLargerMedia('large')}>
-                {lang('ChatInput.EditLink.LargerMedia')}
+                {lang('ChatInputEditLinkLargerMedia')}
               </MenuItem>
             ) : (
             // eslint-disable-next-line react/jsx-no-bind
               <MenuItem icon="collapse" onClick={() => updateIsLargerMedia('small')}>
-                {lang(('ChatInput.EditLink.SmallerMedia'))}
+                {lang('ChatInputEditLinkSmallerMedia')}
               </MenuItem>
             )
           )}
@@ -209,7 +209,7 @@ const WebPagePreview: FC<OwnProps & StateProps> = ({
             // eslint-disable-next-line react/jsx-no-bind
             onClick={handleClearWebpagePreview}
           >
-            {lang('ChatInput.EditLink.RemovePreview')}
+            {lang('ChatInputEditLinkRemovePreview')}
           </MenuItem>
         </>
       </Menu>

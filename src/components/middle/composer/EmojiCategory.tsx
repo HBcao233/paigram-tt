@@ -1,4 +1,5 @@
 import type { FC } from '../../../lib/teact/teact';
+import type { RegularLangKey } from '../../../types/language';
 import React, { memo, useRef } from '../../../lib/teact/teact';
 
 import type { ObserveFn } from '../../../hooks/useIntersectionObserver';
@@ -11,7 +12,7 @@ import { REM } from '../../common/helpers/mediaDimensions';
 import useAppLayout from '../../../hooks/useAppLayout';
 import { useOnIntersect } from '../../../hooks/useIntersectionObserver';
 import useMediaTransitionDeprecated from '../../../hooks/useMediaTransitionDeprecated';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import EmojiButton from './EmojiButton';
 
@@ -40,7 +41,7 @@ const EmojiCategory: FC<OwnProps> = ({
 
   const transitionClassNames = useMediaTransitionDeprecated(shouldRender);
 
-  const lang = useOldLang();
+  const lang = useLang();
   const { isMobile } = useAppLayout();
 
   const emojisPerRow = isMobile
@@ -60,7 +61,7 @@ const EmojiCategory: FC<OwnProps> = ({
     >
       <div className="symbol-set-header">
         <p className="symbol-set-name" dir="auto">
-          {lang(category.id === RECENT_SYMBOL_SET_ID ? 'RecentStickers' : `Emoji${index}`)}
+          {lang((category.id === RECENT_SYMBOL_SET_ID ? 'RecentStickers' : `Emoji${index}`) as RegularLangKey)}
         </p>
       </div>
       <div

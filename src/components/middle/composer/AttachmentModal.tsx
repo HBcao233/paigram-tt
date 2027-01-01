@@ -37,7 +37,7 @@ import useEffectOnce from '../../../hooks/useEffectOnce';
 import useFlag from '../../../hooks/useFlag';
 import useGetSelectionRange from '../../../hooks/useGetSelectionRange';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import usePreviousDeprecated from '../../../hooks/usePreviousDeprecated';
 import useResizeObserver from '../../../hooks/useResizeObserver';
 import useScrolledState from '../../../hooks/useScrolledState';
@@ -152,7 +152,7 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
   const svgRef = useRef<SVGSVGElement>(null);
   const { addRecentCustomEmoji, addRecentEmoji, updateAttachmentSettings } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
   const mainButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -480,15 +480,24 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
     return true;
   })();
 
+  const count = renderingAttachments.length;
   let title = '';
   if (areAllPhotos) {
-    title = lang(isEditing ? 'EditMessageReplacePhoto' : 'PreviewSender.SendPhoto', renderingAttachments.length, 'i');
+    title = isEditing
+      ? lang('AttachmentReplacePhoto', { count }, { pluralValue: count })
+      : lang('PreviewSenderSendPhoto', { count }, { pluralValue: count });
   } else if (areAllVideos) {
-    title = lang(isEditing ? 'EditMessageReplaceVideo' : 'PreviewSender.SendVideo', renderingAttachments.length, 'i');
+    title = isEditing
+      ? lang('AttachmentReplaceVideo', { count }, { pluralValue: count })
+      : lang('PreviewSenderSendVideo', { count }, { pluralValue: count });
   } else if (areAllAudios) {
-    title = lang(isEditing ? 'EditMessageReplaceAudio' : 'PreviewSender.SendAudio', renderingAttachments.length, 'i');
+    title = isEditing
+      ? lang('AttachmentReplaceAudio', { count }, { pluralValue: count })
+      : lang('PreviewSenderSendAudio', { count }, { pluralValue: count });
   } else {
-    title = lang(isEditing ? 'EditMessageReplaceFile' : 'PreviewSender.SendFile', renderingAttachments.length, 'i');
+    title = isEditing
+      ? lang('AttachmentReplaceFile', { count }, { pluralValue: count })
+      : lang('PreviewSenderSendFile', { count }, { pluralValue: count });
   }
 
   function renderHeader() {
@@ -518,12 +527,12 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
                     canInvertMedia && (!isInvertedMedia ? (
                       // eslint-disable-next-line react/jsx-no-bind
                       <MenuItem icon="move-caption-up" onClick={() => setIsInvertedMedia(true)}>
-                        {lang('PreviewSender.MoveTextUp')}
+                        {lang('PreviewSenderMoveTextUp')}
                       </MenuItem>
                     ) : (
                       // eslint-disable-next-line react/jsx-no-bind
                       <MenuItem icon="move-caption-down" onClick={() => setIsInvertedMedia(undefined)}>
-                        {lang(('PreviewSender.MoveTextDown'))}
+                        {lang('PreviewSenderMoveTextDown')}
                       </MenuItem>
                     ))
                   }
@@ -531,7 +540,7 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
                     !shouldForceAsFile && !shouldForceCompression && (isSendingCompressed ? (
                       // eslint-disable-next-line react/jsx-no-bind
                       <MenuItem icon="document" onClick={() => setShouldSendCompressed(false)}>
-                        {lang(isMultiple ? 'Attachment.SendAsFiles' : 'Attachment.SendAsFile')}
+                        {lang(isMultiple ? 'AttachmentSendAsFiles' : 'AttachmentSendAsFile')}
                       </MenuItem>
                     ) : (
                       // eslint-disable-next-line react/jsx-no-bind
@@ -543,11 +552,11 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
                   {isSendingCompressed && hasAnySpoilerable && Boolean(!editingMessage) && (
                     hasSpoiler ? (
                       <MenuItem icon="spoiler-disable" onClick={handleDisableSpoilers}>
-                        {lang('Attachment.DisableSpoiler')}
+                        {lang('AttachmentDisableSpoiler')}
                       </MenuItem>
                     ) : (
                       <MenuItem icon="spoiler" onClick={handleEnableSpoilers}>
-                        {lang('Attachment.EnableSpoiler')}
+                        {lang('AttachmentEnableSpoiler')}
                       </MenuItem>
                     )
                   )}
@@ -599,7 +608,7 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onClick={unmarkHovered}
-        data-attach-description={lang('Preview.Dragging.AddItems', 10)}
+        data-attach-description={lang('PreviewDraggingAddItems', undefined, { pluralValue: 10 })}
         data-dropzone
       >
         <svg className={styles.dropOutlineContainer}>
@@ -684,7 +693,7 @@ const AttachmentModal: FC<OwnProps & StateProps> = ({
               isActive={isOpen}
               getHtml={getHtml}
               editableInputId={EDITABLE_INPUT_MODAL_ID}
-              placeholder={lang('AddCaption')}
+              placeholder={lang('MenuAddCaption')}
               onUpdate={onCaptionUpdate}
               onSend={handleSendClick}
               onScroll={handleCaptionScroll}

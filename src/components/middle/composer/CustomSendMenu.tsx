@@ -18,7 +18,6 @@ import useFlag from '../../../hooks/useFlag';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMouseInside from '../../../hooks/useMouseInside';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Menu from '../../ui/Menu';
 import MenuItem from '../../ui/MenuItem';
@@ -84,7 +83,6 @@ const CustomSendMenu: FC<OwnProps> = ({
   const [handleMouseEnter, handleMouseLeave] = useMouseInside(isOpen, onClose);
   const [displayScheduleUntilOnline, setDisplayScheduleUntilOnline] = useState(false);
 
-  const oldLang = useOldLang();
   const lang = useLang();
   const [areItemsHidden, hideItems, showItems] = useFlag();
 
@@ -154,17 +152,17 @@ const CustomSendMenu: FC<OwnProps> = ({
           'CustomSendMenu_items',
           areItemsHidden && 'CustomSendMenu_items-hidden',
         )}
-        dir={oldLang.isRtl ? 'rtl' : undefined}
+        dir={lang.isRtl ? 'rtl' : undefined}
       >
-        {onSendSilent && <MenuItem icon="mute" onClick={onSendSilent}>{oldLang('SendWithoutSound')}</MenuItem>}
+        {onSendSilent && <MenuItem icon="mute" onClick={onSendSilent}>{lang('SendWithoutSound')}</MenuItem>}
         {canSchedule && onSendSchedule && (
           <MenuItem icon="schedule" onClick={onSendSchedule}>
-            {oldLang(isSavedMessages ? 'SetReminder' : 'ScheduleMessage')}
+            {lang(isSavedMessages ? 'SetReminder' : 'ScheduleMessage')}
           </MenuItem>
         )}
         {canSchedule && onSendSchedule && displayScheduleUntilOnline && (
           <MenuItem icon="user-online" onClick={onSendWhenOnline}>
-            {oldLang('SendWhenOnline')}
+            {lang('SendWhenOnline')}
           </MenuItem>
         )}
         {withEffects && hasCurrentEffect && (

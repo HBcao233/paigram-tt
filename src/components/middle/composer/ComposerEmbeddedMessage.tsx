@@ -33,7 +33,6 @@ import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
 import useCurrentOrPrev from '../../../hooks/useCurrentOrPrev';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
 import { ClosableEmbeddedMessage } from '../../common/embedded/EmbeddedMessage';
@@ -111,7 +110,6 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
   } = getActions();
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const isReplyToTopicStart = message?.content.action?.type === 'topicCreate';
@@ -226,7 +224,9 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
   }, [editingId, isForwarding, isShowingReply]);
 
   const customText = forwardedMessagesCount && forwardedMessagesCount > 1
-    ? oldLang('ForwardedMessageCount', forwardedMessagesCount)
+    ? lang('PreviewForwardedMessage', {
+      count: forwardedMessagesCount,
+    }, { pluralValue: forwardedMessagesCount })
     : undefined;
 
   const strippedMessage = useMemo(() => {
@@ -267,8 +267,8 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
           message={strippedMessage}
           sender={!noAuthors ? sender : undefined}
           customText={customText}
-          title={(editingId && !isShowingReply) ? oldLang('EditMessage')
-            : noAuthors ? oldLang('HiddenSendersNameDescription') : undefined}
+          title={(editingId && !isShowingReply) ? lang('PreviewEditMessage')
+            : noAuthors ? lang('HiddenSendersNameDescription') : undefined}
           onClick={handleMessageClick}
           senderChat={senderChat}
         />
@@ -277,7 +277,7 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
           round
           faded
           color="translucent"
-          ariaLabel={oldLang('Cancel')}
+          ariaLabel={lang('Cancel')}
           onClick={handleClearClick}
         >
           <Icon name="close" />
@@ -303,7 +303,7 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                     noAuthors: false,
                   })}
                 >
-                  {oldLang(forwardedMessagesCount > 1 ? 'ShowSenderNames' : 'ShowSendersName')}
+                  {lang(forwardedMessagesCount > 1 ? 'ShowSenderNames' : 'ShowSendersName')}
                 </MenuItem>
                 <MenuItem
                   icon={noAuthors ? 'message-succeeded' : undefined}
@@ -313,7 +313,7 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                     noAuthors: true,
                   })}
                 >
-                  {oldLang(forwardedMessagesCount > 1 ? 'HideSenderNames' : 'HideSendersName')}
+                  {lang(forwardedMessagesCount > 1 ? 'HideSenderNames' : 'HideSendersName')}
                 </MenuItem>
                 {forwardsHaveCaptions && (
                   <>
@@ -326,7 +326,7 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                         noCaptions: false,
                       })}
                     >
-                      {oldLang(forwardedMessagesCount > 1 ? 'Conversation.ForwardOptions.ShowCaption' : 'ShowCaption')}
+                      {lang(forwardedMessagesCount > 1 ? 'ConversationForwardOptionsShowCaption' : 'ShowCaption')}
                     </MenuItem>
                     <MenuItem
                       icon={noCaptions ? 'message-succeeded' : undefined}
@@ -336,13 +336,13 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                         noCaptions: true,
                       })}
                     >
-                      {oldLang(forwardedMessagesCount > 1 ? 'Conversation.ForwardOptions.HideCaption' : 'HideCaption')}
+                      {lang(forwardedMessagesCount > 1 ? 'ConversationForwardOptionsHideCaption' : 'HideCaption')}
                     </MenuItem>
                   </>
                 )}
                 <MenuSeparator />
                 <MenuItem icon="replace" onClick={handleForwardToAnotherChatClick}>
-                  {oldLang('ForwardAnotherChat')}
+                  {lang('ForwardAnotherChat')}
                 </MenuItem>
               </>
             )}
@@ -352,14 +352,14 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                   icon="show-message"
                   onClick={handleShowMessageClick}
                 >
-                  {oldLang('Message.Context.Goto')}
+                  {lang('MessageContextGoto')}
                 </MenuItem>
                 {isReplyWithQuote && (
                   <MenuItem
                     icon="remove-quote"
                     onClick={handleRemoveQuoteClick}
                   >
-                    {oldLang('RemoveQuote')}
+                    {lang('RemoveQuote')}
                   </MenuItem>
                 )}
                 {canReplyInSenderChat && (
@@ -368,10 +368,10 @@ const ComposerEmbeddedMessage: FC<OwnProps & StateProps> = ({
                   </MenuItem>
                 )}
                 <MenuItem icon="replace" onClick={handleChangeReplyRecipientClick}>
-                  {oldLang('ReplyToAnotherChat')}
+                  {lang('ReplyToAnotherChat')}
                 </MenuItem>
                 <MenuItem icon="delete" onClick={handleDoNotReplyClick}>
-                  {oldLang('DoNotReply')}
+                  {lang('DoNotReply')}
                 </MenuItem>
               </>
             )}

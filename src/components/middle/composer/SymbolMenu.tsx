@@ -17,7 +17,7 @@ import { IS_TOUCH_ENV } from '../../../util/windowEnvironment';
 import useAppLayout from '../../../hooks/useAppLayout';
 import useLastCallback from '../../../hooks/useLastCallback';
 import useMouseInside from '../../../hooks/useMouseInside';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useShowTransitionDeprecated from '../../../hooks/useShowTransitionDeprecated';
 
 import CustomEmojiPicker from '../../common/CustomEmojiPicker';
@@ -106,7 +106,7 @@ const SymbolMenu: FC<OwnProps & StateProps> = ({
   const [handleMouseEnter, handleMouseLeave] = useMouseInside(isOpen, onClose, undefined, isMobile);
   const { shouldRender, transitionClassNames } = useShowTransitionDeprecated(isOpen, onClose, false, false);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   if (!isActivated && isOpen) {
     isActivated = true;

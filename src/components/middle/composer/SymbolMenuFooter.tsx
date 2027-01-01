@@ -1,10 +1,12 @@
 import type { FC } from '../../../lib/teact/teact';
 import React, { memo } from '../../../lib/teact/teact';
 
+import type { RegularLangKey } from '../../../types/language';
+
 import buildClassName from '../../../util/buildClassName';
 
+import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
 
 import Icon from '../../common/icons/Icon';
 import Button from '../../ui/Button';
@@ -26,11 +28,11 @@ export enum SymbolMenuTabs {
   'GIFs',
 }
 
-export const SYMBOL_MENU_TAB_TITLES: Record<SymbolMenuTabs, string> = {
+export const SYMBOL_MENU_TAB_TITLES: Record<SymbolMenuTabs, RegularLangKey> = {
   [SymbolMenuTabs.Emoji]: 'Emoji',
-  [SymbolMenuTabs.CustomEmoji]: 'StickersList.EmojiItem',
+  [SymbolMenuTabs.CustomEmoji]: 'StickersListEmojiItem',
   [SymbolMenuTabs.Stickers]: 'AccDescrStickers',
-  [SymbolMenuTabs.GIFs]: 'GifsTab',
+  [SymbolMenuTabs.GIFs]: 'GifsTab2',
 };
 
 const SYMBOL_MENU_TAB_ICONS = {
@@ -44,7 +46,7 @@ const SymbolMenuFooter: FC<OwnProps> = ({
   activeTab, onSwitchTab, onRemoveSymbol, onSearchOpen, isAttachmentModal,
   canSendPlainText, canSearch,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   function renderTabButton(tab: SymbolMenuTabs) {
     return (
