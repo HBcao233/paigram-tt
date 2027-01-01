@@ -8,7 +8,7 @@ import { getTopicColorCssVariable } from '../../util/forumColors';
 import { REM } from './helpers/mediaDimensions';
 import renderText from './helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Icon from './icons/Icon';
 import TopicIcon from './TopicIcon';
@@ -30,7 +30,7 @@ const TopicChip: FC<OwnProps> = ({
   className,
   onClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   return (
     <div
       className={buildClassName(styles.root, className)}

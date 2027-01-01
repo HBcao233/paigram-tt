@@ -2,12 +2,13 @@ import type { FC } from '../../lib/teact/teact';
 import React, { memo, useMemo } from '../../lib/teact/teact';
 import { getActions } from '../../global';
 
+import type { RegularLangKey } from '../../types/language';
 import buildClassName from '../../util/buildClassName';
 import { copyTextToClipboard } from '../../util/clipboard';
 
 import useAppLayout from '../../hooks/useAppLayout';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import DropdownMenu from '../ui/DropdownMenu';
@@ -33,7 +34,7 @@ const InviteLink: FC<OwnProps> = ({
   withShare,
   onRevoke,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { showNotification, openChatWithDraft } = getActions();
 
   const { isMobile } = useAppLayout();
@@ -77,7 +78,7 @@ const InviteLink: FC<OwnProps> = ({
   return (
     <div className={className}>
       <p className={styles.title}>
-        {lang(title || 'InviteLink.InviteLink')}
+        {lang((title || 'InviteLink') as RegularLangKey)}
       </p>
       <div className={styles.primaryLink}>
         <input
@@ -117,7 +118,7 @@ const InviteLink: FC<OwnProps> = ({
           onClick={handleShare}
           className={styles.share}
         >
-          {lang('FolderLinkScreen.LinkActionShare')}
+          {lang('FolderLinkScreenLinkActionShare')}
         </Button>
       )}
     </div>

@@ -7,6 +7,7 @@ import type {
 } from '../../api/types';
 import type { ObserveFn } from '../../hooks/useIntersectionObserver';
 import type { CustomPeer } from '../../types';
+import type { RegularLangKey } from '../../types/language';
 
 import { EMOJI_STATUS_LOOP_LIMIT } from '../../config';
 import {
@@ -24,7 +25,7 @@ import stopEvent from '../../util/stopEvent';
 import renderText from './helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Transition from '../ui/Transition';
 import CustomEmoji from './CustomEmoji';
@@ -67,7 +68,7 @@ const FullNameTitle: FC<OwnProps> = ({
   observeIntersection,
   statusSparklesColor,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const { showNotification } = getActions();
   const realPeer = 'id' in peer ? peer : undefined;
   const customPeer = 'isCustomPeer' in peer ? peer : undefined;
@@ -89,7 +90,7 @@ const FullNameTitle: FC<OwnProps> = ({
 
   const specialTitle = useMemo(() => {
     if (customPeer) {
-      return customPeer.title || lang(customPeer.titleKey!);
+      return customPeer.title || lang(customPeer.titleKey! as RegularLangKey);
     }
 
     if (isSavedMessages) {

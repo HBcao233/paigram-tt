@@ -16,7 +16,7 @@ import { renderMessageSummary } from './helpers/renderMessageText';
 import renderText from './helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Link from '../ui/Link';
 import Media from './Media';
@@ -41,7 +41,7 @@ type ApiWebPageWithFormatted =
 const WebLink: FC<OwnProps> = ({
   message, senderTitle, isProtected, observeIntersection, onMessageClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   let linkData: ApiWebPageWithFormatted | undefined = getMessageWebPage(message);
 

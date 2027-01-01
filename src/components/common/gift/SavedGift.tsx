@@ -14,7 +14,7 @@ import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
 import useFlag from '../../../hooks/useFlag';
 import { type ObserveFn, useOnIntersect } from '../../../hooks/useIntersectionObserver';
 import useLastCallback from '../../../hooks/useLastCallback';
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 
 import Menu from '../../ui/Menu';
 import AnimatedIconFromSticker from '../AnimatedIconFromSticker';
@@ -61,7 +61,7 @@ const SavedGift = ({
 
   const [shouldPlay, play] = useFlag();
 
-  const oldLang = useOldLang();
+  const lang = useLang();
 
   const canManage = peerId === currentUserId || hasAdminRights;
 
@@ -146,7 +146,7 @@ const SavedGift = ({
       {totalIssued && (
         <GiftRibbon
           color="blue"
-          text={oldLang('Gift2Limited1OfRibbon', formatIntegerCompact(totalIssued))}
+          text={lang('Gift2Limited1OfRibbon', { count: formatIntegerCompact(totalIssued) })}
         />
       )}
       {contextMenuAnchor !== undefined && (

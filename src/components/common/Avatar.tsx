@@ -8,6 +8,7 @@ import type {
 } from '../../api/types';
 import type { ObserveFn } from '../../hooks/useIntersectionObserver';
 import type { CustomPeer, StoryViewerOrigin } from '../../types';
+import type { RegularLangKey } from '../../types/language';
 import { ApiMediaFormat } from '../../api/types';
 
 import { IS_TEST } from '../../config';
@@ -36,7 +37,7 @@ import { useFastClick } from '../../hooks/useFastClick';
 import useLastCallback from '../../hooks/useLastCallback';
 import useMedia from '../../hooks/useMedia';
 import useMediaTransitionDeprecated from '../../hooks/useMediaTransitionDeprecated';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import OptimizedVideo from '../ui/OptimizedVideo';
 import AvatarStoryCircle from './AvatarStoryCircle';
@@ -188,7 +189,7 @@ const Avatar: FC<OwnProps> = ({
     }
   });
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   let content: TeactNode | undefined;
   const author = user ? getUserFullName(user) : (chat ? getChatTitle(lang, chat) : text);
@@ -235,7 +236,7 @@ const Avatar: FC<OwnProps> = ({
     const title = getChatTitle(lang, chat);
     content = title && getFirstLetters(title, isUserId(chat.id) ? 2 : 1);
   } else if (isCustomPeer) {
-    const title = peer.title || lang(peer.titleKey!);
+    const title = peer.title || lang(peer.titleKey! as RegularLangKey);
     content = title && getFirstLetters(title, 1);
   } else if (text) {
     content = getFirstLetters(text, 2);

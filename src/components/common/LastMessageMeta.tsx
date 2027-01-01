@@ -5,7 +5,7 @@ import type { ApiMessage, ApiMessageOutgoingStatus } from '../../api/types';
 import buildClassName from '../../util/buildClassName';
 import { formatPastTimeShort } from '../../util/dates/dateFormat';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import MessageOutgoingStatus from './MessageOutgoingStatus';
 
@@ -21,7 +21,7 @@ type OwnProps = {
 const LastMessageMeta = ({
   className, message, outgoingStatus, draftDate,
 }: OwnProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const shouldUseDraft = draftDate && draftDate > message.date;
   return (

@@ -40,6 +40,7 @@ import type {
   MessageListType,
   ThreadId,
 } from '../../types';
+import type { LangKey } from '../../types/language';
 import { MAIN_THREAD_ID } from '../../api/types';
 
 import {
@@ -131,7 +132,6 @@ import useFlag from '../../hooks/useFlag';
 import useGetSelectionRange from '../../hooks/useGetSelectionRange';
 import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useSchedule from '../../hooks/useSchedule';
 import useSendMessageAction from '../../hooks/useSendMessageAction';
@@ -422,7 +422,6 @@ const Composer: FC<OwnProps & StateProps> = ({
     updateChatSilentPosting,
   } = getActions();
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   // eslint-disable-next-line no-null/no-null
@@ -794,21 +793,21 @@ const Composer: FC<OwnProps & StateProps> = ({
     const notificationNumber = customEmojiNotificationNumber.current;
     if (!notificationNumber) {
       showNotification({
-        message: oldLang('UnlockPremiumEmojiHint'),
+        message: lang('UnlockPremiumEmojiHint'),
         action: {
           action: 'openPremiumModal',
           payload: { initialSection: 'animated_emoji' },
         },
-        actionText: oldLang('PremiumMore'),
+        actionText: lang('PremiumMore'),
       });
     } else {
       showNotification({
-        message: oldLang('UnlockPremiumEmojiHint2'),
+        message: lang('UnlockPremiumEmojiHint2'),
         action: {
           action: 'openChat',
           payload: { id: currentUserId, shouldReplaceHistory: true },
         },
-        actionText: oldLang('Open'),
+        actionText: lang('Open'),
       });
     }
     customEmojiNotificationNumber.current = Number(!notificationNumber);
@@ -919,7 +918,7 @@ const Composer: FC<OwnProps & StateProps> = ({
           : slowMode.seconds - secondsSinceLastMessage!;
         showDialog({
           data: {
-            message: oldLang('SlowModeHint', formatMediaDuration(secondsRemaining)),
+            message: lang('SlowModeHint', { time: formatMediaDuration(secondsRemaining) }),
             isSlowMode: true,
             hasErrorKey: false,
           },
@@ -1504,7 +1503,7 @@ const Composer: FC<OwnProps & StateProps> = ({
         if (areVoiceMessagesNotAllowed) {
           if (!canSendVoiceByPrivacy) {
             showNotification({
-              message: oldLang('VoiceMessagesRestrictedByPrivacy', chat?.title),
+              message: lang('VoiceMessagesRestrictedByPrivacy', { user: chat?.title }),
             });
           } else if (!canSendVoices) {
             showAllowedMessageTypesNotification({ chatId });
@@ -1541,17 +1540,17 @@ const Composer: FC<OwnProps & StateProps> = ({
   const scheduledMaxDate = new Date();
   scheduledMaxDate.setFullYear(scheduledMaxDate.getFullYear() + 1);
 
-  let sendButtonAriaLabel = 'SendMessage';
+  let sendButtonAriaLabel: LangKey = 'SendMessage';
   switch (mainButtonState) {
     case MainButtonState.Forward:
       sendButtonAriaLabel = 'Forward';
       break;
     case MainButtonState.Edit:
-      sendButtonAriaLabel = 'Save edited message';
+      sendButtonAriaLabel = 'EditMessageAriaLabel';
       break;
     case MainButtonState.Record:
       sendButtonAriaLabel = !canAttachMedia
-        ? 'Conversation.DefaultRestrictedMedia'
+        ? 'ConversationDefaultRestrictedMedia'
         : 'AccDescrVoiceMessage';
   }
 
@@ -1840,7 +1839,7 @@ const Composer: FC<OwnProps & StateProps> = ({
                   round
                   color="translucent"
                   onClick={isSendAsMenuOpen ? closeSendAsMenu : handleSendAsMenuOpen}
-                  ariaLabel={oldLang('SendMessageAsTitle')}
+                  ariaLabel={lang('SendMessageAsTitle')}
                   className={buildClassName(
                     'send-as-button',
                     'composer-action-button',
@@ -2043,7 +2042,7 @@ const Composer: FC<OwnProps & StateProps> = ({
           className={buildClassName('view-once', isViewOnceEnabled && 'active')}
           round
           color="secondary"
-          ariaLabel={oldLang('Chat.PlayOnceVoiceMessageTooltip')}
+          ariaLabel={lang('ChatPlayOnceVoiceMessageTooltip')}
           onClick={toogleViewOnceEnabled}
         >
           <Icon name="view-once" />
@@ -2069,7 +2068,7 @@ const Composer: FC<OwnProps & StateProps> = ({
           onClick={handleLikeStory}
           onContextMenu={handleStoryPickerContextMenu}
           onMouseDown={handleBeforeStoryPickerContextMenu}
-          ariaLabel={oldLang('AccDescrLike')}
+          ariaLabel={lang('AccDescrLike')}
           ref={storyReactionRef}
         >
           {sentStoryReaction && (
@@ -2098,7 +2097,7 @@ const Composer: FC<OwnProps & StateProps> = ({
         disabled={areVoiceMessagesNotAllowed}
         allowDisabledClick
         noFastClick
-        ariaLabel={oldLang(sendButtonAriaLabel)}
+        ariaLabel={lang(sendButtonAriaLabel)}
         onClick={mainButtonHandler}
         onContextMenu={
           mainButtonState === MainButtonState.Send && canShowCustomSendMenu ? handleContextMenu : undefined

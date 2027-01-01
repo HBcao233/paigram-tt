@@ -10,7 +10,7 @@ import {
   isUsernameValid, MAX_USERNAME_LENGTH, MIN_UPDATE_USERNAME_LENGTH, USERNAME_REGEX,
 } from '../../util/username';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import InputText from '../ui/InputText';
@@ -39,8 +39,7 @@ const UsernameInput: FC<OwnProps> = ({
   const { checkUsername, checkPublicLink } = getActions();
   const [username, setUsername] = useState(currentUsername || '');
 
-  const lang = useOldLang();
-  const langPrefix = asLink ? 'SetUrl' : 'Username';
+  const lang = useLang();
   const label = asLink ? lang('SetUrlPlaceholder') : lang('Username');
 
   const previousIsUsernameAvailable = usePreviousDeprecated(isUsernameAvailable);
@@ -54,13 +53,13 @@ const UsernameInput: FC<OwnProps> = ({
     }
 
     if (username.length < MIN_UPDATE_USERNAME_LENGTH) {
-      return [undefined, lang(`${langPrefix}InvalidShort`)];
+      return [undefined, lang(asLink ? 'SetUrlShort' : 'UsernameShort')];
     }
     if (username.length > MAX_USERNAME_LENGTH) {
-      return [undefined, lang(`${langPrefix}InvalidLong`)];
+      return [undefined, lang(asLink ? 'SetUrlLong' : 'UsernameLong')];
     }
     if (!USERNAME_REGEX.test(username)) {
-      return [undefined, lang(`${langPrefix}Invalid`)];
+      return [undefined, lang(asLink ? 'SetUrlInvalid' : 'UsernameInvalid')];
     }
 
     if (renderingIsUsernameAvailable === undefined || isChecking) {
@@ -69,10 +68,14 @@ const UsernameInput: FC<OwnProps> = ({
 
     // Variable `isUsernameAvailable` is initialized with `undefined`, so a strict false check is required
     return [
-      renderingIsUsernameAvailable ? lang(`${langPrefix}Available`, label) : undefined,
-      renderingIsUsernameAvailable === false ? lang(`${langPrefix}InUse`) : undefined,
+      renderingIsUsernameAvailable
+        ? lang(asLink ? 'SetUrlAvailable' : 'UsernameAvailable', asLink ? { url: label } : { username: label })
+        : undefined,
+      renderingIsUsernameAvailable === false
+        ? lang(asLink ? 'SetUrlInUse' : 'UsernameInUse')
+        : undefined,
     ];
-  }, [username, renderingIsUsernameAvailable, isChecking, lang, langPrefix, label]);
+  }, [asLink, username, renderingIsUsernameAvailable, isChecking, lang, label]);
 
   useEffect(() => {
     setUsername(currentUsername || '');

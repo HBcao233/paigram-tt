@@ -20,7 +20,7 @@ import { useIsIntersecting } from '../../hooks/useIntersectionObserver';
 import useLastCallback from '../../hooks/useLastCallback';
 import useMedia from '../../hooks/useMedia';
 import useMediaWithLoadProgress from '../../hooks/useMediaWithLoadProgress';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Checkbox from '../ui/Checkbox';
 import ConfirmDialog from '../ui/ConfirmDialog';
@@ -79,7 +79,7 @@ const Document = ({
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
   const [isSvgDialogOpen, openSvgDialog, closeSvgDialog] = useFlag();
   const [shouldNotWarnAboutSvg, setShouldNotWarnAboutSvg] = useState(false);
 
@@ -194,11 +194,11 @@ const Document = ({
         onClose={closeSvgDialog}
         confirmHandler={handleSvgConfirm}
       >
-        {lang('lng_launch_svg_warning')}
+        {lang('LaunchSvgWarning')}
         <Checkbox
           className="dialog-checkbox"
           checked={shouldNotWarnAboutSvg}
-          label={lang('lng_launch_exe_dont_ask')}
+          label={lang('LaunchExeDontAsk')}
           onCheck={setShouldNotWarnAboutSvg}
         />
       </ConfirmDialog>

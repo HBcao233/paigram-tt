@@ -12,7 +12,7 @@ import { selectPeer, selectUser } from '../../global/selectors';
 import buildClassName from '../../util/buildClassName';
 import { getPeerColorClass } from './helpers/peerColor';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Avatar from './Avatar';
 import FullNameTitle from './FullNameTitle';
@@ -63,7 +63,7 @@ const PeerChip = <T,>({
   onClick,
   itemClassName,
 }: OwnProps<T> & StateProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const apiPeer = mockPeer || peer;
   const anyPeer = customPeer || apiPeer;

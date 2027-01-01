@@ -8,7 +8,7 @@ import type { IconName } from '../../types/icons';
 import buildClassName from '../../util/buildClassName';
 import buildStyle from '../../util/buildStyle';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import useResizeObserver from '../../hooks/useResizeObserver';
 
 import Icon from './icons/Icon';
@@ -34,7 +34,7 @@ const PremiumProgress: FC<OwnProps> = ({
   isPrimary,
   className,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   // eslint-disable-next-line no-null/no-null
   const floatingBadgeRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null

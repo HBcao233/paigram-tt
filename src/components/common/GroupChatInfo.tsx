@@ -28,7 +28,7 @@ import { REM } from './helpers/mediaDimensions';
 import renderText from './helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Transition from '../ui/Transition';
 import Avatar from './Avatar';
@@ -113,7 +113,7 @@ const GroupChatInfo: FC<OwnProps & StateProps> = ({
     loadMoreProfilePhotos,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const isSuperGroup = chat && isChatSuperGroup(chat);
   const isTopic = Boolean(chat?.isForum && threadInfo && topic);
@@ -181,7 +181,7 @@ const GroupChatInfo: FC<OwnProps & StateProps> = ({
             activeKey={messagesCount !== undefined ? 1 : 2}
             className="message-count-transition"
           >
-            {messagesCount !== undefined && lang('messages', messagesCount, 'i')}
+            {messagesCount !== undefined && lang('Messages', { count: messagesCount }, { pluralValue: messagesCount })}
           </Transition>
         </span>
       );
@@ -194,7 +194,9 @@ const GroupChatInfo: FC<OwnProps & StateProps> = ({
     }
 
     const groupStatus = getGroupStatus(lang, chat);
-    const onlineStatus = onlineCount ? `, ${lang('OnlineCount', onlineCount, 'i')}` : undefined;
+    const onlineStatus = onlineCount
+      ? `, ${lang('OnlineCount', { count: onlineCount }, { pluralValue: onlineCount })}`
+      : undefined;
 
     return (
       <span className="status">

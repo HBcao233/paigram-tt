@@ -10,7 +10,7 @@ import { LOCAL_TGS_URLS } from './helpers/animatedAssets';
 import renderText from './helpers/renderText';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Modal, { ANIMATION_DURATION } from '../ui/Modal';
@@ -32,7 +32,7 @@ type StateProps = {
 const CLOSE_ANIMATION_DURATION = ANIMATION_DURATION + ANIMATION_END_DELAY;
 
 const PrivacySettingsNoticeModal = ({ isOpen, isReadDate, user }: OwnProps & StateProps) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const {
     updateGlobalPrivacySettings,
     openPremiumModal,
@@ -104,7 +104,7 @@ const PrivacySettingsNoticeModal = ({ isOpen, isReadDate, user }: OwnProps & Sta
           {renderText(
             lang(
               isReadDate ? 'PremiumReadText1' : 'PremiumLastSeenText1Locked',
-              userName,
+              { user: userName },
             ),
             ['simple_markdown'],
           )}
@@ -120,7 +120,7 @@ const PrivacySettingsNoticeModal = ({ isOpen, isReadDate, user }: OwnProps & Sta
         <h2 className={styles.header}>{lang('PremiumReadHeader2')}</h2>
         <p className={styles.desc}>
           {renderText(
-            lang(isReadDate ? 'PremiumReadText2' : 'PremiumLastSeenText2', userName),
+            lang(isReadDate ? 'PremiumReadText2' : 'PremiumLastSeenText2', { user: userName }),
             ['simple_markdown'],
           )}
         </p>

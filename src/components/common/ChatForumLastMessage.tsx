@@ -18,7 +18,7 @@ import renderText from './helpers/renderText';
 
 import { getIsMobile } from '../../hooks/useAppLayout';
 import { useFastClick } from '../../hooks/useFastClick';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import TopicIcon from './TopicIcon';
 
@@ -47,7 +47,7 @@ const ChatForumLastMessage: FC<OwnProps> = ({
   // eslint-disable-next-line no-null/no-null
   const mainColumnRef = useRef<HTMLDivElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [lastActiveTopic, ...otherTopics] = useMemo(() => {
     if (!topics) {

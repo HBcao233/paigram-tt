@@ -17,7 +17,7 @@ import {
 import { selectIsChatWithSelf, selectUser } from '../../global/selectors';
 import renderText from './helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
@@ -70,7 +70,7 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
     blockUser,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
   const chatTitle = getChatTitle(lang, chat);
 
   const handleDeleteForAll = useCallback(() => {
@@ -148,7 +148,7 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
     }
 
     if (isBasicGroup || isSuperGroup) {
-      return 'Group.LeaveGroup';
+      return 'GroupLeaveGroup';
     }
 
     return 'DeleteChatUser';
@@ -159,7 +159,7 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
       return (
         <p>
           {renderText(
-            isChatWithSelf ? lang('ClearHistoryMyNotesMessage') : lang('ClearHistoryMessageSingle', chatTitle),
+            isChatWithSelf ? lang('ClearHistoryMyNotesMessage') : lang('ClearHistoryMessageSingle', { chat: chatTitle }),
             ['simple_markdown', 'emoji'],
           )}
         </p>
@@ -168,16 +168,18 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
     if (isChannel && chat.isCreator) {
       return (
         <p>
-          {renderText(lang('ChatList.DeleteAndLeaveGroupConfirmation', chatTitle), ['simple_markdown', 'emoji'])}
+          {renderText(lang('ChatListDeleteAndLeaveGroupConfirmation', { chat: chatTitle }), ['simple_markdown', 'emoji'])}
         </p>
       );
     }
 
     if ((isChannel && !chat.isCreator) || isBasicGroup || isSuperGroup) {
-      return <p>{renderText(lang('ChannelLeaveAlertWithName', chatTitle), ['simple_markdown', 'emoji'])}</p>;
+      return <p>{renderText(lang('ChannelLeaveAlertWithName', { chat: chatTitle }), ['simple_markdown', 'emoji'])}</p>;
     }
 
-    return <p>{renderText(lang('ChatList.DeleteChatConfirmation', contactName), ['simple_markdown', 'emoji'])}</p>;
+    return <p>
+      {renderText(lang('ChatListDeleteChatConfirmation', { chat: contactName }), ['simple_markdown', 'emoji'])}
+    </p>;
   }
 
   function renderActionText() {
@@ -189,14 +191,14 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
       return 'LeaveChannel';
     }
     if (isChannel && chat.isCreator) {
-      return 'Chat.Input.Delete';
+      return 'ChatInputDelete';
     }
 
     if (isBasicGroup || isSuperGroup) {
-      return 'Group.LeaveGroup';
+      return 'GroupLeaveGroup';
     }
 
-    return canDeleteForAll ? 'ChatList.DeleteForCurrentUser' : 'Delete';
+    return canDeleteForAll ? 'ChatListDeleteForCurrentUser' : 'Delete';
   }
 
   return (
@@ -216,7 +218,7 @@ const DeleteChatModal: FC<OwnProps & StateProps> = ({
         )}
         {canDeleteForAll && (
           <Button color="danger" className="confirm-dialog-button" isText onClick={handleDeleteForAll}>
-            {contactName ? renderText(lang('ChatList.DeleteForEveryone', contactName)) : lang('DeleteForAll')}
+            {contactName ? renderText(lang('ChatListDeleteForEveryone', { user: contactName })) : lang('DeleteForAll')}
           </Button>
         )}
         {!isPrivateChat && chat.isCreator && !isSavedDialog && (

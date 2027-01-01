@@ -13,7 +13,7 @@ import buildClassName from '../../util/buildClassName';
 
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import Modal from '../ui/Modal';
@@ -36,7 +36,7 @@ const CustomEmojiSetsModal: FC<OwnProps & StateProps> = ({
   onClose,
 }) => {
   const { openStickerSet } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
 
   const customEmojiSets = useMemo(() => {
     return customEmojiSetIds?.map((id) => getGlobal().stickers.setsById[id]);
@@ -63,7 +63,7 @@ const CustomEmojiSetsModal: FC<OwnProps & StateProps> = ({
       className={styles.root}
       onClose={onClose}
       hasCloseButton
-      title={lang('lng_custom_emoji_used_sets')}
+      title={lang('CustomEmojiUsedSets')}
     >
       <div className={buildClassName(styles.sets, 'custom-scroll')} ref={customEmojiModalRef} teactFastList>
         {renderingCustomEmojiSets?.map((customEmojiSet) => {

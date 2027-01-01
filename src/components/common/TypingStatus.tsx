@@ -3,12 +3,13 @@ import React, { memo } from '../../lib/teact/teact';
 import { withGlobal } from '../../global';
 
 import type { ApiTypingStatus, ApiUser } from '../../api/types';
+import type { RegularLangKey } from '../../types/language';
 
 import { getUserFirstOrLastName } from '../../global/helpers';
 import { selectUser } from '../../global/selectors';
 import renderText from './helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import DotAnimation from './DotAnimation';
 
@@ -23,9 +24,9 @@ type StateProps = {
 };
 
 const TypingStatus: FC<OwnProps & StateProps> = ({ typingStatus, typingUser }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   const typingUserName = typingUser && !typingUser.isSelf && getUserFirstOrLastName(typingUser);
-  const content = lang(typingStatus.action)
+  const content = lang(typingStatus.action as RegularLangKey)
     // Fix for translation "{user} is typing"
     .replace('{user}', '')
     .replace('{emoji}', typingStatus.emoji || '').trim();

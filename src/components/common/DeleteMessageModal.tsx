@@ -37,7 +37,6 @@ import renderText from './helpers/renderText';
 
 import useLang from '../../hooks/useLang';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useManagePermissions from '../right/hooks/useManagePermissions';
 
@@ -109,7 +108,6 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
 
   const prevIsOpen = usePreviousDeprecated(isOpen);
 
-  const oldLang = useOldLang();
   const lang = useLang();
 
   const {
@@ -181,44 +179,44 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
     return [
       {
         value: messageIds && peerList.length >= 2 ? 'spam' : peerList?.[0]?.id,
-        label: oldLang('ReportSpamTitle'),
+        label: lang('ReportSpamTitle'),
         nestedOptions: messageIds && peerList.length >= 2 ? [
           ...buildNestedOptionListWithAvatars().filter((opt) => opt.value !== linkedChatId
             && opt.value !== currentUserId),
         ] : undefined,
       },
     ];
-  }, [messageIds, peerList, oldLang, linkedChatId, currentUserId]);
+  }, [messageIds, peerList, lang, linkedChatId, currentUserId]);
 
   const ACTION_DELETE_OPTION: IRadioOption[] = useMemo(() => {
     return [
       {
         value: messageIds && peerList.length >= 2 ? 'delete_all' : peerList?.[0]?.id,
         label: messageIds && peerList.length >= 2
-          ? oldLang('DeleteAllFromUsers')
-          : oldLang('DeleteAllFrom', Object.values(peerNames)[0]),
+          ? lang('DeleteAllFromUsers')
+          : lang('DeleteAllFrom', { user: Object.values(peerNames)[0] }),
         nestedOptions: messageIds && peerList.length >= 2 ? [
           ...buildNestedOptionListWithAvatars().filter((opt) => opt.value !== linkedChatId
             && opt.value !== currentUserId),
         ] : undefined,
       },
     ];
-  }, [messageIds, peerList, oldLang, peerNames, linkedChatId, currentUserId]);
+  }, [messageIds, peerList, lang, peerNames, linkedChatId, currentUserId]);
 
   const ACTION_BAN_OPTION: IRadioOption[] = useMemo(() => {
     return [
       {
         value: messageIds && peerList.length >= 2 ? 'ban' : peerList?.[0]?.id,
         label: messageIds && peerList.length >= 2
-          ? (isAdditionalOptionsVisible ? oldLang('DeleteRestrictUsers') : oldLang('DeleteBanUsers'))
-          : (isAdditionalOptionsVisible ? oldLang('KickFromSupergroup')
-            : oldLang('DeleteBan', Object.values(peerNames)[0])),
+          ? (isAdditionalOptionsVisible ? lang('DeleteRestrictUsers') : lang('DeleteBanUsers'))
+          : (isAdditionalOptionsVisible ? lang('KickFromSupergroup')
+            : lang('DeleteBan', { user: Object.values(peerNames)[0] })),
         nestedOptions: messageIds && peerList.length >= 2 ? [
           ...buildNestedOptionListWithAvatars(),
         ] : undefined,
       },
     ];
-  }, [isAdditionalOptionsVisible, oldLang, messageIds, peerList, peerNames]);
+  }, [isAdditionalOptionsVisible, lang, messageIds, peerList, peerNames]);
 
   const toggleAdditionalOptions = useLastCallback(() => {
     setIsAdditionalOptionsVisible((prev) => !prev);
@@ -344,7 +342,7 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
     return (
       <div
         className={shouldShowOption && styles.container}
-        dir={oldLang.isRtl ? 'rtl' : undefined}
+        dir={lang.isRtl ? 'rtl' : undefined}
       >
         {shouldShowOption && (
           <AvatarList
@@ -353,7 +351,9 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
           />
         )}
         <h3 className={buildClassName(shouldShowOption ? styles.title : styles.singleTitle)}>
-          {oldLang('Chat.DeleteMessagesConfirmation', messageIds?.length)}
+          {messageIds && messageIds.length > 1
+            ? lang('AreYouSureDeleteFewMessages')
+            : lang('AreYouSureDeleteSingleMessage')}
         </h3>
       </div>
     );
@@ -394,7 +394,7 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
         isAdditionalOptionsVisible && styles.restrictionContainerOpen)}
       >
         <h3 className={buildClassName(styles.actionTitle, styles.restrictionTitle)}>
-          {oldLang('UserRestrictionsCanDoUsers', peerList.length)}
+          {lang('UserRestrictionsCanDoUsers', { count: peerList.length }, { pluralValue: peerList.length })}
         </h3>
         <PermissionCheckboxList
           withCheckbox
@@ -423,7 +423,7 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
         {renderHeader()}
         {shouldShowOption && (
           <>
-            <p className={styles.actionTitle}>{oldLang('DeleteAdditionalActions')}</p>
+            <p className={styles.actionTitle}>{lang('DeleteAdditionalActions')}</p>
             {renderAdditionalActionOptions()}
             {renderPartiallyRestrictedUser()}
             {
@@ -433,7 +433,7 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
                   buttonClassName={styles.button}
                   onClick={toggleAdditionalOptions}
                 >
-                  {oldLang(isAdditionalOptionsVisible ? 'DeleteToggleBanUsers' : 'DeleteToggleRestrictUsers')}
+                  {lang(isAdditionalOptionsVisible ? 'DeleteToggleBanUsers' : 'DeleteToggleRestrictUsers')}
                   <Icon
                     name={isAdditionalOptionsVisible ? 'up' : 'down'}
                     className={buildClassName(styles.button, 'ml-2')}
@@ -449,18 +449,18 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
               ? lang('AreYouSureDeleteFewMessages') : lang('AreYouSureDeleteSingleMessage')}
             </p>
             {willDeleteForCurrentUserOnly && (
-              <p>{oldLang('lng_delete_for_me_chat_hint', 1, 'i')}</p>
+              <p>{lang('DeleteForMeChatHint', undefined, { pluralValue: 1 })}</p>
             )}
             {willDeleteForAll && (
-              <p>{oldLang('lng_delete_for_everyone_hint', 1, 'i')}</p>
+              <p>{lang('DeleteForEveryoneHint', undefined, { pluralValue: 1 })}</p>
             )}
           </>
         )}
         {canDeleteForAll && (
           <Checkbox
             className="dialog-checkbox"
-            label={contactName ? renderText(oldLang('DeleteMessagesOptionAlso', contactName))
-              : oldLang('Conversation.DeleteMessagesForEveryone')}
+            label={contactName ? renderText(lang('DeleteMessagesOptionAlso', { user: contactName }))
+              : lang('ConversationDeleteMessagesForEveryone')}
             checked={shouldDeleteForAll}
             onCheck={setShouldDeleteForAll}
           />
@@ -469,9 +469,9 @@ const DeleteMessageModal: FC<OwnProps & StateProps> = ({
           isMediaDropdownOpen ? styles.dialogButtons : styles.proceedButtons)}
         >
           <Button color="danger" className="confirm-dialog-button" isText onClick={handleDeleteMessageList}>
-            {shouldShowOption ? oldLang('DeleteProceedBtn') : lang('Delete')}
+            {shouldShowOption ? lang('DeleteProceedBtn') : lang('Delete')}
           </Button>
-          <Button className="confirm-dialog-button" isText onClick={onCloseHandler}>{oldLang('Cancel')}</Button>
+          <Button className="confirm-dialog-button" isText onClick={onCloseHandler}>{lang('Cancel')}</Button>
         </div>
       </div>
     </Modal>

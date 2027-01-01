@@ -8,7 +8,7 @@ import { CHAT_HEIGHT_PX, STICKER_SIZE_GENERAL_SETTINGS } from '../../config';
 import buildClassName from '../../util/buildClassName';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import StickerSetCover from '../middle/composer/StickerSetCover';
 import Button from '../ui/Button';
@@ -32,7 +32,7 @@ const StickerSetCard: FC<OwnProps> = ({
   observeIntersection,
   onClick,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   const firstSticker = stickerSet?.stickers?.[0];
 
@@ -87,7 +87,9 @@ const StickerSetCard: FC<OwnProps> = ({
       {renderPreview()}
       <div className="multiline-item">
         <div className="title">{stickerSet.title}</div>
-        <div className="subtitle">{lang('StickerPack.StickerCount', stickerSet.count, 'i')}</div>
+        <div className="subtitle">
+          {lang('StickerPackStickerCount', { count: stickerSet.count }, { pluralValue: stickerSet.count })}
+        </div>
       </div>
     </ListItem>
   );

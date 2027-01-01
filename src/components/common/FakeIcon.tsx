@@ -3,7 +3,7 @@ import React, { memo } from '../../lib/teact/teact';
 
 import type { ApiFakeType } from '../../api/types';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import './FakeIcon.scss';
 
@@ -14,7 +14,7 @@ type OwnProps = {
 const FakeIcon: FC<OwnProps> = ({
   fakeType,
 }) => {
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <span className="FakeIcon">

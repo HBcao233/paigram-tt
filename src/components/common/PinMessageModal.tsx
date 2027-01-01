@@ -13,7 +13,7 @@ import {
 import { selectChat, selectIsChatWithSelf, selectUser } from '../../global/selectors';
 import renderText from './helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
@@ -62,7 +62,7 @@ const PinMessageModal: FC<OwnProps & StateProps> = ({
     onClose();
   }, [chatId, messageId, onClose]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   function renderMessage() {
     if (isChannel) {
@@ -91,8 +91,8 @@ const PinMessageModal: FC<OwnProps & StateProps> = ({
         {canPinForAll && (
           <Button className="confirm-dialog-button" isText onClick={handlePinMessageForAll}>
             {contactName
-              ? renderText(lang('Conversation.PinMessagesFor', contactName))
-              : lang('Conversation.PinMessageAlert.PinAndNotifyMembers')}
+              ? renderText(lang('ConversationPinMessagesFor', { user: contactName }))
+              : lang('ConversationPinMessageAlertPinAndNotifyMembers')}
           </Button>
         )}
         <Button className="confirm-dialog-button" isText onClick={onClose}>{lang('Cancel')}</Button>

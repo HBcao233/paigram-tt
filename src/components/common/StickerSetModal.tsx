@@ -27,7 +27,7 @@ import renderText from './helpers/renderText';
 
 import useAppLayout from '../../hooks/useAppLayout';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import useSchedule from '../../hooks/useSchedule';
 import useScrolledState from '../../hooks/useScrolledState';
@@ -88,7 +88,7 @@ const StickerSetModal: FC<OwnProps & StateProps> = ({
   // eslint-disable-next-line no-null/no-null
   const sharedCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { isMobile } = useAppLayout();
 
@@ -164,13 +164,11 @@ const StickerSetModal: FC<OwnProps & StateProps> = ({
   const renderButtonText = () => {
     if (!renderingStickerSet) return lang('Loading');
 
-    const suffix = isEmoji ? 'Emoji' : 'Sticker';
+    const key = isAdded
+      ? (isEmoji ? 'StickerPackRemoveEmojiCount' : 'StickerPackRemoveStickerCount')
+      : (isEmoji ? 'StickerPackAddEmojiCount' : 'StickerPackAddStickerCount');
 
-    return lang(
-      isAdded ? `StickerPack.Remove${suffix}Count` : `StickerPack.Add${suffix}Count`,
-      renderingStickerSet.count,
-      'i',
-    );
+    return lang(key, { count: renderingStickerSet.count }, { pluralValue: renderingStickerSet.count });
   };
 
   const MoreMenuButton: FC<{ onTrigger: () => void; isOpen?: boolean }> = useMemo(() => {

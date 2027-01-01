@@ -16,7 +16,7 @@ import useDynamicColorListener from '../../hooks/stickers/useDynamicColorListene
 import useContextMenuHandlers from '../../hooks/useContextMenuHandlers';
 import { useIsIntersecting } from '../../hooks/useIntersectionObserver';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Menu from '../ui/Menu';
@@ -59,12 +59,12 @@ type OwnProps<T> = {
 };
 
 const contentForStatusMenuContext = [
-  { title: 'SetTimeoutFor.Hours', value: 1, arg: 3600 },
-  { title: 'SetTimeoutFor.Hours', value: 2, arg: 7200 },
-  { title: 'SetTimeoutFor.Hours', value: 8, arg: 28800 },
-  { title: 'SetTimeoutFor.Days', value: 1, arg: 86400 },
-  { title: 'SetTimeoutFor.Days', value: 2, arg: 172800 },
-];
+  { title: 'Hours', value: 1, arg: 3600 },
+  { title: 'Hours', value: 2, arg: 7200 },
+  { title: 'Hours', value: 8, arg: 28800 },
+  { title: 'Days', value: 1, arg: 86400 },
+  { title: 'Days', value: 2, arg: 172800 },
+] as const;
 
 const StickerButton = <T extends number | ApiSticker | ApiBotInlineMediaResult | undefined = undefined>({
   sticker,
@@ -101,7 +101,7 @@ const StickerButton = <T extends number | ApiSticker | ApiBotInlineMediaResult |
   const ref = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line no-null/no-null
   const menuRef = useRef<HTMLDivElement>(null);
-  const lang = useOldLang();
+  const lang = useLang();
   const hasCustomColor = sticker.shouldUseTextColor;
   const customColor = useDynamicColorListener(ref, undefined, !hasCustomColor);
 
@@ -225,7 +225,7 @@ const StickerButton = <T extends number | ApiSticker | ApiBotInlineMediaResult |
       contentForStatusMenuContext.forEach((item) => {
         items.push(
           <MenuItem onClick={handleEmojiStatusExpiresClick} clickArg={item.arg}>
-            {lang(item.title, item.value, 'i')}
+            {lang(item.title, { count: item.value }, { pluralValue: item.value })}
           </MenuItem>,
         );
       });
@@ -236,7 +236,7 @@ const StickerButton = <T extends number | ApiSticker | ApiBotInlineMediaResult |
     if (onUnfaveClick) {
       items.push(
         <MenuItem icon="favorite" onClick={handleContextUnfave}>
-          {lang('Stickers.RemoveFromFavorites')}
+          {lang('StickersRemoveFromFavorites')}
         </MenuItem>,
       );
     }
@@ -244,7 +244,7 @@ const StickerButton = <T extends number | ApiSticker | ApiBotInlineMediaResult |
     if (onFaveClick) {
       items.push(
         <MenuItem icon="favorite" onClick={handleContextFave}>
-          {lang('Stickers.AddToFavorites')}
+          {lang('StickersAddToFavorites')}
         </MenuItem>,
       );
     }

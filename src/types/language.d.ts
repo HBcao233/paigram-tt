@@ -1891,6 +1891,80 @@ export interface LangPair {
   'BotCloseWarning': undefined;
   'BotCloseWarningSure': undefined;
   'BotRemoveFromMenuTitle': undefined;
+  'MyNotes': undefined;
+  'AnonymousForward': undefined;
+  'RepliesTitle': undefined;
+  'VerifyCodesNotifications': undefined;
+  'AreYouSure': undefined;
+  'PreviewDeletePhoto': undefined;
+  'ChatInputDelete': undefined;
+  'StickersCopy': undefined;
+  'PopularReactions': undefined;
+  'PremiumPreviewTags': undefined;
+  'StatusHiddenShow': undefined;
+  'UserInfoCustomPhoto': undefined;
+  'UserInfoCustomVideo': undefined;
+  'UserInfoPublicPhoto': undefined;
+  'UserInfoPublicVideo': undefined;
+  'GroupInfoLabelOwner': undefined;
+  'GroupInfoLabelAdmin': undefined;
+  'ClearRecentReactionsAlertMessage': undefined;
+  'ClearRecentStickersAlertMessage': undefined;
+  'ClearHistoryMyNotesTitle': undefined;
+  'ClearHistoryTitleSingle2': undefined;
+  'ClearHistoryMyNotesMessage': undefined;
+  'SelectCountriesOK': undefined;
+  'BoostingSelectCountry': undefined;
+  'LaunchSvgWarning': undefined;
+  'LaunchExeDontAsk': undefined;
+  'ChatPlayOnceVoiceMessageTooltip': undefined;
+  'AccDescrLike': undefined;
+  'UnlockPremiumEmojiHint2': undefined;
+  'RestorePremiumEmoji': undefined;
+  'GroupEmoji': undefined;
+  'CustomEmojiUsedSets': undefined;
+  'UsernameDeactivateAlertTitle': undefined;
+  'UsernameDeactivateAlertText': undefined;
+  'UsernameDeactivateAlertHide': undefined;
+  'UsernameActivateAlertTitle': undefined;
+  'UsernameActivateAlertText': undefined;
+  'UsernameActivateAlertShow': undefined;
+  'UsernameCopied': undefined;
+  'UsernamesSubtitle': undefined;
+  'UsernamesEdit': undefined;
+  'UsernamesActive': undefined;
+  'UsernamesNonActive': undefined;
+  'UsernamesDescription': undefined;
+  'MonetizationInfoTONLink': undefined;
+  'RevenueSharingAdsUnderstood': undefined;
+  'FolderLinkScreenLinkActionShare': undefined;
+  'ChannelEarnLearnTitle': undefined;
+  'ChannelEarnLearnInSubtitle': undefined;
+  'ChannelEarnLearnInAbout': undefined;
+  'ChannelEarnLearnSplitSubtitle': undefined;
+  'ChannelEarnLearnOutSubtitle': undefined;
+  'ChannelEarnLearnOutAbout': undefined;
+  'MonetizationIntroSplitText': undefined;
+  'DeleteAdditionalActions': undefined;
+  'DeleteToggleBanUsers': undefined;
+  'DeleteToggleRestrictUsers': undefined;
+  'DeleteProceedBtn': undefined;
+  'ReportSpamTitle': undefined;
+  'DeleteRestrictUsers': undefined;
+  'DeleteBanUsers': undefined;
+  'KickFromSupergroup': undefined;
+  'DeleteAllFromUsers': undefined;
+  'PremiumReadSet': undefined;
+  'PremiumLastSeenSet': undefined;
+  'PremiumReadHeader1': undefined;
+  'PremiumLastSeenHeader1': undefined;
+  'PremiumReadButton1': undefined;
+  'PremiumLastSeenButton1': undefined;
+  'PremiumOr': undefined;
+  'PremiumReadHeader2': undefined;
+  'PremiumLastSeenButton2': undefined;
+  'Checking': undefined;
+  'Unlock': undefined;
 }
 
 export interface LangPairWithVariables<V extends unknown = LangVariable> {
@@ -3007,6 +3081,33 @@ export interface LangPairWithVariables<V extends unknown = LangVariable> {
   'BotRemoveFromMenu': {
     'user': V;
   };
+  'ClearHistoryMessageSingle': {
+    'chat': V;
+  };
+  'DeleteAllFrom': {
+    'user': V;
+  };
+  'DeleteBan': {
+    'user': V;
+  };
+  'DeleteMessagesOptionAlso': {
+    'user': V;
+  };
+  'PremiumReadText1': {
+    'user': V;
+  };
+  'PremiumLastSeenText1Locked': {
+    'user': V;
+  };
+  'PremiumReadText2': {
+    'user': V;
+  };
+  'PremiumLastSeenText2': {
+    'user': V;
+  };
+  'Gift2Limited1OfRibbon': {
+    'count': V;
+  };
 }
 
 export interface LangPairPlural {
@@ -3461,6 +3562,21 @@ export interface LangPairPluralWithVariables<V extends unknown = LangVariable> {
   'ProfileBirthdayTodayValueAge': {
     'date': V;
     'age': V;
+  };
+  'UserRestrictionsCanDoUsers': {
+    'count': V;
+  };
+  'BoostingSelectUpToWarningCountries': {
+    'count': V;
+  };
+  'EmojiCount': {
+    'count': V;
+  };
+  'StickerPackRemoveEmojiCount': {
+    'count': V;
+  };
+  'StickerPackAddEmojiCount': {
+    'count': V;
   };
 }
 export type RegularLangKey = keyof LangPair;

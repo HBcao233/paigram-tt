@@ -9,7 +9,7 @@ import type { ApiCountry } from '../../api/types';
 import buildClassName from '../../util/buildClassName';
 
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import Button from '../ui/Button';
@@ -36,7 +36,7 @@ const CountryPickerModal: FC<OwnProps> = ({
 }) => {
   const { showNotification } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const [selectedCountryIds, setSelectedCountryIds] = useState<string[]>([]);
   const prevSelectedCountryIds = usePreviousDeprecated(selectedCountryIds);
@@ -59,7 +59,11 @@ const CountryPickerModal: FC<OwnProps> = ({
   const handleSelectedIdsChange = useLastCallback((newSelectedIds: string[]) => {
     if (selectionLimit && newSelectedIds.length > selectionLimit) {
       showNotification({
-        message: lang('BoostingSelectUpToWarningCountries', selectionLimit),
+        message: lang(
+          'BoostingSelectUpToWarningCountries',
+          { count: selectionLimit },
+          { pluralValue: selectionLimit },
+        ),
       });
       return;
     }
@@ -112,7 +116,7 @@ const CountryPickerModal: FC<OwnProps> = ({
           size="smaller"
           onClick={handleSubmit}
         >
-          {lang('SelectCountries.OK')}
+          {lang('SelectCountriesOK')}
         </Button>
       </div>
     </Modal>

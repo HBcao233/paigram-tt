@@ -6,7 +6,7 @@ import type { ApiPhoto } from '../../api/types';
 
 import { isUserId } from '../../global/helpers';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import Modal from '../ui/Modal';
@@ -44,7 +44,7 @@ const DeleteProfilePhotoModal: FC<OwnProps> = ({
     onClose();
   }, [onConfirm, profileId, onClose, deleteProfilePhoto, photo, deleteChatPhoto]);
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   return (
     <Modal
@@ -56,7 +56,7 @@ const DeleteProfilePhotoModal: FC<OwnProps> = ({
     >
       <div className="dialog-buttons mt-2">
         <Button color="danger" className="confirm-dialog-button" isText onClick={handleDeletePhoto}>
-          {lang('Preview.DeletePhoto')}
+          {lang('PreviewDeletePhoto')}
         </Button>
         <Button className="confirm-dialog-button" isText onClick={onClose}>{lang('Cancel')}</Button>
       </div>

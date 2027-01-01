@@ -10,7 +10,7 @@ import buildClassName from '../../util/buildClassName';
 import { copyTextToClipboard } from '../../util/clipboard';
 import { isBetween } from '../../util/math';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 
 import ConfirmDialog from '../ui/ConfirmDialog';
@@ -45,7 +45,7 @@ const ManageUsernames: FC<OwnProps> = ({
     sortUsernames,
     sortChatUsernames,
   } = getActions();
-  const lang = useOldLang();
+  const lang = useLang();
   const [usernameForConfirm, setUsernameForConfirm] = useState<ApiUsername | undefined>();
 
   const usernameList = useMemo(() => usernames.map(({ username }) => username), [usernames]);
@@ -147,7 +147,7 @@ const ManageUsernames: FC<OwnProps> = ({
     <>
       <div className={styles.container}>
         <h4 className={styles.header} dir={lang.isRtl ? 'rtl' : undefined}>
-          {lang('lng_usernames_subtitle')}
+          {lang('UsernamesSubtitle')}
         </h4>
         <div className={styles.sortableContainer} style={`height: ${(usernames.length) * USERNAME_HEIGHT_PX}px`}>
           {usernames.map((usernameData, i) => {
@@ -155,8 +155,8 @@ const ManageUsernames: FC<OwnProps> = ({
             const draggedTop = (state.orderedUsernames?.indexOf(usernameData.username) ?? 0) * USERNAME_HEIGHT_PX;
             const top = (state.dragOrderUsernames?.indexOf(usernameData.username) ?? 0) * USERNAME_HEIGHT_PX;
             const subtitle = usernameData.isEditable
-              ? 'lng_usernames_edit'
-              : (usernameData.isActive ? 'lng_usernames_active' : 'lng_usernames_non_active');
+              ? 'UsernamesEdit'
+              : (usernameData.isActive ? 'UsernamesActive' : 'UsernamesNonActive');
 
             return (
               <Draggable
@@ -197,17 +197,17 @@ const ManageUsernames: FC<OwnProps> = ({
           })}
         </div>
         <p className={styles.description} dir={lang.isRtl ? 'rtl' : undefined}>
-          {lang('lng_usernames_description')}
+          {lang('UsernamesDescription')}
         </p>
       </div>
       <ConfirmDialog
         isOpen={Boolean(usernameForConfirm)}
         onClose={closeConfirmUsernameDialog}
-        title={lang(usernameForConfirm?.isActive ? 'Username.DeactivateAlertTitle' : 'Username.ActivateAlertTitle')}
-        text={lang(usernameForConfirm?.isActive ? 'Username.DeactivateAlertText' : 'Username.ActivateAlertText')}
+        title={lang(usernameForConfirm?.isActive ? 'UsernameDeactivateAlertTitle' : 'UsernameActivateAlertTitle')}
+        text={lang(usernameForConfirm?.isActive ? 'UsernameDeactivateAlertText' : 'UsernameActivateAlertText')}
         confirmLabel={lang(usernameForConfirm?.isActive
-          ? 'Username.DeactivateAlertHide'
-          : 'Username.ActivateAlertShow')}
+          ? 'UsernameDeactivateAlertHide'
+          : 'UsernameActivateAlertShow')}
         confirmHandler={handleUsernameToggle}
         confirmIsDestructive={!usernameForConfirm?.isActive}
       />

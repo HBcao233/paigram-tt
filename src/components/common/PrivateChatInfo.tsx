@@ -6,6 +6,7 @@ import type {
   ApiChatMember, ApiTypingStatus, ApiUser, ApiUserStatus,
 } from '../../api/types';
 import type { CustomPeer, StoryViewerOrigin } from '../../types';
+import type { RegularLangKey } from '../../types/language';
 import type { IconName } from '../../types/icons';
 import { MediaViewerOrigin } from '../../types';
 
@@ -18,7 +19,7 @@ import renderText from './helpers/renderText';
 
 import useIntervalForceUpdate from '../../hooks/schedulers/useIntervalForceUpdate';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import RippleEffect from '../ui/RippleEffect';
 import Avatar from './Avatar';
@@ -108,7 +109,7 @@ const PrivateChatInfo: FC<OwnProps & StateProps> = ({
     loadMoreProfilePhotos,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const { id: userId } = user || {};
 
@@ -162,7 +163,7 @@ const PrivateChatInfo: FC<OwnProps & StateProps> = ({
     if (customPeer?.subtitleKey) {
       return (
         <span className="status" dir="auto">
-          <span className="user-status" dir="auto">{lang(customPeer.subtitleKey)}</span>
+          <span className="user-status" dir="auto">{lang(customPeer.subtitleKey as RegularLangKey)}</span>
         </span>
       );
     }
@@ -190,7 +191,7 @@ const PrivateChatInfo: FC<OwnProps & StateProps> = ({
   }
 
   const customTitle = adminMember
-    ? adminMember.customTitle || lang(adminMember.isOwner ? 'GroupInfo.LabelOwner' : 'GroupInfo.LabelAdmin')
+    ? adminMember.customTitle || lang(adminMember.isOwner ? 'GroupInfoLabelOwner' : 'GroupInfoLabelAdmin')
     : undefined;
 
   function renderNameTitle() {

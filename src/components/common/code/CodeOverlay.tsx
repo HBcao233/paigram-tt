@@ -8,7 +8,7 @@ import buildClassName from '../../../util/buildClassName';
 import { copyTextToClipboard } from '../../../util/clipboard';
 import { areLinesWrapping } from '../helpers/renderText';
 
-import useOldLang from '../../../hooks/useOldLang';
+import useLang from '../../../hooks/useLang';
 import useWindowSize from '../../../hooks/window/useWindowSize';
 
 import Icon from '../icons/Icon';
@@ -29,7 +29,7 @@ const CodeOverlay: FC<OwnProps> = ({
   // eslint-disable-next-line no-null/no-null
   const ref = useRef<HTMLDivElement>(null);
   const windowSize = useWindowSize();
-  const lang = useOldLang();
+  const lang = useLang();
   const [isWordWrap, setIsWordWrap] = useState(true);
   const [withWordWrapButton, setWithWordWrapButton] = useState(false);
 

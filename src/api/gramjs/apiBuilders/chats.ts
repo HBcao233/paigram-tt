@@ -369,35 +369,35 @@ export function buildChatTypingStatus(
   if (update.action instanceof GramJs.SendMessageCancelAction) {
     return undefined;
   } else if (update.action instanceof GramJs.SendMessageTypingAction) {
-    action = 'lng_user_typing';
+    action = 'UserTyping';
   } else if (update.action instanceof GramJs.SendMessageRecordVideoAction) {
-    action = 'lng_send_action_record_video';
+    action = 'SendActionRecordVideo';
   } else if (update.action instanceof GramJs.SendMessageUploadVideoAction) {
-    action = 'lng_send_action_upload_video';
+    action = 'SendActionUploadVideo';
   } else if (update.action instanceof GramJs.SendMessageRecordAudioAction) {
-    action = 'lng_send_action_record_audio';
+    action = 'SendActionRecordAudio';
   } else if (update.action instanceof GramJs.SendMessageUploadAudioAction) {
-    action = 'lng_send_action_upload_audio';
+    action = 'SendActionUploadAudio';
   } else if (update.action instanceof GramJs.SendMessageUploadPhotoAction) {
-    action = 'lng_send_action_upload_photo';
+    action = 'SendActionUploadPhoto';
   } else if (update.action instanceof GramJs.SendMessageUploadDocumentAction) {
-    action = 'lng_send_action_upload_file';
+    action = 'SendActionUploadFile';
   } else if (update.action instanceof GramJs.SendMessageGeoLocationAction) {
     action = 'selecting a location to share';
   } else if (update.action instanceof GramJs.SendMessageChooseContactAction) {
     action = 'selecting a contact to share';
   } else if (update.action instanceof GramJs.SendMessageGamePlayAction) {
-    action = 'lng_playing_game';
+    action = 'PlayingGame';
   } else if (update.action instanceof GramJs.SendMessageRecordRoundAction) {
-    action = 'lng_send_action_record_round';
+    action = 'SendActionRecordRound';
   } else if (update.action instanceof GramJs.SendMessageUploadRoundAction) {
-    action = 'lng_send_action_upload_round';
+    action = 'SendActionUploadRound';
   } else if (update.action instanceof GramJs.SendMessageChooseStickerAction) {
-    action = 'lng_send_action_choose_sticker';
+    action = 'SendActionChooseSticker';
   } else if (update.action instanceof GramJs.SpeakingInGroupCallAction) {
     return undefined;
   } else if (update.action instanceof GramJs.SendMessageEmojiInteractionSeen) {
-    action = 'lng_user_action_watching_animations';
+    action = 'UserActionWatchingAnimations';
     emoticon = update.action.emoticon;
   } else if (update.action instanceof GramJs.SendMessageEmojiInteraction) {
     return undefined;

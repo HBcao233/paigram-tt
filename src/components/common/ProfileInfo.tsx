@@ -28,7 +28,7 @@ import renderText from './helpers/renderText';
 
 import useIntervalForceUpdate from '../../hooks/schedulers/useIntervalForceUpdate';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 import usePreviousDeprecated from '../../hooks/usePreviousDeprecated';
 import usePhotosPreload from './hooks/usePhotosPreload';
 
@@ -91,7 +91,7 @@ const ProfileInfo: FC<OwnProps & StateProps> = ({
     openUniqueGiftBySlug,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   useIntervalForceUpdate(user ? STATUS_UPDATE_INTERVAL : undefined);
 
@@ -219,7 +219,9 @@ const ProfileInfo: FC<OwnProps & StateProps> = ({
         />
         <h3 className={styles.topicTitle} dir={lang.isRtl ? 'rtl' : undefined}>{renderText(topic!.title)}</h3>
         <p className={styles.topicMessagesCounter}>
-          {messagesCount ? lang('Chat.Title.Topic', messagesCount, 'i') : lang('lng_forum_no_messages')}
+          {messagesCount
+            ? lang('Messages', { count: messagesCount }, { pluralValue: messagesCount })
+            : lang('NoMessages')}
         </p>
       </div>
     );
@@ -289,8 +291,8 @@ const ProfileInfo: FC<OwnProps & StateProps> = ({
     return (
       <span className={buildClassName(styles.status, 'status')} dir="auto">{
         isChatChannel(chat!)
-          ? lang('Subscribers', chat!.membersCount ?? 0, 'i')
-          : lang('Members', chat!.membersCount ?? 0, 'i')
+          ? lang('Subscribers', { count: chat!.membersCount ?? 0 }, { pluralValue: chat!.membersCount ?? 0 })
+          : lang('NMembers', { count: chat!.membersCount ?? 0 }, { pluralValue: chat!.membersCount ?? 0 })
       }
       </span>
     );
@@ -314,7 +316,7 @@ const ProfileInfo: FC<OwnProps & StateProps> = ({
           )}
           >
             <div className={styles.fallbackPhotoContents}>
-              {lang(profilePhotos.personalPhoto.isVideo ? 'UserInfo.CustomVideo' : 'UserInfo.CustomPhoto')}
+              {lang(profilePhotos.personalPhoto.isVideo ? 'UserInfoCustomVideo' : 'UserInfoCustomPhoto')}
             </div>
           </div>
         )}
@@ -332,7 +334,7 @@ const ProfileInfo: FC<OwnProps & StateProps> = ({
                   size="mini"
                 />
               )}
-              {lang(profilePhotos.fallbackPhoto.isVideo ? 'UserInfo.PublicVideo' : 'UserInfo.PublicPhoto')}
+              {lang(profilePhotos.fallbackPhoto.isVideo ? 'UserInfoPublicVideo' : 'UserInfoPublicPhoto')}
             </div>
           </div>
         )}

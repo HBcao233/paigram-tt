@@ -7,7 +7,7 @@ import { formatDateAtTime } from '../../util/dates/dateFormat';
 
 import useCurrentOrPrev from '../../hooks/useCurrentOrPrev';
 import useLastCallback from '../../hooks/useLastCallback';
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import Button from '../ui/Button';
 import ListItem from '../ui/ListItem';
@@ -35,7 +35,7 @@ function SeenByModal({
     closeSeenByModal,
   } = getActions();
 
-  const lang = useOldLang();
+  const lang = useLang();
 
   const renderingSeenByDates = useCurrentOrPrev(seenByDates, true);
   const memberIds = useMemo(() => {

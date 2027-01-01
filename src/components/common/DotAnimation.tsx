@@ -4,7 +4,7 @@ import React from '../../lib/teact/teact';
 import buildClassName from '../../util/buildClassName';
 import renderText from './helpers/renderText';
 
-import useOldLang from '../../hooks/useOldLang';
+import useLang from '../../hooks/useLang';
 
 import './DotAnimation.scss';
 
@@ -14,7 +14,7 @@ type OwnProps = {
 };
 
 const DotAnimation: FC<OwnProps> = ({ content, className }) => {
-  const lang = useOldLang();
+  const lang = useLang();
   return (
     <span className={buildClassName('DotAnimation', className)} dir={lang.isRtl ? 'rtl' : 'auto'}>
       {renderText(content)}
